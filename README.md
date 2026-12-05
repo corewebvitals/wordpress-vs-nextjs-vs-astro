@@ -94,8 +94,8 @@ wrong, and each of the three builds still had something to fix. Each fix shows i
 
 The first column is the old method; each next one is on one line, after the fixes numbered below. The DevTools
 column looks better on two articles only because DevTools throttling doesn't slow the connection setup: the first
-byte came at 151 ms instead of 679 ms. Counted from that first byte, the article was faster on one line (539 vs
-857 ms).
+byte came at 151 ms instead of about 680 ms. Counted from that first byte, the same WordPress build was faster on
+one line (751 vs 857 ms); Astro's was slower (991 ms), because its font went first (fix 2).
 
 1. **DevTools throttling is not a slow line.** `page.emulateNetworkConditions()` (and Lighthouse's "devtools" mode)
    throttles per page: every prerendered page gets a line of its own, so prerenders look free; and it shares the
