@@ -1,10 +1,13 @@
 ---
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
 import '../styles/site.css';
-import { CATEGORIES, site } from '../lib/content';
+import { CATEGORIES, WIDTHS, site } from '../lib/content';
 import { version } from 'astro/package.json';
-interface Props { title?: string; description?: string }
-const { title, description = site.intro } = Astro.props;
+interface Props { title?: string; description?: string; lcp?: { src: ImageMetadata; sizes: string } }
+const { title, description = site.intro, lcp } = Astro.props;
+// The page's LCP image is the first thing on the line: on one slow line the server sends in the order the browser
+// asks. Same URLs as the <Picture>'s AVIF source.
+const lcpImage = lcp ? await getImage({ src: lcp.src, format: 'avif', widths: WIDTHS, sizes: lcp.sizes }) : null;
 const base = import.meta.env.BASE_URL;
 const fullTitle = title ? `${title} – ${site.name}` : `${site.name} – ${site.tagline}`;
 // The same rules the WordPress build prints (Core Web Vitals plugin, speculation "Custom": prerender, eager):
@@ -20,7 +23,10 @@ const rules = {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{fullTitle}</title>
 <meta name="description" content={description}>
-<Font cssVariable="--font-inter" preload />
+{lcpImage && <link rel="preload" as="image" type="image/avif" imagesrcset={lcpImage.srcSet.attribute} imagesizes={lcp!.sizes} fetchpriority="high" />}
+{/* No font preload: with the metric-matched fallback the swap shifts nothing, and a preloaded font shares the
+    slow line with the LCP image (article LCP 1,232 ms every time without it; with it half the visits took 1.55 s). */}
+<Font cssVariable="--font-inter" />
 <style is:global>:root { --font: var(--font-inter), system-ui, sans-serif; }</style>
 <script type="speculationrules" set:html={JSON.stringify(rules)} />
 </head>

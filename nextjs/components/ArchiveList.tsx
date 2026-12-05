@@ -49,7 +49,7 @@ export function ArchiveList({ articles }: { articles: Article[] }) {
       </p>
       <ul className="cards">
         {articles.map((a, i) => (
-          <Card key={a.slug} article={a} hidden={!visible[i]} />
+          <Card key={a.slug} article={a} hidden={!visible[i]} priority={i === 0} />
         ))}
       </ul>
       <p className="empty" hidden={shown > 0}>

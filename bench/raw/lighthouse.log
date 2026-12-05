@@ -1,55 +1,55 @@
-ok astro home 1
 ok wordpress home 1
 ok nextjs home 1
+ok astro home 1
 ok nextjs archive 1
 ok wordpress archive 1
 ok astro archive 1
-ok wordpress article 1
-ok astro article 1
 ok nextjs article 1
-ok nextjs home 2
+ok astro article 1
+ok wordpress article 1
 ok astro home 2
+ok nextjs home 2
 ok wordpress home 2
-ok astro archive 2
 ok wordpress archive 2
+ok astro archive 2
 ok nextjs archive 2
-ok astro article 2
 ok nextjs article 2
+ok astro article 2
 ok wordpress article 2
 ok nextjs home 3
-ok astro home 3
 ok wordpress home 3
-ok wordpress archive 3
+ok astro home 3
 ok astro archive 3
+ok wordpress archive 3
 ok nextjs archive 3
+ok nextjs article 3
 ok astro article 3
 ok wordpress article 3
-ok nextjs article 3
+ok nextjs home 4
 ok wordpress home 4
 ok astro home 4
-ok nextjs home 4
 ok nextjs archive 4
-ok astro archive 4
 ok wordpress archive 4
-ok wordpress article 4
-ok nextjs article 4
+ok astro archive 4
 ok astro article 4
-ok nextjs home 5
-ok astro home 5
+ok nextjs article 4
+ok wordpress article 4
 ok wordpress home 5
-ok astro archive 5
-ok wordpress archive 5
+ok astro home 5
+ok nextjs home 5
 ok nextjs archive 5
+ok wordpress archive 5
+ok astro archive 5
 ok nextjs article 5
-ok wordpress article 5
 ok astro article 5
+ok wordpress article 5
 page     build      runs score  FCP   LCP   TBT   CLS    total KB  HTML  JS    CSS  img   font  req  JSreq
-home     wordpress     5   100    780   1080      0  0.000       310   5.6    1.5   2.7    247    47    13     1
-home     nextjs        5   100    903   1128      1  0.000       420   6.8  155.2   2.3    200    47    21     8
-home     astro         5   100    930   1155      0  0.000       294   5.8    0.0   2.2    233    47    12     0
-archive  wordpress     5   100    780   1080     22  0.000       317   6.6    1.5   2.7    247    47    13     1
-archive  nextjs        5    99   1054   2179      2  0.000       459  22.2  174.0   2.3    200    47    25     9
-archive  astro         5   100    901   1155      0  0.000       300   6.5    0.0   2.2    233    47    12     0
-article  wordpress     5   100    752    901      0  0.000       129   6.5    1.5   2.7     59    47     8     1
-article  nextjs        5   100    930   1080      2  0.000       302   6.7  174.0   2.3     49    47    18     9
-article  astro         5   100    901   1051      0  0.000       122   5.5    0.0   2.2     55    47     7     0
+home     wordpress     5   100    752   1126      0  0.000       309   7.5    0.0   0.0    247    47    11     0
+home     nextjs        5   100    904   1230      2  0.000       420   6.7  155.2   2.3    200    47    21     8
+home     astro         5   100    752   1126      0  0.000       296   8.0    0.0   0.0    233    47    11     0
+archive  wordpress     5   100    751   1126      0  0.000       317   7.6    0.0   0.0    247    47    11     0
+archive  nextjs        5    99   1080   2253      3  0.000       459  22.1  174.1   2.3    200    47    25     9
+archive  astro         5   100    780   1155      0  0.000       305   9.0    0.0   0.0    233    47    11     0
+article  wordpress     5   100    751   1051      0  0.000       129   7.6    0.0   0.0     59    47     6     0
+article  nextjs        5   100    902   1652      2  0.000       302   6.7  174.1   2.3     49    47    18     9
+article  astro         5   100    752   1051      0  0.000       127   7.6    0.0   0.0     55    47     6     0

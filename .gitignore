@@ -17,6 +17,12 @@ bench/raw/*
 !bench/raw/interactions.log
 !bench/raw/lighthouse.log
 !bench/raw/ttfb.log
+!bench/raw/*-devtools-line.log
+!bench/raw/*-shared-line-font-first.log
+!bench/raw/*-shared-line-css-external.log
+!bench/raw/*-shared-line-font-preload.log
+!bench/raw/real-chrome-astro-article-no-font-preload.log
+!bench/raw/speculation-devtools-check.log
 # traces: only the gzipped ones (the raw JSON is 15-45 MB each)
 proof/traces/*.json
 !proof/traces/metrics*.json

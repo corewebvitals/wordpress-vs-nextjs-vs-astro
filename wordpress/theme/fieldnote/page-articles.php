@@ -13,7 +13,7 @@ $fn_list = fn_posts();
 	</div>
 	<p class="count" role="status"><?php echo count($fn_list); ?> articles</p>
 	<ul class="cards">
-		<?php foreach ($fn_list as $fn_item) { fn_card($fn_item); } ?>
+		<?php foreach ($fn_list as $fn_i => $fn_item) { fn_card($fn_item, $fn_i === 0); } ?>
 	</ul>
 	<p class="empty" hidden>No articles match.</p>
 </section>

@@ -4,7 +4,8 @@ import { CARD_SIZES, imageSrc, type Article } from '@/lib/content';
 
 // No 'use client': a server component on the home and article pages, and part of the
 // client bundle only where the archive filter renders it.
-export function Card({ article, hidden = false }: { article: Article; hidden?: boolean }) {
+// priority: the card that is the page's LCP (the archive's first card)
+export function Card({ article, hidden = false, priority = false }: { article: Article; hidden?: boolean; priority?: boolean }) {
   return (
     <li className="card" data-category={article.categorySlug} hidden={hidden}>
       <Link href={`/${article.slug}/`}>
@@ -14,7 +15,8 @@ export function Card({ article, hidden = false }: { article: Article; hidden?: b
           width={article.image.width}
           height={article.image.height}
           sizes={CARD_SIZES}
-          loading="lazy"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
         />
         <div className="card-body">
           <p className="eyebrow">{article.category}</p>

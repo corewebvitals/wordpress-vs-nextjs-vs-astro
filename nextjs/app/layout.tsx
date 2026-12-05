@@ -7,13 +7,17 @@ import { version } from 'next/package.json';
 import './site.css';
 import './next.css';
 
-// Self-hosted, preloaded, with an Arial fallback scaled to Inter's metrics: no layout shift on swap.
+// Self-hosted, with an Arial fallback scaled to Inter's metrics: no layout shift on swap. Not preloaded (the same in
+// all three builds): React puts font preloads before the LCP image's preload, and on one slow line the server sends
+// in that order; and even after it, a preloaded font shares the line with the LCP image. Found through the CSS, it
+// comes after the LCP image.
 const inter = localFont({
   src: './fonts/inter-latin-var.woff2',
   weight: '100 900',
   display: 'swap',
   variable: '--font-inter',
   adjustFontFallback: 'Arial',
+  preload: false,
 });
 
 export const metadata: Metadata = {

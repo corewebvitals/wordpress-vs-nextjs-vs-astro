@@ -6,7 +6,7 @@ import { articles, site, FEATURE_SIZES, WIDTHS, imageOf } from '../lib/content';
 const [feature, ...rest] = articles.slice(0, 7);
 const base = import.meta.env.BASE_URL;
 ---
-<Base>
+<Base lcp={{ src: imageOf(feature), sizes: FEATURE_SIZES }}>
   <section class="intro wrap">
     <h1>{site.tagline}</h1>
     <p>{site.intro}</p>

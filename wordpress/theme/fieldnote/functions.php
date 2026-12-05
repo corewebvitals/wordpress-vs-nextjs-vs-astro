@@ -13,6 +13,8 @@ add_action('after_setup_theme', function () {
 	add_theme_support('post-thumbnails');
 	add_theme_support('html5', ['script', 'style', 'caption', 'search-form']);
 	add_theme_support('responsive-embeds');
+	// The same width steps as the Next.js and Astro builds: without 1280 a phone at DPR 3 (~1050 px) jumps to 1536.
+	add_image_size('fieldnote-1280', 1280, 0);
 });
 
 // Sub-sizes as AVIF (the original upload stays JPEG and is not in srcset: it is wider than 2048px).
@@ -25,12 +27,10 @@ add_filter('image_editor_output_format', function (array $formats): array {
 // the same weight Next.js and Astro produce with their defaults.
 add_filter('wp_editor_set_quality', fn(int $quality, string $mime): int => $mime === 'image/avif' ? 45 : $quality, 10, 2);
 
-// Only what this theme needs: one stylesheet, one deferred script.
+// Nothing to enqueue: the stylesheet and the script are inline (see wp_head and wp_footer below).
 add_action('wp_enqueue_scripts', function () {
 	$dir = get_template_directory();
 	$uri = get_template_directory_uri();
-	wp_enqueue_style('fieldnote', $uri . '/assets/site.css', [], (string) filemtime($dir . '/assets/site.css'));
-	wp_enqueue_script('fieldnote', $uri . '/assets/site.js', [], (string) filemtime($dir . '/assets/site.js'), ['strategy' => 'defer', 'in_footer' => false]);
 
 	// A classic theme without blocks needs none of these.
 	foreach (['wp-block-library', 'wp-block-library-theme', 'classic-theme-styles', 'global-styles'] as $handle) {
@@ -38,16 +38,53 @@ add_action('wp_enqueue_scripts', function () {
 	}
 }, 20);
 
-// Fonts: preload the one variable font file, and a metric-matched fallback so the swap shifts nothing.
+// The head in the order a slow line needs it: the LCP image first, then the font faces and the CSS inline (2.7 kB: as a
+// file it is render-blocking and can queue behind the image). The same order the Astro and Next.js builds print.
 add_action('wp_head', function () {
+	$lcp = fn_lcp_image();
+	if ($lcp) {
+		[$id, $size, $sizes] = $lcp;
+		printf(
+			'<link rel="preload" as="image" type="image/avif" imagesrcset="%s" imagesizes="%s" fetchpriority="high">' . "\n",
+			esc_attr((string) wp_get_attachment_image_srcset($id, $size)),
+			esc_attr($sizes)
+		);
+	}
+	// The font: no preload (it would share the slow line with the LCP image), and a metric-matched fallback so the
+	// swap shifts nothing.
 	$font = get_template_directory_uri() . '/assets/inter-latin-var.woff2';
-	printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url($font));
 	printf(
 		"<style id=\"fieldnote-fonts\">@font-face{font-family:Inter;src:url(%s) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}%s</style>\n",
 		esc_url($font),
 		fn_fallback_face()
 	);
+	printf("<style id=\"fieldnote-css\">%s</style>\n", file_get_contents(get_template_directory() . '/assets/site.css'));
 }, 1);
+
+// The script inline at the end of the body, as Astro does with the same file: 2 kB, so a separate file only adds a
+// request on the slow line, and until it arrives a tap on the menu does nothing. A module, so it runs once the HTML is
+// parsed. Comment lines are left out.
+add_action('wp_footer', function () {
+	$js = file_get_contents(get_template_directory() . '/assets/site.js');
+	$js = preg_replace('~^\s*//.*\R~m', '', $js);
+	printf("<script type=\"module\">%s</script>\n", $js);
+}, 20);
+
+/** The LCP image of the page being shown: [attachment id, size, sizes], or null. */
+function fn_lcp_image(): ?array {
+	if (is_front_page()) {
+		$post = fn_posts(1)[0] ?? null;
+		return $post ? [(int) get_post_thumbnail_id($post), 'large', FN_FEATURE_SIZES] : null;
+	}
+	if (is_page('articles')) {
+		$post = fn_posts(1)[0] ?? null;
+		return $post ? [(int) get_post_thumbnail_id($post), 'medium_large', FN_CARD_SIZES] : null;
+	}
+	if (is_singular('post')) {
+		return [(int) get_post_thumbnail_id(get_queried_object_id()), 'large', FN_POST_SIZES];
+	}
+	return null;
+}
 
 function fn_fallback_face(): string {
 	// Arial scaled to Inter's metrics (same numbers Next.js computes for next/font).
@@ -96,12 +133,12 @@ function fn_image(WP_Post $post, string $size, string $sizes, bool $lcp = false)
 	return wp_get_attachment_image((int) get_post_thumbnail_id($post), $size, false, $attr);
 }
 
-function fn_card(WP_Post $post): void {
+function fn_card(WP_Post $post, bool $lcp = false): void {
 	$cat = fn_category($post->ID);
 	?>
 	<li class="card" data-category="<?php echo esc_attr($cat?->slug ?? ''); ?>">
 		<a href="<?php echo esc_url(get_permalink($post)); ?>">
-			<?php echo fn_image($post, 'medium_large', FN_CARD_SIZES); ?>
+			<?php echo fn_image($post, 'medium_large', FN_CARD_SIZES, $lcp); ?>
 			<div class="card-body">
 				<p class="eyebrow"><?php echo esc_html($cat?->name ?? ''); ?></p>
 				<h3><?php echo esc_html(get_the_title($post)); ?></h3>

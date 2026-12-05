@@ -46,13 +46,19 @@ const worstSince = (page, since) =>
 const mark = (page) => page.evaluate(() => window.__fn.events.length);
 const settle = (ms = 400) => new Promise((r) => setTimeout(r, ms));
 
+// LINE=shared (default): the early tap runs in a second Chrome behind bench/throttle-proxy.mjs (one slow line for
+// the page and its prerenders); LINE=devtools: Chrome's DevTools throttling (a line per prerendered page).
+const LINE = process.env.LINE || 'shared';
+const PROXY = process.env.PROXY || '127.0.0.1:8899';
+let slowBrowser = null;
+
 async function newPage(browser, slow = false) {
-  const page = await browser.newPage();
+  const page = await (slow && LINE === 'shared' ? slowBrowser : browser).newPage();
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: false });
   // Puppeteer's own DevTools connection (a second session would switch the speculation rules off)
   await page.emulateCPUThrottling(4);
   await page.setCacheEnabled(false);
-  if (slow) {
+  if (slow && LINE === 'devtools') {
     // Lighthouse's "slow 4G": 150 ms round trip, 1.6 Mbit/s down
     await page.emulateNetworkConditions({ download: (1.6 * 1024 * 1024) / 8, upload: (750 * 1024) / 8, latency: 150 });
   }
@@ -121,7 +127,9 @@ async function runBuild(browser, build) {
   return r;
 }
 
-const browser = await puppeteer.launch({ headless: false, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
+const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const browser = await puppeteer.launch({ headless: false, executablePath: CHROME });
+if (LINE === 'shared') slowBrowser = await puppeteer.launch({ headless: false, executablePath: CHROME, args: [`--proxy-server=http://${PROXY}`] });
 const all = [];
 for (let i = 0; i < runs; i++) {
   const order = [...builds].sort(() => Math.random() - 0.5);
@@ -133,6 +141,7 @@ for (let i = 0; i < runs; i++) {
   }
 }
 await browser.close();
+if (slowBrowser) await slowBrowser.close();
 
 mkdirSync('bench/results', { recursive: true });
 writeFileSync('bench/results/interactions.json', JSON.stringify(all, null, 2) + '\n');

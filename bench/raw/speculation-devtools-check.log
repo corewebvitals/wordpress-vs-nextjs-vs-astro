@@ -1,0 +1,4 @@
+Chrome/158.0.8127.108, astro, 5 visits per mode
+plain      prerendered 5/5 activationStart 7975, 7966, 7960, 7960, 7964
+puppeteer  prerendered 5/5 activationStart 10339, 10334, 10336, 10333, 10333
+extra      prerendered 0/5 activationStart 0, 0, 0, 0, 0

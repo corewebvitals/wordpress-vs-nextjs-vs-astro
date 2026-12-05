@@ -134,9 +134,20 @@ async function step(page, build, selector) {
   };
 }
 
+// LINE=shared (default): one slow line for the page and everything it prerenders, through bench/throttle-proxy.mjs
+// (start it first); a fresh Chrome per visit, so the cache starts empty and the prerenders share it, as on a phone.
+// LINE=devtools: Chrome's DevTools throttling, which gives every prerendered page a line of its own.
+const LINE = process.env.LINE || 'shared';
+const PROXY = process.env.PROXY || '127.0.0.1:8899';
 const launch = () => puppeteer.launch({
   headless: false, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  args: LINE === 'shared' ? [`--proxy-server=http://${PROXY}`] : [],
 });
+const slowNetwork = async (page) => {
+  if (LINE === 'shared') return; // the proxy is the network
+  await page.setCacheEnabled(false);
+  await page.emulateNetworkConditions({ download: (1.6 * 1024 * 1024) / 8, upload: (750 * 1024) / 8, latency: 150 });
+};
 
 async function visit(build) {
   const browser = await launch(); // a new profile: empty cache, nothing prerendered yet
@@ -144,7 +155,7 @@ async function visit(build) {
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: false });
   await page.evaluateOnNewDocument(SHOWN);
   await page.emulateCPUThrottling(4);
-  await page.emulateNetworkConditions({ download: (1.6 * 1024 * 1024) / 8, upload: (750 * 1024) / 8, latency: 150 });
+  await slowNetwork(page);
   await page.goto(`${base}/${build}/`, { waitUntil: 'load', timeout: 120000 });
   await wait(3000);
   const toArticle = await step(page, build, '.feature a');
@@ -162,11 +173,11 @@ for (let i = 0; i < runs; i++) {
     all.push(r);
     console.log(JSON.stringify(r));
   }
-  writeFileSync('bench/results/navigation.json', JSON.stringify(all, null, 2) + '\n');
+  writeFileSync(process.env.OUT || 'bench/results/navigation.json', JSON.stringify(all, null, 2) + '\n');
 }
 
 const pct = (a, p) => { const s = a.filter((v) => Number.isFinite(v)).sort((x, y) => x - y); if (!s.length) return NaN; const i = (s.length - 1) * p; const lo = Math.floor(i); return s[lo] + (s[Math.ceil(i)] - s[lo]) * (i - lo); };
-console.log(`\nClick to next page on screen, ${runs} runs per build (phone, CPU 4x, slow 4G). median / p75 ms`);
+console.log(`\nClick to next page on screen, ${runs} runs per build (phone, CPU 4x, slow 4G, line: ${LINE}). median / p75 ms`);
 console.log('step        build        commit/activ.  text           image          prerendered');
 for (const s of ['toArticle', 'toRelated']) for (const b of builds) {
   const rs = all.filter((r) => r.build === b).map((r) => r[s]);

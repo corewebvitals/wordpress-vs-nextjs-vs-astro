@@ -13,6 +13,7 @@ stop() {
   [ -f "$RUN/next.pid" ] && kill "$(cat "$RUN/next.pid")" 2>/dev/null
   caddy stop --address 127.0.0.1:2119 >/dev/null 2>&1
   pkill -f "next-server.*$ROOT/nextjs" 2>/dev/null
+  lsof -ti tcp:3101 -sTCP:LISTEN | xargs kill 2>/dev/null # next-server's process title has no path
   sleep 1
 }
 stop

@@ -1,0 +1,1552 @@
+[
+  {
+    "run": 0,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 103.900146484375,
+      "text": 109.5,
+      "image": 110.10009765625
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 92.599853515625,
+      "text": 96.39990234375,
+      "image": 96.39990234375
+    }
+  },
+  {
+    "run": 0,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.800048828125,
+      "text": 137.300048828125,
+      "image": 137.300048828125,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.900146484375,
+      "text": 133.300048828125,
+      "image": 133.300048828125,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 0,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 88.2001953125,
+      "text": 136.900146484375,
+      "image": 136.900146484375,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.5,
+      "text": 270.300048828125,
+      "image": 270.300048828125,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 1,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 87.800048828125,
+      "text": 141.5,
+      "image": 141.5,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83,
+      "text": 255.199951171875,
+      "image": 255.199951171875,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 1,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 104.89990234375,
+      "text": 110.599853515625,
+      "image": 118.599853515625
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 94.400146484375,
+      "text": 97.60009765625,
+      "image": 105.900146484375
+    }
+  },
+  {
+    "run": 1,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.900146484375,
+      "text": 145.800048828125,
+      "image": 145.800048828125,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.2998046875,
+      "text": 130.099853515625,
+      "image": 130.099853515625,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 2,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.5,
+      "text": 149.39990234375,
+      "image": 149.39990234375,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 82.7001953125,
+      "text": 130.900146484375,
+      "image": 130.900146484375,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 2,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 93.199951171875,
+      "text": 149.300048828125,
+      "image": 149.300048828125,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 82.499755859375,
+      "text": 261.099853515625,
+      "image": 261.099853515625,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 2,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 104.7001953125,
+      "text": 113.2001953125,
+      "image": 113.2001953125
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 92.89990234375,
+      "text": 102,
+      "image": 102
+    }
+  },
+  {
+    "run": 3,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 88.400390625,
+      "text": 141.30029296875,
+      "image": 141.30029296875,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 82.19970703125,
+      "text": 252.999755859375,
+      "image": 252.999755859375,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 3,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.10009765625,
+      "text": 137.300048828125,
+      "image": 137.300048828125,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 82.599853515625,
+      "text": 137.89990234375,
+      "image": 137.89990234375,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 3,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 104.60009765625,
+      "text": 110.5,
+      "image": 114.5
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 94.699951171875,
+      "text": 102.89990234375,
+      "image": 102.89990234375
+    }
+  },
+  {
+    "run": 4,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 105.89990234375,
+      "text": 111.199951171875,
+      "image": 119.800048828125
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 95.300048828125,
+      "text": 98.199951171875,
+      "image": 108.599853515625
+    }
+  },
+  {
+    "run": 4,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 85.2998046875,
+      "text": 141.099853515625,
+      "image": 141.099853515625,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.400146484375,
+      "text": 142.800048828125,
+      "image": 142.800048828125,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 4,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.2998046875,
+      "text": 141.2998046875,
+      "image": 141.2998046875,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.699951171875,
+      "text": 258.800048828125,
+      "image": 258.800048828125,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 5,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 88.89990234375,
+      "text": 137.599853515625,
+      "image": 137.599853515625,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.2001953125,
+      "text": 137.60009765625,
+      "image": 137.60009765625,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 5,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 87.400146484375,
+      "text": 141.60009765625,
+      "image": 141.60009765625,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 84.199951171875,
+      "text": 257.89990234375,
+      "image": 257.89990234375,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 5,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 106.60009765625,
+      "text": 112.699951171875,
+      "image": 114.60009765625
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 94.199951171875,
+      "text": 102.60009765625,
+      "image": 102.60009765625
+    }
+  },
+  {
+    "run": 6,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 87.300048828125,
+      "text": 141,
+      "image": 141,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.099853515625,
+      "text": 269.199951171875,
+      "image": 269.199951171875,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 6,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 103.800048828125,
+      "text": 109.800048828125,
+      "image": 110.800048828125
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 93.800048828125,
+      "text": 99.89990234375,
+      "image": 99.89990234375
+    }
+  },
+  {
+    "run": 6,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 85.89990234375,
+      "text": 145.599853515625,
+      "image": 145.599853515625,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.900146484375,
+      "text": 144.900146484375,
+      "image": 144.900146484375,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 7,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.599853515625,
+      "text": 143.39990234375,
+      "image": 143.39990234375,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 85.60009765625,
+      "text": 264,
+      "image": 264,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 7,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 89.7001953125,
+      "text": 142.400146484375,
+      "image": 142.400146484375,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.39990234375,
+      "text": 136.699951171875,
+      "image": 136.699951171875,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 7,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 108.60009765625,
+      "text": 113.5,
+      "image": 120.60009765625
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 95.199951171875,
+      "text": 98.300048828125,
+      "image": 108.5
+    }
+  },
+  {
+    "run": 8,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 85.999755859375,
+      "text": 141.2998046875,
+      "image": 141.2998046875,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.500244140625,
+      "text": 253.500244140625,
+      "image": 253.500244140625,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 8,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.10009765625,
+      "text": 140.900146484375,
+      "image": 140.900146484375,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 82.19970703125,
+      "text": 129.499755859375,
+      "image": 129.499755859375,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 8,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 105.10009765625,
+      "text": 114.199951171875,
+      "image": 114.199951171875
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 92.60009765625,
+      "text": 96.300048828125,
+      "image": 101.5
+    }
+  },
+  {
+    "run": 9,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 87.300048828125,
+      "text": 141.199951171875,
+      "image": 141.199951171875,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 85.60009765625,
+      "text": 136.60009765625,
+      "image": 136.60009765625,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 9,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 104.699951171875,
+      "text": 110.199951171875,
+      "image": 111.400146484375
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 95.39990234375,
+      "text": 99.300048828125,
+      "image": 99.300048828125
+    }
+  },
+  {
+    "run": 9,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 88.999755859375,
+      "text": 149.69970703125,
+      "image": 149.69970703125,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 84.2001953125,
+      "text": 261.10009765625,
+      "image": 261.10009765625,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 10,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 104.199951171875,
+      "text": 110.10009765625,
+      "image": 117.699951171875
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 92.800048828125,
+      "text": 95.800048828125,
+      "image": 106.39990234375
+    }
+  },
+  {
+    "run": 10,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.80029296875,
+      "text": 145.500244140625,
+      "image": 145.500244140625,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 84.60009765625,
+      "text": 145.800048828125,
+      "image": 145.800048828125,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 10,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 88.2998046875,
+      "text": 133.19970703125,
+      "image": 133.19970703125,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 82.300048828125,
+      "text": 263.5,
+      "image": 263.5,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 11,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 104.300048828125,
+      "text": 110.10009765625,
+      "image": 115.699951171875
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 92.7998046875,
+      "text": 96.599853515625,
+      "image": 105.7998046875
+    }
+  },
+  {
+    "run": 11,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 87.2998046875,
+      "text": 149.69970703125,
+      "image": 149.69970703125,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 82.7001953125,
+      "text": 132.10009765625,
+      "image": 132.10009765625,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 11,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 84.900146484375,
+      "text": 137.300048828125,
+      "image": 137.300048828125,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 81.999755859375,
+      "text": 253.499755859375,
+      "image": 253.499755859375,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 12,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 104,
+      "text": 110,
+      "image": 116.199951171875
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 94.199951171875,
+      "text": 97.39990234375,
+      "image": 104.5
+    }
+  },
+  {
+    "run": 12,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 90.2001953125,
+      "text": 145.60009765625,
+      "image": 145.60009765625,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 82.2998046875,
+      "text": 255.7998046875,
+      "image": 255.7998046875,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 12,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.7001953125,
+      "text": 145.10009765625,
+      "image": 145.10009765625,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 85.199951171875,
+      "text": 143.699951171875,
+      "image": 143.699951171875,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 13,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.10009765625,
+      "text": 145.400146484375,
+      "image": 145.400146484375,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.900146484375,
+      "text": 129.60009765625,
+      "image": 129.60009765625,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 13,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.199951171875,
+      "text": 144.89990234375,
+      "image": 144.89990234375,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 84.800048828125,
+      "text": 264.900146484375,
+      "image": 264.900146484375,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 13,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 105.699951171875,
+      "text": 110.800048828125,
+      "image": 117.699951171875
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 94,
+      "text": 97.300048828125,
+      "image": 109.10009765625
+    }
+  },
+  {
+    "run": 14,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 87,
+      "text": 141.10009765625,
+      "image": 141.10009765625,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 84.2998046875,
+      "text": 272.89990234375,
+      "image": 272.89990234375,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 14,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 105,
+      "text": 110.39990234375,
+      "image": 117.89990234375
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 95,
+      "text": 98.099853515625,
+      "image": 109
+    }
+  },
+  {
+    "run": 14,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 92.800048828125,
+      "text": 150.199951171875,
+      "image": 150.199951171875,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 84.60009765625,
+      "text": 141.300048828125,
+      "image": 141.300048828125,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 15,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 105.300048828125,
+      "text": 110.89990234375,
+      "image": 110.89990234375
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 92.39990234375,
+      "text": 98.60009765625,
+      "image": 98.60009765625
+    }
+  },
+  {
+    "run": 15,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86,
+      "text": 145.5,
+      "image": 145.5,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.199951171875,
+      "text": 130.5,
+      "image": 130.5,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 15,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.2001953125,
+      "text": 145.10009765625,
+      "image": 145.10009765625,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 84.599853515625,
+      "text": 264.199951171875,
+      "image": 264.199951171875,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 16,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 102.900146484375,
+      "text": 108.900146484375,
+      "image": 109.7001953125
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 91.699951171875,
+      "text": 95.89990234375,
+      "image": 95.89990234375
+    }
+  },
+  {
+    "run": 16,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.30029296875,
+      "text": 133.7001953125,
+      "image": 133.7001953125,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.099853515625,
+      "text": 132.699951171875,
+      "image": 132.699951171875,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 16,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 85.800048828125,
+      "text": 136.900146484375,
+      "image": 136.900146484375,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 84.800048828125,
+      "text": 272.699951171875,
+      "image": 272.699951171875,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 17,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.699951171875,
+      "text": 145.800048828125,
+      "image": 145.800048828125,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.500244140625,
+      "text": 144.7001953125,
+      "image": 144.7001953125,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 17,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.39990234375,
+      "text": 145.2998046875,
+      "image": 145.2998046875,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.30029296875,
+      "text": 262.7001953125,
+      "image": 262.7001953125,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 17,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 103.300048828125,
+      "text": 109.10009765625,
+      "image": 111
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 94,
+      "text": 99.400146484375,
+      "image": 111.60009765625
+    }
+  },
+  {
+    "run": 18,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.60009765625,
+      "text": 145.5,
+      "image": 145.5,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.599853515625,
+      "text": 129.499755859375,
+      "image": 129.499755859375,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 18,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 104.39990234375,
+      "text": 110.199951171875,
+      "image": 116.7998046875
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 94,
+      "text": 97,
+      "image": 107.300048828125
+    }
+  },
+  {
+    "run": 18,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 87.800048828125,
+      "text": 145.699951171875,
+      "image": 145.699951171875,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 82.900146484375,
+      "text": 261.800048828125,
+      "image": 261.800048828125,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 19,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 87.500244140625,
+      "text": 141.400146484375,
+      "image": 141.400146484375,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.800048828125,
+      "text": 139.60009765625,
+      "image": 139.60009765625,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 19,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 103.400146484375,
+      "text": 109.60009765625,
+      "image": 111.10009765625
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 93,
+      "text": 100.800048828125,
+      "image": 100.800048828125
+    }
+  },
+  {
+    "run": 19,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 89.199951171875,
+      "text": 141.599853515625,
+      "image": 141.599853515625,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 82.10009765625,
+      "text": 254.5,
+      "image": 254.5,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 20,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 88.000244140625,
+      "text": 145.400146484375,
+      "image": 145.400146484375,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 84.699951171875,
+      "text": 142.300048828125,
+      "image": 142.300048828125,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 20,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 103,
+      "text": 109.5,
+      "image": 109.5
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 93.099853515625,
+      "text": 98.39990234375,
+      "image": 98.39990234375
+    }
+  },
+  {
+    "run": 20,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 88.800048828125,
+      "text": 137.800048828125,
+      "image": 137.800048828125,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 82.69970703125,
+      "text": 264.69970703125,
+      "image": 264.69970703125,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 21,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 104.199951171875,
+      "text": 111.300048828125,
+      "image": 111.300048828125
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 92.39990234375,
+      "text": 102.39990234375,
+      "image": 102.39990234375
+    }
+  },
+  {
+    "run": 21,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 90.7001953125,
+      "text": 149.900146484375,
+      "image": 149.900146484375,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 82.89990234375,
+      "text": 260.199951171875,
+      "image": 260.199951171875,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 21,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 85.800048828125,
+      "text": 141.10009765625,
+      "image": 141.10009765625,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 85.5,
+      "text": 140.300048828125,
+      "image": 140.300048828125,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 22,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 87.10009765625,
+      "text": 129.300048828125,
+      "image": 129.300048828125,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.2001953125,
+      "text": 141.900146484375,
+      "image": 141.900146484375,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 22,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 102.800048828125,
+      "text": 108.400146484375,
+      "image": 110.10009765625
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 94.099853515625,
+      "text": 98.099853515625,
+      "image": 98.099853515625
+    }
+  },
+  {
+    "run": 22,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 85.699951171875,
+      "text": 145,
+      "image": 145,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83,
+      "text": 263.300048828125,
+      "image": 263.300048828125,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 23,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86,
+      "text": 149,
+      "image": 149,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 84.80029296875,
+      "text": 133.2001953125,
+      "image": 133.2001953125,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 23,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 88.300048828125,
+      "text": 149.800048828125,
+      "image": 149.800048828125,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 82.900146484375,
+      "text": 266.500244140625,
+      "image": 266.500244140625,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 23,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 108.2998046875,
+      "text": 113.39990234375,
+      "image": 120.39990234375
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 92.400146484375,
+      "text": 95.800048828125,
+      "image": 109.60009765625
+    }
+  },
+  {
+    "run": 24,
+    "build": "wordpress",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.7001953125,
+      "text": 141.400146484375,
+      "image": 141.400146484375,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.89990234375,
+      "text": 141.89990234375,
+      "image": 141.89990234375,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 24,
+    "build": "astro",
+    "toArticle": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 86.100341796875,
+      "text": 145.000244140625,
+      "image": 145.000244140625,
+      "lcpIsHero": true
+    },
+    "toRelated": {
+      "soft": false,
+      "prerendered": true,
+      "shownFromFrame": false,
+      "commit": 83.39990234375,
+      "text": 261.39990234375,
+      "image": 261.39990234375,
+      "lcpIsHero": true
+    }
+  },
+  {
+    "run": 24,
+    "build": "nextjs",
+    "toArticle": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 104.89990234375,
+      "text": 111,
+      "image": 111.699951171875
+    },
+    "toRelated": {
+      "soft": true,
+      "prerendered": false,
+      "commit": 93.5,
+      "text": 96.5,
+      "image": 109.300048828125
+    }
+  }
+]

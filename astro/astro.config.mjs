@@ -5,7 +5,9 @@ export default defineConfig({
   base: '/astro',
   trailingSlash: 'always',
   output: 'static', // every page is an HTML file at build time
-  build: { format: 'directory' },
+  // Inline the 2 kB stylesheet: as a file it is render-blocking, and on one slow line it can queue behind the
+  // hero image and the font that were requested a moment earlier (first paint at ~1.9 s instead of ~1.0 s).
+  build: { format: 'directory', inlineStylesheets: 'always' },
   fonts: [
     {
       provider: fontProviders.local(),

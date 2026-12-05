@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
-import { articles, CATEGORIES } from '../lib/content';
+import { articles, CATEGORIES, CARD_SIZES, imageOf } from '../lib/content';
 ---
-<Base title="All articles">
+<Base title="All articles" lcp={{ src: imageOf(articles[0]), sizes: CARD_SIZES }}>
   <section class="archive wrap">
     <h1>All articles</h1>
     <div class="filters" role="group" aria-label="Filter articles">
@@ -13,7 +13,7 @@ import { articles, CATEGORIES } from '../lib/content';
     </div>
     <p class="count" role="status">{articles.length} articles</p>
     <ul class="cards">
-      {articles.map((a) => <Card article={a} />)}
+      {articles.map((a, i) => <Card article={a} priority={i === 0} />)}
     </ul>
     <p class="empty" hidden>No articles match.</p>
   </section>

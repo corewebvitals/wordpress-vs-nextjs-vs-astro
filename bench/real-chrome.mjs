@@ -8,7 +8,7 @@
 //   node bench/real-chrome.mjs https://your-host --trace-load   the same, the trace covering the first 5 s (the load)
 //
 // A visible Chrome window (not headless). Every load: phone viewport (390x844, DPR 3), CPU 4x slower, Lighthouse's "slow 4G" (150 ms round trip,
-// 1.6 Mbit/s down), empty cache. Per run the three builds go in random order. Per build and run, three pages:
+// 1.6 Mbit/s down) as one line shared by the page and its prerenders (see LINE below), empty cache. Per run the three builds go in random order. Per build and run, three pages:
 //   home     scroll down to the bottom and back up with the mouse wheel, open and close the menu,
 //            open the first FAQ question, fill in and submit the newsletter form
 //   archive  tap "Gear", tap "All", type "rain" in the search box
@@ -40,6 +40,21 @@ const COLLECT = `
   webVitals.onFCP(keep);
   webVitals.onTTFB(keep);
 `;
+
+// LINE=shared (default): one slow line for the page and everything it prerenders, through bench/throttle-proxy.mjs
+// (start it first); a fresh Chrome per visit, so the cache starts empty and the prerenders share it, as on a phone.
+// LINE=devtools: Chrome's DevTools throttling, which gives every prerendered page a line of its own.
+const LINE = process.env.LINE || 'shared';
+const PROXY = process.env.PROXY || '127.0.0.1:8899';
+const launch = () => puppeteer.launch({
+  headless: false, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  args: LINE === 'shared' ? [`--proxy-server=http://${PROXY}`] : [],
+});
+const slowNetwork = async (page) => {
+  if (LINE === 'shared') return; // the proxy is the network
+  await page.setCacheEnabled(false);
+  await page.emulateNetworkConditions({ download: (1.6 * 1024 * 1024) / 8, upload: (750 * 1024) / 8, latency: 150 });
+};
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -88,14 +103,14 @@ const JOURNEYS = {
 };
 const PATHS = { home: '', archive: 'articles/', article: 'pace-the-climb/' };
 
-async function visit(browser, build, pageName) {
-  const page = await browser.newPage();
+async function visit(shared, build, pageName) {
+  const browser = shared || (await launch()); // shared line: a fresh Chrome per visit
+  const page = shared ? await browser.newPage() : (await browser.pages())[0];
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: false });
   // Throttling through Puppeteer's own DevTools connection: a second session would switch Chrome's speculation
   // rules off, and Puppeteer applies these settings to a prerendered page too.
-  await page.setCacheEnabled(false);
   await page.emulateCPUThrottling(4);
-  await page.emulateNetworkConditions({ download: (1.6 * 1024 * 1024) / 8, upload: (750 * 1024) / 8, latency: 150 });
+  await slowNetwork(page);
   await page.evaluateOnNewDocument(webVitals + COLLECT);
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -120,7 +135,7 @@ async function visit(browser, build, pageName) {
   await wait(200);
   if (trace && !traceLoad) await page.tracing.stop();
   const m = await page.evaluate(() => window.__cwv);
-  await page.close();
+  if (shared) await page.close(); else await browser.close();
   return {
     build, page: pageName,
     lcp: m.LCP?.value ?? null, cls: m.CLS?.value ?? 0, inp: m.INP?.value ?? null,
@@ -130,7 +145,7 @@ async function visit(browser, build, pageName) {
   };
 }
 
-const browser = await puppeteer.launch({ headless: false, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
+const browser = LINE === 'shared' ? null : await launch();
 const all = [];
 mkdirSync(trace ? 'proof/traces' : 'bench/results', { recursive: true });
 for (let i = 0; i < runs; i++) {
@@ -143,10 +158,10 @@ for (let i = 0; i < runs; i++) {
   }
   writeFileSync(trace ? `proof/traces/metrics${traceLoad ? '-load' : ''}.json` : process.env.OUT || 'bench/results/real-chrome.json', JSON.stringify(all, null, 2) + '\n');
 }
-await browser.close();
+if (browser) await browser.close();
 
 const pct = (a, p) => { const s = a.filter((v) => v !== null).sort((x, y) => x - y); if (!s.length) return NaN; const i = (s.length - 1) * p; const lo = Math.floor(i); return s[lo] + (s[Math.ceil(i)] - s[lo]) * (i - lo); };
-console.log(`\nReal Chrome, ${runs} runs per page and build (phone, CPU 4x, slow 4G). median / p75`);
+console.log(`\nReal Chrome, ${runs} runs per page and build (phone, CPU 4x, slow 4G, line: ${LINE}). median / p75`);
 console.log('page     build        LCP ms          INP ms        CLS             FCP ms        TTFB ms     errors');
 for (const p of Object.keys(JOURNEYS)) for (const b of builds) {
   const rs = all.filter((r) => r.build === b && r.page === p);

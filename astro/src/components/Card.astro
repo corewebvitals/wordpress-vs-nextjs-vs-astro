@@ -1,13 +1,13 @@
 ---
 import { Picture } from 'astro:assets';
 import { CARD_SIZES, WIDTHS, imageOf, type Article } from '../lib/content';
-interface Props { article: Article }
-const { article } = Astro.props;
+interface Props { article: Article; priority?: boolean }
+const { article, priority = false } = Astro.props; // priority: the card that is the page's LCP
 const base = import.meta.env.BASE_URL;
 ---
 <li class="card" data-category={article.categorySlug}>
   <a href={`${base}${article.slug}/`}>
-    <Picture src={imageOf(article)} formats={['avif']} widths={WIDTHS} sizes={CARD_SIZES} alt={article.image.alt} loading="lazy" decoding="async" />
+    <Picture src={imageOf(article)} formats={['avif']} widths={WIDTHS} sizes={CARD_SIZES} alt={article.image.alt} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
     <div class="card-body">
       <p class="eyebrow">{article.category}</p>
       <h3>{article.title}</h3>

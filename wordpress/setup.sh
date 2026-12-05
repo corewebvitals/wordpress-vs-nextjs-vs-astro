@@ -60,8 +60,14 @@ else
     unzip -qo /tmp/wp-core-web-vitals.zip -d "$SITE/wp-content/plugins"
   fi
   wp plugin activate wp-core-web-vitals   # default settings: page cache and advanced-cache dropin on
-  # One change from the defaults: speculation "Custom", prerender, eager (the default, Adaptive, prefetches and
-  # prerenders on hover). Astro prints the same rules. Then the page cache is cleared.
-  wp eval '$s = get_option("wpcwv_settings"); $s["cwv_speculation"] = 3; $s["cwv_speculation_mode"] = 2; $s["cwv_speculation_eagerness"] = 3; update_option("wpcwv_settings", $s); do_action("switch_theme");'
+  # The theme is built right, so the plugin only does what a theme can't: the page cache (served by its
+  # advanced-cache dropin) and the speculation rules, set to "Custom", prerender, eager (the default, Adaptive,
+  # prefetches and prerenders on hover; Astro prints the same rules). Every front-end optimisation is off: the theme
+  # already orders the head, inlines its CSS, defers its one script and sets lazy/eager/fetchpriority itself.
+  # Then the page cache is cleared.
+  wp eval '$s = get_option("wpcwv_settings");
+    foreach (["cwv_combine_css","cwv_combine_inline_css","cwv_lazy_load_images","cwv_lazy_load_bg_images","cwv_async_render_images","cwv_img_width_height","cwv_lcp_auto","cwv_defer_scripts","cwv_footer_scripts","cwv_delay_analytics","cwv_bfcache","cwv_page_minify","cwv_page_remove_dns_prefetch","cwv_page_remove_preconnect","cwv_page_remove_prefetch","cwv_page_remove_preload","cwv_lazy_load_iframes","cwv_video_facades","cwv_text_rendering","cwv_lazy_load_icons"] as $k) { $s[$k] = false; }
+    $s["cwv_speculation"] = 3; $s["cwv_speculation_mode"] = 2; $s["cwv_speculation_eagerness"] = 3;
+    update_option("wpcwv_settings", $s); do_action("switch_theme");'
 fi
 echo "WordPress ready: $FN_PUBLIC_URL/wordpress/ (admin password in wordpress/.admin-password)"
