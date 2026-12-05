@@ -13,8 +13,10 @@ The only thing that differs is the framework, and what each framework does by de
 
 ## Results (5 December 2026)
 
-All three pass every Core Web Vital on every page. The differences are in the details, and the details are the
-JavaScript.
+Under the test conditions (phone, CPU 4x slower, slow 4G, empty cache) INP and CLS are good on every page of every
+build. LCP is under 2.5 s on the articles and above it on the image-heavy home and archive pages, for all three: on a
+line of 1.6 Mbit/s a few hundred kilobytes of photos take that long. The differences between the builds are in the
+details, and the details are the JavaScript.
 
 **A real visit in Chrome** ([bench/real-chrome.mjs](bench/real-chrome.mjs)): phone, CPU 4x slower, slow 4G, empty
 cache, 25 rounds per page, median. Scroll down and up, menu, FAQ, form, filter, search. LCP, CLS and INP from
