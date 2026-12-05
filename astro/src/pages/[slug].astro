@@ -1,0 +1,34 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { articles, related, POST_SIZES, WIDTHS, imageOf, type Article } from '../lib/content';
+
+export function getStaticPaths() {
+  return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+const { article } = Astro.props as { article: Article };
+const base = import.meta.env.BASE_URL;
+---
+<Base title={article.title} description={article.excerpt}>
+  <article class="post wrap">
+    <header class="post-header">
+      <p class="eyebrow"><a href={`${base}articles/#${article.categorySlug}`}>{article.category}</a></p>
+      <h1>{article.title}</h1>
+      <p class="lead">{article.excerpt}</p>
+      <p class="meta">By {article.author} · <time datetime={article.date}>{article.dateDisplay}</time> · {article.readingTime} min read</p>
+    </header>
+    <figure class="post-hero">
+      <Picture src={imageOf(article)} formats={['avif']} widths={WIDTHS} sizes={POST_SIZES} alt={article.image.alt} loading="eager" fetchpriority="high" decoding="async" />
+      <figcaption>Photo: <a href={article.image.credit.url}>{article.image.credit.author}</a> on Unsplash</figcaption>
+    </figure>
+    <div class="prose" set:html={article.html} />
+  </article>
+
+  <section class="related wrap">
+    <h2>More in {article.category}</h2>
+    <ul class="cards">
+      {related(article).map((a) => <Card article={a} />)}
+    </ul>
+  </section>
+</Base>

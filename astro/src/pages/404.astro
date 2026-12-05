@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Not here">
+  <section class="wrap">
+    <h1>Not here</h1>
+    <p><a href={`${base}articles/`}>See all articles</a>.</p>
+  </section>
+</Base>

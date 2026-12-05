@@ -1,0 +1,59 @@
+# One front for all three builds, on the same machine, so the only difference is the framework.
+# Tailscale Funnel terminates TLS (HTTP/2) and forwards to this port.
+{
+	admin 127.0.0.1:2119
+	auto_https off
+	servers {
+		trusted_proxies static 127.0.0.1/32
+	}
+}
+
+:8100 {
+	bind 127.0.0.1
+	root * {$FN_ROOT}/server/www
+	encode zstd gzip
+	log {
+		output file {$FN_ROOT}/server/logs/access.log
+		format json
+	}
+
+	# WordPress 7.1 + Core Web Vitals plugin (php-fpm, page cache in the advanced-cache dropin)
+	@wpstatic path /wordpress/wp-content/* /wordpress/wp-includes/*
+	header @wpstatic Cache-Control "public, max-age=31536000"
+	handle /wordpress* {
+		php_fastcgi 127.0.0.1:9100 {
+			env HTTPS on
+			try_files {path} {path}/index.php /wordpress/index.php
+		}
+		file_server
+	}
+
+	# Next.js 16 (next start, App Router, prerendered + ISR)
+	handle /nextjs* {
+		reverse_proxy 127.0.0.1:3101
+	}
+
+	# Astro 7 (static build, served as files)
+	@astroassets path /astro/_astro/*
+	header @astroassets Cache-Control "public, max-age=31536000, immutable"
+	handle /astro* {
+		file_server
+	}
+
+	# Proof: Lighthouse reports, traces and screenshots (CORS so the DevTools trace viewer can load them)
+	handle /proof/* {
+		root * {$FN_ROOT}
+		header Access-Control-Allow-Origin *
+		file_server browse
+	}
+
+	handle {
+		file_server
+	}
+
+	handle_errors 404 {
+		@astro path /astro/*
+		rewrite @astro /astro/404.html
+		file_server
+	}
+}

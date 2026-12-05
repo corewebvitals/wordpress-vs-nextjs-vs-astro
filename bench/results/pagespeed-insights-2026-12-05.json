@@ -1,0 +1,6 @@
+{
+  "note": "One PageSpeed Insights run per build (Lighthouse 13.6.0 on Google's servers, mobile, over the public internet through Tailscale Funnel), home page, 2026-12-05 09:41 UTC. Single runs: read as a sanity check next to the local medians, not as a ranking.",
+  "wordpress": { "score": 100, "lcp": 1669, "fcp": 802, "tbt": 0, "cls": 0, "mainThreadMs": 122, "jsExecMs": 5, "bytes": 313776, "jsBytes": 1717, "requests": 13, "lcpRenderDelay": 999 },
+  "nextjs":    { "score": 99,  "lcp": 2044, "fcp": 778, "tbt": 32, "cls": 0, "mainThreadMs": 299, "jsExecMs": 140, "bytes": 434596, "jsBytes": 159965, "unusedJsBytes": 31537, "requests": 22, "lcpRenderDelay": 1025 },
+  "astro":     { "score": 99,  "lcp": 1790, "fcp": 838, "tbt": 0, "cls": 0, "mainThreadMs": 89, "jsExecMs": 0, "bytes": 296967, "jsBytes": 0, "requests": 12, "lcpRenderDelay": 2037 }
+}

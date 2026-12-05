@@ -1,0 +1,22 @@
+{
+  "name": "fieldnote-nextjs",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3101",
+    "build": "next build",
+    "start": "next start -p 3101 -H 127.0.0.1",
+    "prebuild": "node scripts/copy-shared.mjs",
+    "predev": "node scripts/copy-shared.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "latest"
+  },
+  "devDependencies": {
+    "typescript": "latest",
+    "@types/react": "latest",
+    "@types/node": "latest"
+  }
+}

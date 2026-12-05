@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { articles, CATEGORIES } from '../lib/content';
+---
+<Base title="All articles">
+  <section class="archive wrap">
+    <h1>All articles</h1>
+    <div class="filters" role="group" aria-label="Filter articles">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      {CATEGORIES.map(([slug, name]) => <button type="button" data-filter={slug} aria-pressed="false">{name}</button>)}
+      <label class="search"><span class="visually-hidden">Search articles</span><input type="search" placeholder="Search articles"></label>
+    </div>
+    <p class="count" role="status">{articles.length} articles</p>
+    <ul class="cards">
+      {articles.map((a) => <Card article={a} />)}
+    </ul>
+    <p class="empty" hidden>No articles match.</p>
+  </section>
+</Base>

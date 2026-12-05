@@ -1,0 +1,156 @@
+// A real visit in Chrome, the same for every build: load, scroll, interact. Core Web Vitals measured by Google's
+// web-vitals library (the same code most RUM tools use), so LCP, CLS and INP are counted the way CrUX counts them.
+//
+//   node bench/real-chrome.mjs https://your-host [runs]
+//   node bench/real-chrome.mjs https://your-host --trace   one visit per page and build with a Chrome trace
+//                                                          (screenshots on) into proof/traces/, for the record:
+//                                                          tracing slows the page down, so no numbers from these
+//   node bench/real-chrome.mjs https://your-host --trace-load   the same, the trace covering the first 5 s (the load)
+//
+// A visible Chrome window (not headless). Every load: phone viewport (390x844, DPR 3), CPU 4x slower, Lighthouse's "slow 4G" (150 ms round trip,
+// 1.6 Mbit/s down), empty cache. Per run the three builds go in random order. Per build and run, three pages:
+//   home     scroll down to the bottom and back up with the mouse wheel, open and close the menu,
+//            open the first FAQ question, fill in and submit the newsletter form
+//   archive  tap "Gear", tap "All", type "rain" in the search box
+//   article  scroll down to the end and back up, open the menu
+// The visitor starts once the page is quiet (network idle for 1 s) plus 1.5 s; LCP stops at the first scroll or
+// tap, as in a real visit. INP is the slowest interaction on the page
+// (web-vitals' definition). CLS counts every shift that did not follow an interaction.
+import { createRequire } from 'node:module';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+const require = createRequire('/opt/homebrew/lib/node_modules/');
+const puppeteer = require('puppeteer');
+
+const base = process.argv[2];
+const trace = process.argv[3] === '--trace' || process.argv[3] === '--trace-load';
+const traceLoad = process.argv[3] === '--trace-load'; // the trace stops when the page is loaded, before the visitor acts
+const runs = trace ? 1 : Number(process.argv[3] || 25);
+// ONLY=wordpress:archive limits the run to one build and page, OUT=file names the result (for a variant)
+const [onlyBuild, onlyPage] = (process.env.ONLY || ':').split(':');
+const builds = ['wordpress', 'nextjs', 'astro'].filter((b) => !onlyBuild || b === onlyBuild);
+const webVitals = readFileSync(new URL('../node_modules/web-vitals/dist/web-vitals.attribution.iife.js', import.meta.url), 'utf8');
+
+const COLLECT = `
+  window.__cwv = {};
+  const keep = (m) => { window.__cwv[m.name] = { value: m.value, target:
+    m.attribution && (m.attribution.interactionTarget || m.attribution.largestShiftTarget || m.attribution.target || '') }; };
+  webVitals.onLCP(keep, { reportAllChanges: true });
+  webVitals.onCLS(keep, { reportAllChanges: true });
+  webVitals.onINP(keep, { reportAllChanges: true, durationThreshold: 0 });
+  webVitals.onFCP(keep);
+  webVitals.onTTFB(keep);
+`;
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function wheel(page, direction) {
+  // Scroll like a person: steps of 300 px, a short pause between them, until the end of the page.
+  for (let i = 0; i < 60; i++) {
+    const before = await page.evaluate(() => scrollY);
+    await page.mouse.wheel({ deltaY: direction * 300 });
+    await wait(120);
+    const after = await page.evaluate(() => scrollY);
+    if (after === before) break;
+  }
+  await wait(300);
+}
+
+async function tap(page, selector) {
+  await page.$eval(selector, (el) => el.scrollIntoView({ block: 'center' }));
+  await wait(200);
+  await page.click(selector);
+  await wait(400);
+}
+
+const JOURNEYS = {
+  home: async (page) => {
+    await wheel(page, 1);
+    await wheel(page, -1);
+    await tap(page, '.menu-toggle');
+    await tap(page, '.menu-toggle');
+    await tap(page, '.faq summary');
+    await page.$eval('#email', (el) => el.scrollIntoView({ block: 'center' }));
+    await page.type('#email', 'walker@example.com', { delay: 60 });
+    await tap(page, '.signup button');
+  },
+  archive: async (page) => {
+    await tap(page, 'button[data-filter="gear"]');
+    await tap(page, 'button[data-filter="all"]');
+    await page.click('input[type="search"]');
+    await page.type('input[type="search"]', 'rain', { delay: 120 });
+    await wait(400);
+  },
+  article: async (page) => {
+    await wheel(page, 1);
+    await wheel(page, -1);
+    await tap(page, '.menu-toggle');
+  },
+};
+const PATHS = { home: '', archive: 'articles/', article: 'pace-the-climb/' };
+
+async function visit(browser, build, pageName) {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: false });
+  // Throttling through Puppeteer's own DevTools connection: a second session would switch Chrome's speculation
+  // rules off, and Puppeteer applies these settings to a prerendered page too.
+  await page.setCacheEnabled(false);
+  await page.emulateCPUThrottling(4);
+  await page.emulateNetworkConditions({ download: (1.6 * 1024 * 1024) / 8, upload: (750 * 1024) / 8, latency: 150 });
+  await page.evaluateOnNewDocument(webVitals + COLLECT);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+
+  if (trace) await page.tracing.start({ path: `proof/traces/${build}-${pageName}${traceLoad ? '-load' : ''}.json`, screenshots: true });
+  await page.goto(`${base}/${build}/${PATHS[pageName]}`, { waitUntil: 'load', timeout: 120000 });
+  if (traceLoad) {
+    // the load trace covers exactly the first 5 s of every page, so all of them open on the same range
+    await page.waitForFunction(() => performance.now() >= 5000, { polling: 50 });
+    await page.tracing.stop();
+  }
+  // A visitor looks before they scroll: wait until the page is quiet (lazy images in view loaded too), then 1.5 s.
+  await page.waitForNetworkIdle({ idleTime: 1000, timeout: 20000 }).catch(() => {});
+  await wait(1500);
+  await JOURNEYS[pageName](page);
+  await wait(1000);
+  // Hide the page, as a visitor leaving does: web-vitals reports its final values on visibilitychange.
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await wait(200);
+  if (trace && !traceLoad) await page.tracing.stop();
+  const m = await page.evaluate(() => window.__cwv);
+  await page.close();
+  return {
+    build, page: pageName,
+    lcp: m.LCP?.value ?? null, cls: m.CLS?.value ?? 0, inp: m.INP?.value ?? null,
+    fcp: m.FCP?.value ?? null, ttfb: m.TTFB?.value ?? null,
+    inpTarget: m.INP?.target ?? '', clsTarget: m.CLS?.target ?? '', lcpTarget: m.LCP?.target ?? '',
+    errors,
+  };
+}
+
+const browser = await puppeteer.launch({ headless: false, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
+const all = [];
+mkdirSync(trace ? 'proof/traces' : 'bench/results', { recursive: true });
+for (let i = 0; i < runs; i++) {
+  for (const build of [...builds].sort(() => Math.random() - 0.5)) {
+    for (const pageName of Object.keys(JOURNEYS).filter((p) => !onlyPage || p === onlyPage)) {
+      const r = { run: i, ...(await visit(browser, build, pageName)) };
+      all.push(r);
+      console.log(JSON.stringify(r));
+    }
+  }
+  writeFileSync(trace ? `proof/traces/metrics${traceLoad ? '-load' : ''}.json` : process.env.OUT || 'bench/results/real-chrome.json', JSON.stringify(all, null, 2) + '\n');
+}
+await browser.close();
+
+const pct = (a, p) => { const s = a.filter((v) => v !== null).sort((x, y) => x - y); if (!s.length) return NaN; const i = (s.length - 1) * p; const lo = Math.floor(i); return s[lo] + (s[Math.ceil(i)] - s[lo]) * (i - lo); };
+console.log(`\nReal Chrome, ${runs} runs per page and build (phone, CPU 4x, slow 4G). median / p75`);
+console.log('page     build        LCP ms          INP ms        CLS             FCP ms        TTFB ms     errors');
+for (const p of Object.keys(JOURNEYS)) for (const b of builds) {
+  const rs = all.filter((r) => r.build === b && r.page === p);
+  if (!rs.length) continue;
+  const f = (k, d = 0) => `${pct(rs.map((r) => r[k]), 0.5).toFixed(d)} / ${pct(rs.map((r) => r[k]), 0.75).toFixed(d)}`.padEnd(15);
+  console.log(p.padEnd(8), b.padEnd(10), f('lcp'), f('inp'), f('cls', 3), f('fcp'), f('ttfb'), rs.flatMap((r) => r.errors).length);
+}

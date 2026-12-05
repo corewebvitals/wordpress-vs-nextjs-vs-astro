@@ -1,0 +1,19 @@
+{
+  "name": "Fieldnote",
+  "tagline": "Practical notes for people who walk",
+  "intro": "Fieldnote is a magazine about walking and hiking: the everyday skills, the gear worth carrying, the planning that saves a day and the weather you will meet on the way. Short, honest and written to be used.",
+  "about": "Fieldnote is a demo magazine. The same site has been built three times, in WordPress, Next.js and Astro, to compare how fast each one loads. The articles, authors, quotes and places are invented, and nothing here is real advice or a real publication.",
+  "categories": {
+    "Skills": "Map reading, pacing, navigation and the habits that make you a calmer, more capable walker.",
+    "Gear": "Honest notes on socks, layers, boots and the other kit that earns its place in your bag.",
+    "Planning": "How to pick a route, pack a bag and start a day so that it goes the way you hoped.",
+    "Weather": "Reading the sky, dressing for rain and understanding what the day is about to do."
+  },
+  "faq": [
+    {"q": "How far should a beginner walk in a day?", "a": "Start with a distance you can finish comfortably, such as five to ten kilometres on easy ground. Add a little each week and let how you feel decide, not the number."},
+    {"q": "How much water should I carry?", "a": "A litre for a short walk and more for a long or warm day is a common starting point. Carry a little extra, and sip regularly rather than waiting until you are thirsty."},
+    {"q": "Do I need walking poles?", "a": "No, but many people find them useful on long descents and steep climbs because they share the load with your arms. Try a pair on a familiar route before relying on them."},
+    {"q": "What should I eat on a walk?", "a": "Simple food you enjoy and can eat easily: fruit, nuts, sandwiches and something sweet. Eat small amounts through the day instead of waiting for one big stop."},
+    {"q": "Is it better to walk alone or in a group?", "a": "Both have their pleasures. A group shares the load and the fun, while a solo walk gives you quiet and freedom. Whichever you choose, tell someone your plan before you set off."}
+  ]
+}

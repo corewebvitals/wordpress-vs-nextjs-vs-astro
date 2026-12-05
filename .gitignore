@@ -1,0 +1,33 @@
+node_modules/
+.plugin/
+wordpress/site/
+wordpress/wp-cli.phar
+wordpress/.admin-password
+nextjs/.next/
+nextjs/next-env.d.ts
+astro/dist/
+astro/.astro/
+server/logs/
+server/run/
+server/php-fpm.local.conf
+# raw runs stay local; the logs of the final runs are kept
+bench/raw/*
+!bench/raw/navigation.log
+!bench/raw/real-chrome.log
+!bench/raw/interactions.log
+!bench/raw/lighthouse.log
+!bench/raw/ttfb.log
+# traces: only the gzipped ones (the raw JSON is 15-45 MB each)
+proof/traces/*.json
+!proof/traces/metrics*.json
+.DS_Store
+nextjs/app/site.css
+nextjs/app/fonts/
+nextjs/lib/*.json
+nextjs/public/images/
+astro/src/styles/site.css
+astro/src/scripts/site.js
+astro/src/fonts/
+astro/src/lib/*.json
+astro/src/images/
+content/images/

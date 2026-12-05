@@ -1,0 +1,59 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { articles, site, FEATURE_SIZES, WIDTHS, imageOf } from '../lib/content';
+const [feature, ...rest] = articles.slice(0, 7);
+const base = import.meta.env.BASE_URL;
+---
+<Base>
+  <section class="intro wrap">
+    <h1>{site.tagline}</h1>
+    <p>{site.intro}</p>
+  </section>
+
+  <section class="feature wrap" aria-label="Latest article">
+    <a href={`${base}${feature.slug}/`}>
+      <Picture src={imageOf(feature)} formats={['avif']} widths={WIDTHS} sizes={FEATURE_SIZES} alt={feature.image.alt} loading="eager" fetchpriority="high" decoding="async" />
+      <div class="feature-text">
+        <p class="eyebrow">{feature.category}</p>
+        <h2>{feature.title}</h2>
+        <p class="lead">{feature.excerpt}</p>
+        <p class="meta">By {feature.author} · <time datetime={feature.date}>{feature.dateDisplay}</time> · {feature.readingTime} min read</p>
+      </div>
+    </a>
+  </section>
+
+  <section class="wrap">
+    <div class="section-head">
+      <h2>Latest articles</h2>
+      <a href={`${base}articles/`}>All articles</a>
+    </div>
+    <ul class="cards">
+      {rest.map((a) => <Card article={a} />)}
+    </ul>
+  </section>
+
+  <section class="faq wrap">
+    <h2>Questions walkers ask</h2>
+    {site.faq.map((item) => (
+      <details>
+        <summary>{item.q}</summary>
+        <p>{item.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="wrap">
+    <div class="signup">
+      <h2>One walk-worthy email a month</h2>
+      <p>New articles and a short note from the trail. No spam, unsubscribe any time.</p>
+      <form novalidate>
+        <label class="visually-hidden" for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Subscribe</button>
+        <p class="signup-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,51 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/site.css';
+import { CATEGORIES, site } from '../lib/content';
+import { version } from 'astro/package.json';
+interface Props { title?: string; description?: string }
+const { title, description = site.intro } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const fullTitle = title ? `${title} – ${site.name}` : `${site.name} – ${site.tagline}`;
+// The same rules the WordPress build prints (Core Web Vitals plugin, speculation "Custom": prerender, eager):
+// every internal link is prerendered as early as Chrome allows.
+const rules = {
+  prerender: [{ source: 'document', where: { href_matches: `${base}*` }, eagerness: 'eager' }],
+};
+---
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={description}>
+<Font cssVariable="--font-inter" preload />
+<style is:global>:root { --font: var(--font-inter), system-ui, sans-serif; }</style>
+<script type="speculationrules" set:html={JSON.stringify(rules)} />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href={base}><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 27 12.5 9l6.2 10.4 3.8-5.4L30 27z"/></svg>Fieldnote</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href={`${base}articles/`}>All articles</a></li>
+        {CATEGORIES.map(([slug, name]) => <li><a href={`${base}articles/#${slug}`}>{name}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main"><slot /></main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>{site.about}</p>
+    <p class="built">This copy: Astro {version.split('.').slice(0, 2).join('.')} (static build, no framework JavaScript)</p>
+    <p>The same site in <a href="/wordpress/">WordPress</a> and <a href="/nextjs/">Next.js</a>. Photos from Unsplash, credited under each article.</p>
+  </div>
+</footer>
+<script src="../scripts/site.js"></script>
+</body>
+</html>

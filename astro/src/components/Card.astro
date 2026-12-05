@@ -1,0 +1,18 @@
+---
+import { Picture } from 'astro:assets';
+import { CARD_SIZES, WIDTHS, imageOf, type Article } from '../lib/content';
+interface Props { article: Article }
+const { article } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<li class="card" data-category={article.categorySlug}>
+  <a href={`${base}${article.slug}/`}>
+    <Picture src={imageOf(article)} formats={['avif']} widths={WIDTHS} sizes={CARD_SIZES} alt={article.image.alt} loading="lazy" decoding="async" />
+    <div class="card-body">
+      <p class="eyebrow">{article.category}</p>
+      <h3>{article.title}</h3>
+      <p class="excerpt">{article.excerpt}</p>
+      <p class="meta"><time datetime={article.date}>{article.dateDisplay}</time> · {article.readingTime} min read</p>
+    </div>
+  </a>
+</li>

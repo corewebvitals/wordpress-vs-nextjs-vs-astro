@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One site, three frameworks: WordPress, Next.js, Astro</title>
+<meta name="description" content="The same small magazine built three times, each the fast way: WordPress with a page cache, Next.js prerendered with ISR, Astro static.">
+<style>
+body{margin:0;font:400 1.0625rem/1.6 system-ui,sans-serif;background:#f7f5f0;color:#1d2320}
+main{max-width:720px;margin:0 auto;padding:48px 20px}
+h1{font-size:2.25rem;line-height:1.15;letter-spacing:-.02em;margin:0 0 .5em}
+ul{list-style:none;padding:0;display:grid;gap:12px}
+a.site{display:block;padding:18px 20px;background:#fff;border:1px solid #e2ded4;border-radius:10px;text-decoration:none;color:inherit}
+a.site strong{display:block;font-size:1.25rem}
+a.site span{color:#5b625e;font-size:.9375rem}
+a.site:hover strong{color:#2f6b4f}
+</style>
+</head>
+<body>
+<main>
+<h1>One site, three frameworks</h1>
+<p>The same small magazine, built three times and each one set up the fast way. Same design, same text, same photos, same server. Open them, click around, and run them through PageSpeed Insights yourself.</p>
+<ul>
+<li><a class="site" href="/wordpress/"><strong>WordPress</strong><span>WordPress 7.1, a lean classic theme, vanilla JavaScript, and the Core Web Vitals plugin with its page cache</span></a></li>
+<li><a class="site" href="/nextjs/"><strong>Next.js</strong><span>Next.js 16, App Router, server components, every page prerendered with ISR</span></a></li>
+<li><a class="site" href="/astro/"><strong>Astro</strong><span>Astro 7, a static build, the same vanilla JavaScript, no framework code in the browser</span></a></li>
+</ul>
+<p>The code and the measurements: <a href="https://github.com/corewebvitals/wordpress-vs-nextjs-vs-astro">github.com/corewebvitals/wordpress-vs-nextjs-vs-astro</a></p>
+</main>
+</body>
+</html>

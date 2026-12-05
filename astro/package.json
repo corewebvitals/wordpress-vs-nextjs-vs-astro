@@ -1,0 +1,16 @@
+{
+  "name": "fieldnote-astro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 3102",
+    "build": "astro build",
+    "preview": "astro preview --port 3102",
+    "prebuild": "node scripts/copy-shared.mjs",
+    "predev": "node scripts/copy-shared.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.14",
+    "sharp": "latest"
+  }
+}
