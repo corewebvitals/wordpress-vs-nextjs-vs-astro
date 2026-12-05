@@ -110,9 +110,9 @@ column looks better on two articles: with a line of its own per request the hero
    behind it: first paint at 1.9 s. Fixed with `inlineStylesheets: 'always'`. And Next.js offered a 1,280 px image
    where WordPress and Astro jumped from 1,024 to 1,536, so a phone at DPR 3 downloaded 135 kB instead of about
    100 kB. All three now offer the same widths.
-4. **Don't preload the font.** Even after the image, a preloaded font often shares the line with it: half of the
-   WordPress and Astro article visits took 1.55 s instead of 1.2 s. Without the preload, Astro's article landed at
-   1.23 s every time ([variant](bench/results/real-chrome-astro-article-no-font-preload.json)). With a fallback
+4. **Don't preload the font.** Even after the image, a preloaded font often shares the line with it: 19 of 25
+   WordPress and 10 of 25 Astro article visits took about 1.55 s instead of 1.2 s. Without the preload, Astro's article
+   landed at 1.23 s every time ([variant](bench/results/real-chrome-astro-article-no-font-preload.json)). With a fallback
    scaled to the font's metrics the later swap shifts nothing. Removed in all three.
 5. **The plugin only for what a theme can't do.** Our WordPress plugin ran with its default settings: it combined
    the CSS into a file, deferred the script, caught early taps to replay them later, and picked the eager images

@@ -59,15 +59,15 @@ Files: `real-chrome-devtools-line`, `-shared-line-font-first`, `-shared-line-css
    image preload first (Astro: `getImage()` in the layout; Next.js: `preload: false` on the font, `priority` on the
    hero), and the first archive card eager with `fetchpriority="high"`.
 3. **The stylesheet behind the LCP image, and a missing width.** With the image preload first, Astro's 2 kB
-   render-blocking stylesheet now queued behind the image and the font: first paint at 1.9 s instead of 1.0 s
-   (traces: the CSS file finished at 1,877 ms, after the 136 kB image). Fixed with `inlineStylesheets: 'always'`.
+   render-blocking stylesheet now queued behind the image and the font: first paint at 1.9 s (0.88 s once the CSS was
+   inline; traces: the CSS file finished at 1,877 ms, after the 136 kB image). Fixed with `inlineStylesheets: 'always'`.
    WordPress loaded the plugin's combined stylesheet as a file too at that point, but asked for it about 20 ms before the image, so it
    arrives first. And Next.js offered a 1,280 px image where WordPress and Astro jumped from 1,024 to 1,536: at DPR 3 a
    phone picks 1,536 there (135 kB instead of 85–100 kB). All three now have the same widths.
 4. **A preloaded font shares the line with the LCP image.** With the image preload first and the font preload after
-   it, the server still sends both at once often enough: half of the WordPress and Astro article visits landed at
-   1.2 s, the other half at 1.55 s; Next.js (no font preload) at 1.24 s every time. The Astro article without the font
-   preload, 25 rounds: 1,232 ms median, 1,244 ms p75, no slow half
+   it, the server still sends both at once often enough: 19 of 25 WordPress and 10 of 25 Astro article visits
+   landed at about 1.55 s instead of 1.2 s; Next.js (no font preload) at 1.24 s every time. The Astro article without the font
+   preload, 25 rounds: 1,232 ms median, 1,244 ms p75, none slow
    ([real-chrome-astro-article-no-font-preload.json](bench/results/real-chrome-astro-article-no-font-preload.json)).
    With a fallback scaled to the font's metrics the later swap shifts nothing, so the preload bought nothing. Removed
    in all three.
