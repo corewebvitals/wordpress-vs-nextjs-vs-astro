@@ -1,5 +1,5 @@
-// Fieldnote, WordPress: the cart and search adapters for shared/site.js (see the contract at the top of that file).
-// Loaded before site.js in the same deferred file, so site.js finds them when it starts.
+// Fieldnote, WordPress: the cart adapter for shared/site.js (see the contract at the top of that file).
+// Loaded before site.js in the same deferred file, so site.js finds it when it starts.
 //
 // CART: WooCommerce's own cart through the Store API. The pages come from the page cache and are the same for everyone,
 // so nothing personal is in the HTML: the Store API's Cart-Token (kept in localStorage) says whose cart it is, and with
@@ -9,11 +9,9 @@
 // Shipping and the total are left out: site.js computes them (free from €75, otherwise €4.95), WooCommerce's shipping
 // calculation is off.
 //
-// SEARCH: the catalog from the Store API products endpoint and the journal from the WP REST posts endpoint, searched in
-// the browser, in the result shapes site.js renders. The theme adds the card fields (image, category, cart image).
+// Search has no adapter: site.js asks the theme's search route (/wp-json/fieldnote/v1/search, see functions.php).
 (() => {
   const STORE = '__STORE_API__';
-  const WP = '__WP_API__';
   const TOKEN_KEY = 'fieldnote-cart-token';
   const CART_KEY = 'fieldnote-cart'; // the key site.js listens to across tabs
   const storage = {
@@ -23,7 +21,6 @@
   const path = (url) => { try { const u = new URL(url, location.href); return u.pathname + u.search; } catch { return ''; } };
   const text = (html) => new DOMParser().parseFromString(String(html ?? ''), 'text/html').documentElement.textContent;
   const cents = (value, minor = 2) => Math.round(Number(value || 0) * 10 ** (2 - minor));
-  const money = (c) => `€${(c / 100).toFixed(2)}`;
 
   const empty = { items: [], count: 0, subtotal: 0 };
   const toCart = (data) => {
@@ -128,57 +125,6 @@
     async clear() {
       await cartCall('DELETE', 'cart/items');
       return cartCall('GET', 'cart');
-    },
-  };
-
-  // ---- Search ---------------------------------------------------------------------------------------------------------
-  // The catalog from the Store API (products endpoint) and the journal from the REST API (posts endpoint), each fetched
-  // once per page and searched in the browser with the same rules as the other builds' index: every query word in the
-  // name, category, short description or SKU (posts: title, excerpt, category); more words in the name first, then
-  // catalog order. WordPress's own ?search= matches other fields (the long description, not the category), so its
-  // results would differ from the other two builds.
-  const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const getJson = async (url) => {
-    const res = await fetch(url, { credentials: 'omit', headers: { Accept: 'application/json' } });
-    if (!res.ok) throw new Error(`search ${res.status}`);
-    return res.json();
-  };
-  let catalog = null;
-  const loadIndex = () =>
-    (catalog ||= Promise.all([
-      getJson(`${STORE}products?per_page=100&orderby=menu_order&order=asc&_fields=id,sku,name,short_description,prices,is_in_stock,type,extensions`),
-      getJson(`${WP}posts?per_page=100&orderby=date&order=desc&_fields=fieldnote`),
-    ]).then(([products, posts]) => ({
-      products: products.map((p) => {
-        const f = p.extensions?.fieldnote || {};
-        const minor = p.prices?.currency_minor_unit ?? 2;
-        const price = cents(p.prices?.price, minor);
-        const regular = cents(p.prices?.regular_price, minor);
-        const onSale = regular > price;
-        return {
-          id: p.id, sku: p.sku, name: text(p.name), url: f.url, category: f.category, short: text(p.short_description), price,
-          regularPrice: onSale ? regular : null, priceDisplay: money(price), regularPriceDisplay: onSale ? money(regular) : null,
-          inStock: Boolean(p.is_in_stock), hasSizes: p.type === 'variable', image: f.image, cartImage: f.cartImage,
-        };
-      }),
-      posts: posts.map((p) => p.fieldnote),
-    })).catch((e) => { catalog = null; throw e; }));
-  globalThis.fieldnoteSearchAdapter = {
-    async search(q) {
-      const data = await loadIndex();
-      const terms = norm(q).split(/\s+/).filter(Boolean);
-      const rank = (list, fields) =>
-        list
-          .map((item, order) => {
-            const all = fields.map((f) => norm(item[f])).join(' ');
-            if (!terms.every((t) => all.includes(t))) return null;
-            const name = norm(item[fields[0]]);
-            return { item, order, score: terms.filter((t) => name.includes(t)).length };
-          })
-          .filter(Boolean)
-          .sort((a, b) => b.score - a.score || a.order - b.order)
-          .map((r) => r.item);
-      return { products: rank(data.products, ['name', 'category', 'short', 'sku']), posts: rank(data.posts, ['title', 'excerpt', 'category']) };
     },
   };
 })();

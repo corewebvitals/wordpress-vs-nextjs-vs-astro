@@ -3,8 +3,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { safeUrl } from '@/lib/store';
 import { AddToCart } from './AddToCart';
 
-// The /search/ page: a static shell with skeleton cards; the results are rendered here from the static index
-// (<basePath>/search-index.json, built at build time), with the same rules and markup as shared/site.js.
+// The /search/ page: a static shell with skeleton cards (the same HTML for every query); the results come from one
+// server query per search (app/api/search) and are rendered here with the same markup and rules as shared/site.js.
 type Img = { src: string; srcset: string; width: number; height: number; alt: string };
 type SearchProduct = {
   id: number; sku: string; name: string; url: string; category: string; short: string; price: number;
@@ -12,42 +12,36 @@ type SearchProduct = {
   hasSizes: boolean; image: Img; cartImage: string;
 };
 type SearchPost = { title: string; url: string; category: string; excerpt: string; dateDisplay: string; date: string; readingTime: number; image: Img };
-type Index = { products: SearchProduct[]; posts: SearchPost[] };
+type Results = { products: SearchProduct[]; posts: SearchPost[] };
 type Found = { q: string; products: SearchProduct[]; posts: SearchPost[] } | { q: string; error: true } | { q: ''; empty: true };
 
+const API = '/nextjs/api/search'; // next.config basePath + app/api/search
 const CARD_SIZES = '(min-width: 1240px) 280px, (min-width: 1024px) 22vw, (min-width: 640px) calc(33vw - 27px), calc(50vw - 26px)';
 const POST_CARD_SIZES = '(min-width: 1240px) 387px, (min-width: 1024px) 31vw, (min-width: 640px) calc(50vw - 30px), calc(100vw - 40px)';
 
-const norm = (s: unknown) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-let index: Promise<Index> | undefined;
-async function search(url: string, q: string) {
-  index ||= fetch(url).then((r) => r.json());
-  const data = await index;
-  const terms = norm(q).split(/\s+/).filter(Boolean);
-  // every term must match; items whose name (or title) holds more of the terms first; then the index order
-  const rank = <T,>(list: T[], fields: (keyof T)[]) =>
-    list
-      .map((item, order) => {
-        const text = fields.map((f) => norm(item[f])).join(' ');
-        if (!terms.every((t) => text.includes(t))) return null;
-        const name = norm(item[fields[0]]);
-        return { item, order, score: terms.filter((t) => name.includes(t)).length };
-      })
-      .filter((r): r is { item: T; order: number; score: number } => r !== null)
-      .sort((a, b) => b.score - a.score || a.order - b.order)
-      .map((r) => r.item);
-  return {
-    products: rank(data.products, ['name', 'category', 'short', 'sku']),
-    posts: rank(data.posts, ['title', 'excerpt', 'category']),
-  };
+const get = async (query: string): Promise<Results> => {
+  const res = await fetch(API + query);
+  if (!res.ok) throw new Error(`search ${res.status}`);
+  return res.json();
+};
+const prerendering = () => (document as Document & { prerendering?: boolean }).prerendering === true;
+
+// The first query starts when this module is evaluated, not after hydration: the request goes out as early as the
+// script allows, and it is <api> + location.search exactly, the URL proxy.ts preloads, so the preload is used.
+// A prerendered page has no query yet (it gets one on activation) and asks nothing here.
+let early: { query: string; results: Promise<Results> } | undefined;
+if (typeof window !== 'undefined' && !prerendering() && new URLSearchParams(location.search).get('q')?.trim()) {
+  early = { query: location.search, results: get(location.search) };
+  early.results.catch(() => {}); // the search reports a failure when it reads this; not an unhandled rejection
 }
 
-function ProductResult({ p }: { p: SearchProduct }) {
+// The first row of results holds the LCP image: those load first
+function ProductResult({ p, first }: { p: SearchProduct; first: boolean }) {
   return (
     <li className="product-card">
       <a href={safeUrl(p.url)}>
         <div className="product-card__media box ar1">
-          <img className="ofc" src={safeUrl(p.image.src)} srcSet={p.image.srcset} sizes={CARD_SIZES} alt={p.image.alt} width={p.image.width} height={p.image.height} decoding="async" />
+          <img className="ofc" src={safeUrl(p.image.src)} srcSet={p.image.srcset} sizes={CARD_SIZES} alt={p.image.alt} width={p.image.width} height={p.image.height} fetchPriority={first ? 'high' : undefined} decoding="async" />
           {!p.inStock ? <span className="badge">Out of stock</span> : p.regularPrice ? <span className="badge badge--sale">Sale</span> : null}
         </div>
         <p className="product-card__cat up muted">{p.category}</p>
@@ -107,15 +101,18 @@ const Skeleton = () => (
   </div>
 );
 
-export function SearchPage({ indexUrl, searchUrl, children }: { indexUrl: string; searchUrl: string; children: React.ReactNode }) {
+export function SearchPage({ searchUrl, children }: { searchUrl: string; children: React.ReactNode }) {
   const [status, setStatus] = useState('');
   const [found, setFound] = useState<Found | null>(null); // null: the skeleton (server HTML, before the first search)
   const input = useRef<HTMLInputElement>(null);
   const run = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  async function runSearch(raw: string) {
+  // query: the query string to send (location.search on page load, so a preload of it is used)
+  async function runSearch(raw: string, query = `?q=${encodeURIComponent(raw.trim())}`) {
     const mine = ++run.current;
+    const pending = early?.query === query ? early.results : undefined;
+    early = undefined;
     const q = raw.trim();
     if (!q) {
       setStatus('');
@@ -125,7 +122,7 @@ export function SearchPage({ indexUrl, searchUrl, children }: { indexUrl: string
     setStatus(`Searching for “${q}”…`);
     let result;
     try {
-      result = await search(indexUrl, q);
+      result = await (pending || get(query));
     } catch {
       if (mine === run.current) setStatus('Search is not available right now. Please try again.');
       return;
@@ -141,12 +138,15 @@ export function SearchPage({ indexUrl, searchUrl, children }: { indexUrl: string
     const start = () => {
       const q = new URLSearchParams(location.search).get('q') || '';
       if (input.current) input.current.value = q;
-      runSearch(q);
+      runSearch(q, location.search);
     };
-    start();
+    // A prerendered /search/ has no query yet: it gets one when the visitor's search activates it
+    if (prerendering()) document.addEventListener('prerenderingchange', start, { once: true });
+    else start();
     const onShow = (event: PageTransitionEvent) => event.persisted && start();
     addEventListener('pageshow', onShow);
     return () => {
+      document.removeEventListener('prerenderingchange', start);
       removeEventListener('pageshow', onShow);
       clearTimeout(timer.current);
     };
@@ -172,7 +172,7 @@ export function SearchPage({ indexUrl, searchUrl, children }: { indexUrl: string
           <div>
             <h2>Products ({found.products.length})</h2>
             <ul className="product-grid product-grid--4">
-              {found.products.map((p) => <ProductResult p={p} key={p.id} />)}
+              {found.products.map((p, i) => <ProductResult p={p} first={i < 2} key={p.id} />)}
             </ul>
           </div>
         )}
@@ -191,7 +191,7 @@ export function SearchPage({ indexUrl, searchUrl, children }: { indexUrl: string
   }
 
   return (
-    <div className="wrap" data-search-page="" data-index={indexUrl}>
+    <div className="wrap" data-search-page="" data-search-api={API}>
       {children}
       <form className="fx search-form" role="search" action={searchUrl} method="get" data-search-form="" onSubmit={submit}>
         <label className="sr" htmlFor="search-q">Search products and journal</label>

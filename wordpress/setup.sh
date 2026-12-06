@@ -82,7 +82,7 @@ wp eval '
 
 # Theme: the template files plus the shared front end. assets/ gets the two minified stylesheets as they are
 # (shared/css/min: site.css and shop.css, each under 15 kB), the icon map (shared/icons.svg, used as <use href>) and
-# the two fonts; site.js goes to assets/src/, from which fn_assets() builds assets/fieldnote.js (the WordPress adapters,
+# the two fonts; site.js goes to assets/src/, from which fn_assets() builds assets/fieldnote.js (the WordPress cart adapter,
 # then site.js).
 cp -R theme/fieldnote "$SITE/wp-content/themes/"
 mkdir -p "$SITE/wp-content/themes/fieldnote/assets/src"
@@ -92,7 +92,7 @@ cp "$ROOT/shared/site.js" "$SITE/wp-content/themes/fieldnote/assets/src/"
 wp theme activate fieldnote --quiet
 
 wp eval-file import.php "$ROOT"
-wp eval 'fn_assets(true);'   # the stylesheets and the deferred script (adapters + site.js, with this site's API paths)
+wp eval 'fn_assets(true);'   # the stylesheets and the deferred script (cart adapter + site.js, with this site's Store API path)
 wp rewrite flush --quiet
 
 CWV_PLUGIN_VERSION=${CWV_PLUGIN_VERSION:-8.0.0}
@@ -108,8 +108,11 @@ else
   wp plugin activate wp-core-web-vitals   # default settings: page cache and advanced-cache dropin on
   # The theme is built right, so the plugin only does what a theme can't: the page cache (served by its
   # advanced-cache dropin) and the speculation rules, set to "Custom", prerender, eager. The plugin already leaves out
-  # WooCommerce's cart and checkout; the search page is excluded too (its results depend on ?q=, and those URLs are
-  # left out by WordPress anyway). Every front-end optimisation is off: the theme orders the head, links its CSS, defers
+  # WooCommerce's cart and checkout; the search page is excluded too (site.js prerenders /search/ itself when the
+  # header search gets focus). The page cache keeps one copy of /search/: ?q= is a parameter it doesn't know, so
+  # /search/?q=... is served from that copy (the HTML is the same for every query) and never written as a page of its
+  # own; on such a hit WordPress doesn't run, so the preload of the query comes from Caddy (server/Caddyfile), not the
+  # theme. Every front-end optimisation is off: the theme orders the head, links its CSS, defers
   # its one script and sets lazy/eager/fetchpriority itself. Then the page cache is cleared.
   wp eval '$s = get_option("wpcwv_settings");
     $s["cwv_combine_css"] = 0; // an int since plugin 8 (0 off, 1 smart bundles): false would read as the default, on

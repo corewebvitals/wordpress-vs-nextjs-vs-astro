@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { version } from 'next/package.json';
-import { CartButton, HeaderShell, MenuButton, SearchToggle } from '@/components/Header';
+import { CartButton, HeaderSearch, HeaderShell, MenuButton, SearchToggle } from '@/components/Header';
 import { Icon, Logo, PaymentIcons } from '@/components/Icon';
 import { MiniCart } from '@/components/MiniCart';
 import { Newsletter } from '@/components/Newsletter';
@@ -129,7 +129,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </li>
               </ul>
             </nav>
-            <form className="header-search" id="header-search" role="search" action={url.search} method="get">
+            <HeaderSearch action={url.search}>
               <div className="header-search__field">
                 <label className="sr" htmlFor="header-search-q">Search products and journal</label>
                 <input className="input header-search__input" id="header-search-q" type="search" name="q" placeholder="Search products and journal" autoComplete="off" />
@@ -138,7 +138,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <span className="sr">Search</span>
                 </button>
               </div>
-            </form>
+            </HeaderSearch>
             <div className="fx header-actions">
               <SearchToggle />
               <a className="icon-btn" href={url.page('contact')}>

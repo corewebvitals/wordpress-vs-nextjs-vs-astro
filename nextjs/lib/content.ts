@@ -70,7 +70,7 @@ export const imageUrl = (file: string, width: number) => {
   const { src } = img(file);
   return getImageProps({ src, width, height: width, alt: '' }).props.src;
 };
-// Exactly `width` px wide (it must be one of next.config's sizes): the search index's short srcset.
+// Exactly `width` px wide (it must be one of next.config's sizes): the search results' short srcset.
 export const imageSrcSet = (file: string, widths: number[]) =>
   widths.map((w) => `${imageUrl(file, w).replace(/([?&]w=)\d+/, `$1${w}`)} ${w}w`).join(', ');
 

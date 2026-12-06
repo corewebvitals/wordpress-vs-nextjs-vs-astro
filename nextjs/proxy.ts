@@ -27,12 +27,26 @@ const links = (shop: boolean) => [...fontLinks, ...[...LAYOUT_CSS, ...(shop ? SH
 const LINK = { shop: links(true), plain: links(false) };
 
 export function proxy(request: NextRequest) {
+  // trailingSlash: true without Next's own redirect (next.config skipTrailingSlashRedirect): the same 308, here. From
+  // the raw URL: nextUrl calls /nextjs and /nextjs/ both "/" and formats its own slash.
+  const raw = new URL(request.url);
+  if (!raw.pathname.endsWith('/') && !/\.[^/]*$/.test(raw.pathname)) {
+    raw.pathname += '/';
+    return NextResponse.redirect(raw, 308);
+  }
+  const { pathname } = request.nextUrl;
   const response = NextResponse.next();
-  response.headers.set('Link', shopPage.test(request.nextUrl.pathname) ? LINK.shop : LINK.plain);
+  let link = shopPage.test(pathname) ? LINK.shop : LINK.plain;
+  // /search/?q=...: the page's first query, which the search page asks for as <api> + location.search exactly, so
+  // the results are on their way while the HTML and the scripts load. The HTML itself stays the same for every query.
+  // The query string as the browser sent it (next.config skipProxyUrlNormalize: Next's own copy turns %20 into +).
+  if (pathname === '/search/' && raw.search) link += `, <${BASE}/api/search${raw.search}>; rel=preload; as=fetch; crossorigin`;
+  response.headers.set('Link', link);
   return response;
 }
 
-// HTML pages only: not the scripts, images, stylesheets, fonts or the search index
+// Pages only (their Link header and their trailing-slash redirect): not the scripts, images, stylesheets, fonts or the
+// search API
 export const config = {
-  matcher: ['/((?!_next/|css/|images/|search-index\\.json|icons\\.svg|favicon\\.ico).*)'],
+  matcher: ['/', '/((?!_next/|api/|css/|images/|icons\\.svg|favicon\\.ico).*)'],
 };

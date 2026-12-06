@@ -24,12 +24,17 @@
 //                size: string | null, price: number, qty: number }
 //              key is unique per line (local: "<id>|<size>"; store: the Store API item key).
 //
-// SEARCH ADAPTER
-// The /search/ page renders results client-side. Default: `index`, which fetches the static JSON index named in
-// [data-search-page][data-index] once and filters it in the browser. WordPress defines
-// `window.fieldnoteSearchAdapter` (Store API products?search= + WP REST posts) BEFORE this script.
+// SEARCH API
+// The /search/ page renders results client-side from one server query per search, as a real shop does (Arjen,
+// 2026-12-06: no cached search index in the browser, it doesn't scale to a real catalogue). Every build has an
+// endpoint, named in [data-search-page][data-search-api]: WordPress a REST route with a real database query, Next.js
+// a route handler and Astro a small search service, both with an artificial delay as long as the WordPress query.
 //
-//   adapter.search(q)  -> Promise<{ products: SearchProduct[], posts: SearchPost[] }>   products first
+//   GET <api>?q=<query>  -> { products: SearchProduct[], posts: SearchPost[] }   ranked, products first
+//   The first query of a page load asks for <api> + location.search exactly, so a server that sends
+//   `Link: <api?query>; rel=preload; as=fetch; crossorigin` for /search/?q=... gets its preload used.
+//   /search/ is the same HTML for every query (the server sends `No-Vary-Search: params=("q")`): focusing the header
+//   search prerenders /search/, and the search that follows activates that prerender with its own ?q=.
 //   SearchProduct = { id, sku, name, url, category, price, regularPrice: number|null, priceDisplay,
 //                     regularPriceDisplay: string|null, inStock: boolean, hasSizes: boolean,
 //                     image: { src, srcset, width, height, alt }, cartImage }
@@ -52,7 +57,7 @@
 //   Checkout: form[data-checkout-form] (+ [data-checkout-summary], [data-checkout-done] hidden, [data-checkout-msg])
 //   Forms:    form[data-newsletter-form] > .form-msg; form[data-contact-form] + its next sibling [data-form-done].
 //             Fields: .field > label + .input/.select/.textarea#id + p.field__error#<id>-error
-//   Search:   [data-search-page][data-index] > form[data-search-form] input[name=q], [data-search-status],
+//   Search:   [data-search-page][data-search-api] > form[data-search-form] input[name=q], [data-search-status],
 //             [data-search-results] (server prints skeleton cards here)
 // Markup this script renders (Next.js renders the same; helper classes from base.css: .item line item, .ofc, .r,
 // .muted, .sm, .fx, .sb, .wr, .box, .pad, .split, .link-btn):
@@ -285,33 +290,13 @@ function validate(form) {
 
 // ---- Search page -----------------------------------------------------------------------------------------------
 const searchPage = $('[data-search-page]');
-const indexSearch = (url) => {
-  let index;
-  const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  return {
-    async search(q) {
-      index ||= fetch(url).then((r) => r.json());
-      const data = await index;
-      const terms = norm(q).split(/\s+/).filter(Boolean);
-      const rank = (list, fields) =>
-        list
-          .map((item, order) => {
-            const text = fields.map((f) => norm(item[f])).join(' ');
-            if (!terms.every((t) => text.includes(t))) return null;
-            const name = norm(item[fields[0]]);
-            return { item, order, score: terms.filter((t) => name.includes(t)).length };
-          })
-          .filter(Boolean)
-          .sort((a, b) => b.score - a.score || a.order - b.order)
-          .map((r) => r.item);
-      return {
-        products: rank(data.products, ['name', 'category', 'short', 'sku']),
-        posts: rank(data.posts, ['title', 'excerpt', 'category']),
-      };
-    },
-  };
+const searchApi = (api) => async (query) => {
+  const res = await fetch(api + query);
+  if (!res.ok) throw new Error(`search ${res.status}`);
+  return res.json();
 };
-const productCard = (p) => {
+// The first row of results holds the LCP image: those load first
+const productCard = (p, i) => {
   const badgeHtml = !p.inStock
     ? '<span class="badge">Out of stock</span>'
     : p.regularPrice
@@ -323,20 +308,21 @@ const productCard = (p) => {
     : p.hasSizes
       ? `<a class="btn btn--secondary btn--small" href="${safeUrl(p.url)}">Choose size</a>`
       : `<button class="btn btn--primary btn--small" type="button" data-add-to-cart data-id="${esc(p.id)}" data-sku="${esc(p.sku)}" data-name="${esc(p.name)}" data-price="${esc(p.price)}" data-url="${esc(p.url)}" data-image="${esc(p.cartImage)}">Add to cart</button>`;
-  return `<li class="product-card"><a href="${safeUrl(p.url)}"><div class="product-card__media box ar1"><img class="ofc" src="${safeUrl(p.image.src)}" srcset="${esc(p.image.srcset)}" sizes="(min-width: 1240px) 280px, (min-width: 1024px) 22vw, (min-width: 640px) calc(33vw - 27px), calc(50vw - 26px)" alt="${esc(p.image.alt)}" width="${esc(p.image.width)}" height="${esc(p.image.height)}" decoding="async">${badgeHtml}</div><p class="product-card__cat up muted">${esc(p.category)}</p><h3>${esc(p.name)}</h3></a><p class="price">${price}</p>${action}</li>`;
+  return `<li class="product-card"><a href="${safeUrl(p.url)}"><div class="product-card__media box ar1"><img class="ofc" src="${safeUrl(p.image.src)}" srcset="${esc(p.image.srcset)}" sizes="(min-width: 1240px) 280px, (min-width: 1024px) 22vw, (min-width: 640px) calc(33vw - 27px), calc(50vw - 26px)" alt="${esc(p.image.alt)}" width="${esc(p.image.width)}" height="${esc(p.image.height)}"${i < 2 ? ' fetchpriority="high"' : ''} decoding="async">${badgeHtml}</div><p class="product-card__cat up muted">${esc(p.category)}</p><h3>${esc(p.name)}</h3></a><p class="price">${price}</p>${action}</li>`;
 };
 const postCard = (a) =>
   `<li class="post-card"><a class="box" href="${safeUrl(a.url)}"><img class="ofc ar32" src="${safeUrl(a.image.src)}" srcset="${esc(a.image.srcset)}" sizes="(min-width: 1240px) 387px, (min-width: 1024px) 31vw, (min-width: 640px) calc(50vw - 30px), calc(100vw - 40px)" alt="${esc(a.image.alt)}" width="${esc(a.image.width)}" height="${esc(a.image.height)}" loading="lazy" decoding="async"><div class="g post-card__body"><p class="up accent">${esc(a.category)}</p><h3>${esc(a.title)}</h3><p class="muted">${esc(a.excerpt)}</p><p class="muted sm"><time datetime="${esc(a.date)}">${esc(a.dateDisplay)}</time> · ${esc(a.readingTime)} min read</p></div></a></li>`;
 
 if (searchPage) {
-  const search = globalThis.fieldnoteSearchAdapter || indexSearch(searchPage.dataset.index);
+  const search = searchApi(searchPage.dataset.searchApi);
   const form = $('[data-search-form]', searchPage);
   const input = form.elements.q;
   const status = $('[data-search-status]', searchPage);
   const results = $('[data-search-results]', searchPage);
   let run = 0;
   const empty = (text) => `<div class="search-empty box muted"><p>${text}</p></div>`;
-  const runSearch = async (q) => {
+  // query: the query string to send (location.search on page load, so a preload of it is used)
+  const runSearch = async (q, query = `?q=${encodeURIComponent(q.trim())}`) => {
     const mine = ++run;
     q = q.trim();
     if (!q) {
@@ -347,7 +333,7 @@ if (searchPage) {
     status.textContent = `Searching for “${q}”…`;
     let found;
     try {
-      found = await search.search(q);
+      found = await search(query);
     } catch {
       if (mine === run) status.textContent = 'Search is not available right now. Please try again.';
       return;
@@ -357,7 +343,7 @@ if (searchPage) {
     status.textContent = n ? `${n} ${n === 1 ? 'result' : 'results'} for “${q}”` : `No results for “${q}”`;
     results.innerHTML = n
       ? (found.products.length
-          ? `<div><h2>Products (${found.products.length})</h2><ul class="product-grid product-grid--4">${found.products.map(productCard).join('')}</ul></div>`
+          ? `<div><h2>Products (${found.products.length})</h2><ul class="product-grid product-grid--4">${found.products.map((p, i) => productCard(p, i)).join('')}</ul></div>`
           : '') +
         (found.posts.length
           ? `<div><h2>From the journal (${found.posts.length})</h2><ul class="post-grid post-grid--3">${found.posts.map(postCard).join('')}</ul></div>`
@@ -367,9 +353,11 @@ if (searchPage) {
   const start = () => {
     const q = new URLSearchParams(location.search).get('q') || '';
     input.value = q;
-    runSearch(q);
+    runSearch(q, location.search);
   };
-  start();
+  // A prerendered /search/ has no query yet: it gets one when the visitor's search activates it
+  if (document.prerendering) document.addEventListener('prerenderingchange', start, { once: true });
+  else start();
   let timer;
   input.addEventListener('input', () => {
     clearTimeout(timer);
@@ -388,6 +376,27 @@ if (searchPage) {
   });
   addEventListener('pageshow', (event) => event.persisted && start());
 }
+
+// ---- Header search: prerender /search/ as soon as the visitor starts a search --------------------------------
+// One prerender of the empty /search/ page (its HTML is the same for every query); the search itself navigates to
+// /search/?q=..., which activates it. Not on /search/ itself: that page searches in place.
+const headerSearch = $('form.header-search');
+if (headerSearch && !searchPage && HTMLScriptElement.supports?.('speculationrules')) {
+  headerSearch.addEventListener('focusin', () => {
+    const rules = document.createElement('script');
+    rules.type = 'speculationrules';
+    rules.textContent = JSON.stringify({
+      prerender: [{ source: 'list', urls: [headerSearch.action], expects_no_vary_search: 'params=("q")' }],
+    });
+    document.head.append(rules);
+  }, { once: true });
+}
+headerSearch?.addEventListener('submit', (event) => {
+  const q = headerSearch.elements.q.value.trim();
+  if (!q || searchPage) return;
+  event.preventDefault();
+  location.assign(`${headerSearch.action}?q=${encodeURIComponent(q)}`);
+});
 
 // ---- Clicks: one listener for the whole page --------------------------------------------------------------------
 document.addEventListener('click', async (event) => {

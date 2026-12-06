@@ -94,11 +94,17 @@ same CSS, same images, same behaviour. Differences only where the framework itse
 - **Search** (Arjen, 2026-12-06): `/search/` is a static shell. It reads `q` from the URL, shows skeleton cards (the
   same size as the real cards, so nothing shifts) and renders the results client-side: products first (name,
   category, short text, SKU), then journal posts (title, excerpt). Empty state (no query) and a no-results state.
-  The field on the page updates the results as you type (debounced, INP stays good). Astro and Next.js fetch a small
-  static index built at build time (`<base>/search-index.json`); WordPress asks the Store API
-  (`/wp-json/wc/store/v1/products?search=`) and the WP REST posts endpoint. One rendering script with a
-  `searchAdapter` (like the cart's storage adapter); the result shape and DOM contract are documented at the top of
-  `shared/site.js`.
+  The field on the page updates the results as you type (debounced, INP stays good).
+  **One server query per search** (Arjen, 2026-12-06: a cached search index in the browser doesn't generalise to a
+  real catalogue): WordPress a REST route with a real database query (`/wp-json/fieldnote/v1/search`, ~34 ms);
+  Next.js a route handler (`/nextjs/api/search`) and Astro a small service (`astro/search-server.mjs`,
+  `/astro/api/search`) that rank the catalogue and wait an artificial delay "that most resembles a real query" (31 ms
+  + ranking = the WordPress route's time). The same ranking rules and result shape in all three (`shared/site.js`,
+  SEARCH API). Speed, the same in all three: the query is preloaded with the HTML (`Link: <api?q>; rel=preload;
+  as=fetch`; Caddy for WordPress and Astro, proxy.ts for Next.js); `/search/` is one HTML for every query
+  (`No-Vary-Search: params=("q")`, `Cache-Control: no-store` so a stored page and its preload are never reused for
+  another query); focusing the header search prerenders `/search/`, Enter activates it with the query; the first two
+  result images get `fetchpriority="high"`.
 
 ## Cart (the part that must work)
 

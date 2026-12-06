@@ -17,6 +17,20 @@
 		format json
 	}
 
+	# /search/ is the same HTML for every query (the results come from a search API in the browser), so a prerendered
+	# or cached /search/ may serve any ?q=. One place for all three builds, as a web server config would do it.
+	# Not stored in the HTTP cache (no-store): a stored /search/?q=boot would be reused for ?q=tent, with boot's preload.
+	@search path /wordpress/search/ /nextjs/search/ /astro/search/
+	header @search No-Vary-Search `params=("q")`
+	header @search >Cache-Control "no-store"
+
+	# The search page's query, preloaded with the HTML (Next.js sends its own from proxy.ts)
+	@wpsearch {
+		path /wordpress/search/
+		query q=*
+	}
+	header @wpsearch +Link `</wordpress/wp-json/fieldnote/v1/search?{query}>; rel=preload; as=fetch; crossorigin`
+
 	# WordPress 7.1 + Core Web Vitals plugin (php-fpm, page cache in the advanced-cache dropin)
 	@wpstatic path /wordpress/wp-content/* /wordpress/wp-includes/*
 	header @wpstatic Cache-Control "public, max-age=31536000"
@@ -32,6 +46,16 @@
 	handle /nextjs* {
 		reverse_proxy 127.0.0.1:3101
 	}
+
+	# Astro 7 (static build, served as files). Its search API is a small service (astro/search-server.mjs).
+	handle /astro/api/* {
+		reverse_proxy 127.0.0.1:3103
+	}
+	@astrosearch {
+		path /astro/search/
+		query q=*
+	}
+	header @astrosearch +Link `</astro/api/search?{query}>; rel=preload; as=fetch; crossorigin`
 
 	# Astro 7 (static build, served as files)
 	@astroassets path /astro/_astro/*

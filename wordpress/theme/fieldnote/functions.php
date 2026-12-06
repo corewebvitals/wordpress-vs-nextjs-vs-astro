@@ -123,7 +123,7 @@ add_filter('pre_get_document_title', 'fn_document_title');
 //   1. the two font preloads, with their @font-face rules (priority 1; the metric-matched fallback faces are in site.css)
 //   2. the stylesheets, enqueued: site.css, plus shop.css on the page types that use it (wp_print_styles, priority 8)
 //   3. the LCP image preload, then the title and the description (priority 9)
-// The one script (the WordPress adapters, then site.js) is enqueued deferred, in the footer.
+// The one script (the WordPress cart adapter, then site.js) is enqueued deferred, in the footer.
 add_action('wp_head', function () {
 	$dir = fn_rel(get_template_directory_uri() . '/assets/');
 	foreach (FN_FONTS as $family => [$file, $weight]) {
@@ -185,8 +185,8 @@ function fn_stylesheets(): array {
 
 /**
  * The front-end files under assets/: the stylesheets are shared/css/min/*.css, copied by setup.sh and served as they
- * are; fieldnote.js is built here from the WordPress adapters (js/store-api.js, with this site's API paths) followed by
- * the shared site.js (one deferred file, so the adapters exist before site.js runs; comment lines left out). Rebuilt by
+ * are; fieldnote.js is built here from the WordPress cart adapter (js/store-api.js, with this site's API path) followed by
+ * the shared site.js (one deferred file, so the adapter exists before site.js runs; comment lines left out). Rebuilt by
  * setup.sh, or here when missing. Returns file name => [URL, content hash for the ?ver=]; the printed tags make the URL root-relative.
  * @return array<string, array{string, string}>
  */
@@ -200,8 +200,8 @@ function fn_assets(bool $rebuild = false): array {
 	if ($rebuild || !is_file("$dir/fieldnote.js")) {
 		$strip   = fn(string $js) => preg_replace('~^\s*//.*\R~m', '', $js);
 		$adapter = str_replace(
-			['__STORE_API__', '__WP_API__'],
-			[wp_make_link_relative(rest_url('wc/store/v1/')), wp_make_link_relative(rest_url('wp/v2/'))],
+			'__STORE_API__',
+			wp_make_link_relative(rest_url('wc/store/v1/')),
 			file_get_contents(get_template_directory() . '/js/store-api.js')
 		);
 		file_put_contents("$dir/fieldnote.js", $strip($adapter) . "\n" . $strip(file_get_contents("$dir/src/site.js")));
@@ -255,52 +255,159 @@ add_action('template_redirect', function () {
 	}
 }, 1);
 
-// ---- Data for the browser: Store API products and REST posts in the shape the search page renders -------------------
-// The product card's image, category and cart image, next to the Store API's own prices, stock and type. Registered
-// on init: woocommerce_blocks_loaded has already fired (on plugins_loaded) when a theme's functions.php is loaded.
-add_action('init', function () {
-	if (!function_exists('woocommerce_store_api_register_endpoint_data')) {
-		return;
-	}
-	woocommerce_store_api_register_endpoint_data([
-		'endpoint'        => \Automattic\WooCommerce\StoreApi\Schemas\V1\ProductSchema::IDENTIFIER,
-		'namespace'       => 'fieldnote',
-		'data_callback'   => function ($product) {
-			$image = (int) $product->get_image_id();
-			$cat   = fn_product_category($product);
-			return [
-				'url'       => fn_rel(get_permalink($product->get_id())),
-				'category'  => $cat ? $cat->name : '',
-				'image'     => fn_image_data($image, FN_SEARCH_WIDTHS),
-				'cartImage' => fn_rel((string) wp_get_attachment_image_url($image, 'woocommerce_thumbnail')),
-			];
+// ---- Search API: /wp-json/fieldnote/v1/search?q=... -------------------------------------------------------------------
+// One database query per search, as a real shop does: no catalogue in the browser and no cached copy of the catalogue
+// or the results on the server (Arjen, 2026-12-06). The same rules as the other builds: lowercase, accents off, split on
+// whitespace; a product matches when every word is in its name, category, short description or SKU, a post when every
+// word is in its title, excerpt or category; more words in the name first, then the shop's order (posts: newest first).
+// The database finds the candidates (LIKE per word over the joined fields); PHP then checks each candidate against the
+// exact text the page shows (the short description without its HTML, the one category a card prints) and ranks them.
+// WordPress's own ?search= matches other fields (the long description, not the category), so it would find other items.
+// Public and read only: no nonce, no cookies needed.
+add_action('rest_api_init', function () {
+	register_rest_route('fieldnote/v1', '/search', [
+		'methods'             => 'GET',
+		'permission_callback' => '__return_true',
+		'args'                => ['q' => ['type' => 'string', 'default' => '']],
+		'callback'            => function (WP_REST_Request $request) {
+			$terms    = fn_search_terms((string) $request['q']);
+			$response = rest_ensure_response(['products' => fn_search_products($terms), 'posts' => fn_search_posts($terms)]);
+			$response->header('Cache-Control', 'no-store');
+			return $response;
 		},
-		'schema_callback' => fn() => [
-			'url'       => ['type' => 'string', 'readonly' => true],
-			'category'  => ['type' => 'string', 'readonly' => true],
-			'image'     => ['type' => 'object', 'readonly' => true],
-			'cartImage' => ['type' => 'string', 'readonly' => true],
-		],
-		'schema_type'     => ARRAY_A,
 	]);
 });
 
-add_action('rest_api_init', function () {
-	register_rest_field('post', 'fieldnote', [
-		'get_callback' => function (array $post) {
-			$p   = get_post($post['id']);
-			$cat = fn_post_category($p);
-			return [
-				'title'       => $p->post_title,
-				'url'         => fn_rel(get_permalink($p)),
-				'category'    => $cat ? $cat->name : '',
-				'excerpt'     => $p->post_excerpt,
-				'date'        => get_the_date('Y-m-d', $p),
-				'dateDisplay' => get_the_date('F j, Y', $p),
-				'readingTime' => (int) get_post_meta($p->ID, 'fn_reading_time', true),
-				'image'       => fn_image_data((int) get_post_thumbnail_id($p), [400, 640, 768]),
-			];
-		},
-		'schema'       => ['type' => 'object', 'context' => ['view'], 'readonly' => true],
-	]);
-});
+/** The text a search compares: lowercase, accents off (NFD, combining marks removed), as the browser builds do it. */
+function fn_search_norm(string $text): string {
+	$text = mb_strtolower($text, 'UTF-8');
+	$text = class_exists('Normalizer') ? (Normalizer::normalize($text, Normalizer::FORM_D) ?: $text) : remove_accents($text);
+	return preg_replace('/[\x{0300}-\x{036f}]/u', '', $text);
+}
+
+/** @return string[] the words of a query (UCP: any Unicode space splits, as JavaScript's \s does) */
+function fn_search_terms(string $q): array {
+	return preg_split('/(*UCP)\s+/u', fn_search_norm($q), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+}
+
+/** The plain text of stored HTML (short descriptions, excerpts): what the card shows and the search compares. */
+function fn_plain(string $html): string {
+	return html_entity_decode(wp_strip_all_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+}
+
+/**
+ * Candidates for a search: published items of one post type in which every word occurs in at least one of the columns or
+ * in the name of one of the item's terms in $taxonomy, in the order the shop lists them. $join and $where add to the query.
+ * @param string[] $terms @param string[] $columns @return int[]
+ */
+function fn_search_candidates(string $post_type, string $taxonomy, array $terms, array $columns, string $join, string $where, string $order): array {
+	global $wpdb;
+	$match = [];
+	$args  = [$post_type];
+	foreach ($terms as $term) {
+		$like = '%' . $wpdb->esc_like($term) . '%';
+		$or   = array_map(fn($col) => "$col LIKE %s", $columns);
+		$or[] = "EXISTS (SELECT 1 FROM $wpdb->term_relationships tr JOIN $wpdb->term_taxonomy tt ON tt.term_taxonomy_id = tr.term_taxonomy_id"
+			. " JOIN $wpdb->terms t ON t.term_id = tt.term_id WHERE tr.object_id = p.ID AND tt.taxonomy = %s AND t.name LIKE %s)";
+		$match[] = '(' . implode(' OR ', $or) . ')';
+		array_push($args, ...array_fill(0, count($columns), $like));
+		array_push($args, $taxonomy, $like);
+	}
+	$sql = "SELECT p.ID FROM $wpdb->posts p $join WHERE p.post_type = %s AND p.post_status = 'publish' $where AND "
+		. implode(' AND ', $match) . " ORDER BY $order";
+	return array_map('intval', $wpdb->get_col($wpdb->prepare($sql, $args)));
+}
+
+/**
+ * Keeps the items in which every word occurs in the joined fields, sorted by how many words are in the first field (the
+ * name), stable, so equal scores keep the candidates' order.
+ * @param array[] $items @param string[] $fields @param string[] $terms
+ */
+function fn_search_rank(array $items, array $fields, array $terms): array {
+	$ranked = [];
+	foreach ($items as $item) {
+		$all = fn_search_norm(implode(' ', array_map(fn($f) => (string) $item[$f], $fields)));
+		foreach ($terms as $term) {
+			if (!str_contains($all, $term)) {
+				continue 2;
+			}
+		}
+		$name     = fn_search_norm((string) $item[$fields[0]]);
+		$ranked[] = [count(array_filter($terms, fn($t) => str_contains($name, $t))), $item];
+	}
+	usort($ranked, fn($a, $b) => $b[0] <=> $a[0]);
+	return array_column($ranked, 1);
+}
+
+/** @param string[] $terms @return array[] SearchProduct (shared/site.js) */
+function fn_search_products(array $terms): array {
+	global $wpdb;
+	if (!$terms) {
+		return [];
+	}
+	// The SKU from WooCommerce's lookup table (the parent product's row; variations have their own). Products hidden from
+	// search (catalog visibility "shop only" or "hidden") are left out, as in WooCommerce's own search.
+	$hidden = (int) (get_term_by('name', 'exclude-from-search', 'product_visibility')->term_taxonomy_id ?? 0);
+	$ids    = fn_search_candidates('product', 'product_cat', $terms, ['p.post_title', 'p.post_excerpt', 'l.sku'],
+		"LEFT JOIN {$wpdb->prefix}wc_product_meta_lookup l ON l.product_id = p.ID",
+		$hidden ? "AND NOT EXISTS (SELECT 1 FROM $wpdb->term_relationships hv WHERE hv.object_id = p.ID AND hv.term_taxonomy_id = $hidden)" : '',
+		'p.menu_order ASC, p.post_title ASC');
+	fn_search_prime($ids);
+	$items = array_filter(array_map(fn($id) => ($p = wc_get_product($id)) ? fn_search_product($p) : null, $ids));
+	return fn_search_rank(array_values($items), ['name', 'category', 'short', 'sku'], $terms);
+}
+
+/** @param string[] $terms @return array[] SearchPost (shared/site.js) */
+function fn_search_posts(array $terms): array {
+	if (!$terms) {
+		return [];
+	}
+	$ids = fn_search_candidates('post', 'category', $terms, ['p.post_title', 'p.post_excerpt'], '', '', 'p.post_date DESC, p.ID DESC');
+	fn_search_prime($ids);
+	$items = array_map(fn($id) => fn_search_post(get_post($id)), $ids);
+	return fn_search_rank($items, ['title', 'excerpt', 'category'], $terms);
+}
+
+/** Loads the results, their terms and meta, then their images, in a few queries instead of a few per result. */
+function fn_search_prime(array $ids): void {
+	_prime_post_caches($ids);
+	_prime_post_caches(array_filter(array_map(fn($id) => (int) get_post_thumbnail_id($id), $ids)));
+}
+
+/** A product as the search page renders it: the card's fields, prices in cents. */
+function fn_search_product(WC_Product $product): array {
+	$image  = (int) $product->get_image_id();
+	$cat    = fn_product_category($product);
+	$prices = fn_prices($product);
+	return [
+		'id'                  => $product->get_id(),
+		'sku'                 => $product->get_sku(),
+		'name'                => $product->get_name(),
+		'url'                 => fn_rel(get_permalink($product->get_id())),
+		'category'            => $cat ? $cat->name : '',
+		'short'               => fn_plain($product->get_short_description()),
+		'price'               => $prices['price'],
+		'regularPrice'        => $prices['regular'],
+		'priceDisplay'        => fn_money($prices['price']),
+		'regularPriceDisplay' => $prices['regular'] === null ? null : fn_money($prices['regular']),
+		'inStock'             => $product->is_in_stock(),
+		'hasSizes'            => $product->is_type('variable'),
+		'image'               => fn_image_data($image, FN_SEARCH_WIDTHS),
+		'cartImage'           => fn_rel((string) wp_get_attachment_image_url($image, 'woocommerce_thumbnail')),
+	];
+}
+
+/** A journal post as the search page renders it. */
+function fn_search_post(WP_Post $p): array {
+	$cat = fn_post_category($p);
+	return [
+		'title'       => $p->post_title,
+		'url'         => fn_rel(get_permalink($p)),
+		'category'    => $cat ? $cat->name : '',
+		'excerpt'     => $p->post_excerpt,
+		'date'        => get_the_date('Y-m-d', $p),
+		'dateDisplay' => get_the_date('F j, Y', $p),
+		'readingTime' => (int) get_post_meta($p->ID, 'fn_reading_time', true),
+		'image'       => fn_image_data((int) get_post_thumbnail_id($p), [400, 640, 768]),
+	];
+}

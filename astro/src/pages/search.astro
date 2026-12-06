@@ -2,11 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { base, url } from '../lib/content';
-// A static shell: the results are rendered in the browser from /search-index.json (WordPress: Store API + REST).
+// A static shell, the same for every query: the results come from the search API, one query per search
+// (astro/search-server.mjs; WordPress: a REST route with a database query).
 // The skeleton cards have the same size as real cards, so nothing moves when the results arrive.
 ---
 <Base title="Search" description="Search the Fieldnote shop and journal.">
-  <div class="wrap" data-search-page data-index={`${base}search-index.json`}>
+  <div class="wrap" data-search-page data-search-api={`${base}api/search`}>
     <Breadcrumbs items={[{ name: 'Home', href: url.home }, { name: 'Search' }]} />
     <header class="page-head g gs"><h1>Search</h1></header>
     <form class="fx search-form" role="search" action={url.search} method="get" data-search-form>

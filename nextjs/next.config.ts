@@ -3,6 +3,13 @@ import type { NextConfig } from 'next';
 const config: NextConfig = {
   basePath: '/nextjs',
   trailingSlash: true,
+  // The search API answers at /nextjs/api/search, without the slash (the URL all three builds share, and the one the
+  // search page's preload names): Next's own trailing-slash redirect would answer it with a 308. proxy.ts redirects
+  // every other path as that redirect did.
+  skipTrailingSlashRedirect: true,
+  // proxy.ts preloads the search page's query string as the browser sent it; Next's normalised URL re-encodes it (a
+  // space sent as %20 comes back as +), and a preload under another URL goes unused
+  skipProxyUrlNormalize: true,
   compress: false, // Caddy compresses all three builds the same way
   poweredByHeader: false,
   turbopack: { root: __dirname },
