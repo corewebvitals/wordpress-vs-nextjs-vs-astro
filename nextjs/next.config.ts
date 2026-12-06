@@ -16,6 +16,7 @@ const config: NextConfig = {
     return [
       // versioned by ?v=<content hash>: cache for a year, like the hashed files of the other two builds
       { source: '/css/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+      { source: '/icons.svg', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
     ];
   },
 };

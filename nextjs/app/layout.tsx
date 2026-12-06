@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { version } from 'next/package.json';
 import { CartButton, HeaderShell, MenuButton, SearchToggle } from '@/components/Header';
-import { Icon } from '@/components/Icon';
+import { Icon, Logo, PaymentIcons } from '@/components/Icon';
 import { MiniCart } from '@/components/MiniCart';
 import { Newsletter } from '@/components/Newsletter';
 import { Overlay } from '@/components/Overlay';
@@ -90,9 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap fx site-header__inner">
             <MenuButton />
             <a className="logo fx" href={url.home}>
-              <svg viewBox="0 0 32 32" aria-hidden="true">
-                <path fill="currentColor" d="M2 27 12.5 9l6.2 10.4 3.8-5.4L30 27z" />
-              </svg>
+              <Logo />
               Fieldnote
             </a>
             <nav className="main-nav" aria-label="Main">
@@ -232,21 +230,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           <div className="wrap g site-footer__bottom">
             <ul className="fx wr payment-icons" aria-label="Payment methods (demo: nothing is charged)">
-              <li>
-                <svg viewBox="0 0 46 30" role="img" aria-label="Credit card"><rect x=".5" y=".5" width="45" height="29" rx="4" fill="#2c3430" stroke="#48524c" /><rect x="6" y="9" width="9" height="7" rx="1.5" fill="#d9b44a" /><rect x="6" y="20" width="22" height="2.5" rx="1" fill="#8e9892" /></svg>
-              </li>
-              <li>
-                <svg viewBox="0 0 46 30" role="img" aria-label="Debit card"><rect x=".5" y=".5" width="45" height="29" rx="4" fill="#2c3430" stroke="#48524c" /><circle cx="19" cy="15" r="7" fill="#c9cfca" /><circle cx="27" cy="15" r="7" fill="#8e9892" fillOpacity=".85" /></svg>
-              </li>
-              <li>
-                <svg viewBox="0 0 46 30" role="img" aria-label="Bank transfer"><rect x=".5" y=".5" width="45" height="29" rx="4" fill="#2c3430" stroke="#48524c" /><path d="M23 6 13 11h20L23 6zM15 13h3v8h-3zM21.5 13h3v8h-3zM28 13h3v8h-3zM12 22h22v2H12z" fill="#c9cfca" /></svg>
-              </li>
-              <li>
-                <svg viewBox="0 0 46 30" role="img" aria-label="Mobile wallet"><rect x=".5" y=".5" width="45" height="29" rx="4" fill="#2c3430" stroke="#48524c" /><rect x="18" y="5" width="10" height="20" rx="2" fill="none" stroke="#c9cfca" strokeWidth="1.6" /><circle cx="23" cy="21.5" r="1" fill="#c9cfca" /></svg>
-              </li>
-              <li>
-                <svg viewBox="0 0 46 30" role="img" aria-label="Pay later"><rect x=".5" y=".5" width="45" height="29" rx="4" fill="#2c3430" stroke="#48524c" /><circle cx="23" cy="15" r="8" fill="none" stroke="#c9cfca" strokeWidth="1.6" /><path d="M23 10v5l3.5 2" fill="none" stroke="#c9cfca" strokeWidth="1.6" strokeLinecap="round" /></svg>
-              </li>
+              <PaymentIcons />
             </ul>
             <p>© 2026 {site.store.name}. {site.about}</p>
             <p className="built">This copy: Next.js {version.split('.').slice(0, 2).join('.')} (App Router, server components, prerendered + ISR)</p>

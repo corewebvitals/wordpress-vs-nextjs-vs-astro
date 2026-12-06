@@ -34,5 +34,5 @@ export function proxy(request: NextRequest) {
 
 // HTML pages only: not the scripts, images, stylesheets, fonts or the search index
 export const config = {
-  matcher: ['/((?!_next/|css/|images/|search-index\\.json|favicon\\.ico).*)'],
+  matcher: ['/((?!_next/|css/|images/|search-index\\.json|icons\\.svg|favicon\\.ico).*)'],
 };

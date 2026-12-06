@@ -207,7 +207,7 @@ function fn_assets(bool $rebuild = false): array {
 		file_put_contents("$dir/fieldnote.js", $strip($adapter) . "\n" . $strip(file_get_contents("$dir/src/site.js")));
 	}
 	$assets = [];
-	foreach (array_merge(glob("$dir/*.css"), ["$dir/fieldnote.js"]) as $file) {
+	foreach (array_merge(glob("$dir/*.css"), ["$dir/fieldnote.js", "$dir/icons.svg"]) as $file) {
 		$assets[basename($file)] = ["$uri/" . basename($file), substr(md5_file($file), 0, 10)];
 	}
 	return $assets;

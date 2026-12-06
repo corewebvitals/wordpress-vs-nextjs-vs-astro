@@ -1,4 +1,5 @@
 ---
+import icons from '../styles/icons.svg?no-inline';
 import { Font, getImage } from 'astro:assets';
 // The shared CSS: two files, each at most 15 kB (Arjen, 2026-12-06), as few as possible: site.css on every page and
 // shop.css after it on home, product, cart, checkout and contact (docs/shop-spec.md). Each `?url` import is emitted
@@ -83,7 +84,7 @@ const about = [
 <header class="site-header">
   <div class="wrap fx site-header__inner">
     <button class="icon-btn menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" data-menu-open><Icon name="menu" /><span class="sr">Menu</span></button>
-    <a class="logo fx" href={url.home}><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 27 12.5 9l6.2 10.4 3.8-5.4L30 27z"/></svg>Fieldnote</a>
+    <a class="logo fx" href={url.home}><svg width="28" height="28" aria-hidden="true"><use href={`${icons}#logo`} /></svg>Fieldnote</a>
     <nav class="main-nav" aria-label="Main">
       <ul class="main-nav__list">
         <li class="main-nav__item main-nav__item--mega">
@@ -189,11 +190,11 @@ const about = [
   </div>
   <div class="wrap g site-footer__bottom">
     <ul class="fx wr payment-icons" aria-label="Payment methods (demo: nothing is charged)">
-      <li><svg viewBox="0 0 46 30" role="img" aria-label="Credit card"><rect x=".5" y=".5" width="45" height="29" rx="4" fill="#2c3430" stroke="#48524c"/><rect x="6" y="9" width="9" height="7" rx="1.5" fill="#d9b44a"/><rect x="6" y="20" width="22" height="2.5" rx="1" fill="#8e9892"/></svg></li>
-      <li><svg viewBox="0 0 46 30" role="img" aria-label="Debit card"><rect x=".5" y=".5" width="45" height="29" rx="4" fill="#2c3430" stroke="#48524c"/><circle cx="19" cy="15" r="7" fill="#c9cfca"/><circle cx="27" cy="15" r="7" fill="#8e9892" fill-opacity=".85"/></svg></li>
-      <li><svg viewBox="0 0 46 30" role="img" aria-label="Bank transfer"><rect x=".5" y=".5" width="45" height="29" rx="4" fill="#2c3430" stroke="#48524c"/><path d="M23 6 13 11h20L23 6zM15 13h3v8h-3zM21.5 13h3v8h-3zM28 13h3v8h-3zM12 22h22v2H12z" fill="#c9cfca"/></svg></li>
-      <li><svg viewBox="0 0 46 30" role="img" aria-label="Mobile wallet"><rect x=".5" y=".5" width="45" height="29" rx="4" fill="#2c3430" stroke="#48524c"/><rect x="18" y="5" width="10" height="20" rx="2" fill="none" stroke="#c9cfca" stroke-width="1.6"/><circle cx="23" cy="21.5" r="1" fill="#c9cfca"/></svg></li>
-      <li><svg viewBox="0 0 46 30" role="img" aria-label="Pay later"><rect x=".5" y=".5" width="45" height="29" rx="4" fill="#2c3430" stroke="#48524c"/><circle cx="23" cy="15" r="8" fill="none" stroke="#c9cfca" stroke-width="1.6"/><path d="M23 10v5l3.5 2" fill="none" stroke="#c9cfca" stroke-width="1.6" stroke-linecap="round"/></svg></li>
+      <li><svg width="46" height="30" role="img" aria-label="Credit card"><use href={`${icons}#pay-credit`} /></svg></li>
+      <li><svg width="46" height="30" role="img" aria-label="Debit card"><use href={`${icons}#pay-debit`} /></svg></li>
+      <li><svg width="46" height="30" role="img" aria-label="Bank transfer"><use href={`${icons}#pay-bank`} /></svg></li>
+      <li><svg width="46" height="30" role="img" aria-label="Mobile wallet"><use href={`${icons}#pay-wallet`} /></svg></li>
+      <li><svg width="46" height="30" role="img" aria-label="Pay later"><use href={`${icons}#pay-later`} /></svg></li>
     </ul>
     <p>© 2026 {site.store.name}. {site.about}</p>
     <p class="built">This copy: Astro {version.split('.').slice(0, 2).join('.')} (static build, no framework JavaScript)</p>

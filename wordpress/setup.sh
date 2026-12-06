@@ -81,11 +81,12 @@ wp eval '
   delete_transient("_wc_activation_redirect");'
 
 # Theme: the template files plus the shared front end. assets/ gets the two minified stylesheets as they are
-# (shared/css/min: site.css and shop.css, each under 15 kB) and the two fonts; site.js goes to assets/src/, from which
-# fn_assets() builds assets/fieldnote.js (the WordPress adapters, then site.js).
+# (shared/css/min: site.css and shop.css, each under 15 kB), the icon map (shared/icons.svg, used as <use href>) and
+# the two fonts; site.js goes to assets/src/, from which fn_assets() builds assets/fieldnote.js (the WordPress adapters,
+# then site.js).
 cp -R theme/fieldnote "$SITE/wp-content/themes/"
 mkdir -p "$SITE/wp-content/themes/fieldnote/assets/src"
-cp "$ROOT"/shared/css/min/*.css "$ROOT"/shared/fonts/inter-latin-400-700.woff2 "$ROOT"/shared/fonts/fraunces-latin-600.woff2 \
+cp "$ROOT"/shared/css/min/*.css "$ROOT"/shared/icons.svg "$ROOT"/shared/fonts/inter-latin-400-700.woff2 "$ROOT"/shared/fonts/fraunces-latin-600.woff2 \
    "$SITE/wp-content/themes/fieldnote/assets/"
 cp "$ROOT/shared/site.js" "$SITE/wp-content/themes/fieldnote/assets/src/"
 wp theme activate fieldnote --quiet

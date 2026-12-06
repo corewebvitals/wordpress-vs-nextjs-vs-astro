@@ -13,6 +13,9 @@ mkdirSync('public/css', { recursive: true });
 for (const f of readdirSync('../shared/css/min').filter((f) => f.endsWith('.css'))) cpSync(`../shared/css/min/${f}`, `public/css/${f}`);
 const css = {};
 for (const f of readdirSync('public/css')) css[f] = createHash('sha256').update(readFileSync(`public/css/${f}`)).digest('hex').slice(0, 10);
+// The icon map (one SVG sprite, <use href="…#name">), served the same way: public/icons.svg?v=<content hash>
+cpSync('../shared/icons.svg', 'public/icons.svg');
+css['icons.svg'] = createHash('sha256').update(readFileSync('public/icons.svg')).digest('hex').slice(0, 10);
 writeFileSync('lib/css.json', JSON.stringify(css));
 rmSync('app/site.css', { force: true });
 for (const f of readdirSync('../shared/fonts').filter((f) => f.endsWith('.woff2'))) cpSync(`../shared/fonts/${f}`, `app/fonts/${f}`);
