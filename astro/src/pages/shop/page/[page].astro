@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ShopListing from '../../../components/ShopListing.astro';
+import { CARD_SIZES, SHOP_PER_PAGE, img, pageCount, products, url } from '../../../lib/content';
+export function getStaticPaths() {
+  return Array.from({ length: pageCount(products.length, SHOP_PER_PAGE) - 1 }, (_, i) => ({ params: { page: String(i + 2) } }));
+}
+const page = Number(Astro.params.page);
+const pages = pageCount(products.length, SHOP_PER_PAGE);
+const start = (page - 1) * SHOP_PER_PAGE;
+const items = products.slice(start, start + SHOP_PER_PAGE);
+---
+<Base title={`Shop – page ${page}`} description={`Page ${page} of ${pages} of the Fieldnote shop.`} lcp={{ src: img(items[0].images[0].file), sizes: CARD_SIZES }}>
+  <ShopListing title="Shop" intro="Everything we sell, from boots to binoculars. Free shipping over €75, and 30 days to send it back." items={items} total={products.length} first={start + 1} page={page} pages={pages} pageHref={url.shop} />
+</Base>

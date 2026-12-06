@@ -6,6 +6,7 @@ date: 2026-09-30
 author: Tom Ashby
 excerpt: "You do not need a degree to spot a change coming. A few cloud shapes and a little patience tell you more about the afternoon than most apps do."
 readingTime: 3
+relatedProducts: ["stormline-rain-jacket", "gust-wind-jacket"]
 ---
 
 A forecast is a prediction for a region; the sky is a report on the spot where you are standing. Learning to read the clouds does not replace the forecast, but it lets you notice when the day is stepping away from it. A few shapes and habits are all you need.

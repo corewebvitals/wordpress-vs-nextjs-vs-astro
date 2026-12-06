@@ -6,6 +6,7 @@ date: 2026-10-19
 author: Ines Duarte
 excerpt: "A good route plan includes the places where you can stop, shorten or turn back. Build those escape points in before you leave and the day gets calmer."
 readingTime: 3
+relatedProducts: ["waymark-handheld-gps", "pocket-dial-compass"]
 ---
 
 Most of us plan a walk by drawing the line from start to finish and adding up the distance. It is a fine beginning. But a route is only as good as its weakest moment, and the weakest moment rarely shows up on the map. It arrives when someone is tired, the weather has turned or the daylight is thinner than expected. That is when you want options.

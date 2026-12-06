@@ -1,8 +1,8 @@
 {
   "name": "Fieldnote",
-  "tagline": "Practical notes for people who walk",
-  "intro": "Fieldnote is a magazine about walking and hiking: the everyday skills, the gear worth carrying, the planning that saves a day and the weather you will meet on the way. Short, honest and written to be used.",
-  "about": "Fieldnote is a demo magazine. The same site has been built three times, in WordPress, Next.js and Astro, to compare how fast each one loads. The articles, authors, quotes and places are invented, and nothing here is real advice or a real publication.",
+  "tagline": "Outdoor gear and field notes",
+  "intro": "Fieldnote is an outdoor shop with a journal: boots, packs, jackets, camping and navigation gear, and practical notes for people who walk. Free shipping over €75 and 30-day returns.",
+  "about": "Fieldnote is a demo shop. The same site has been built three times, in WordPress (WooCommerce), Next.js and Astro, to compare how fast each one loads. The products, prices, people, store and journal are invented, and nothing can be bought.",
   "categories": {
     "Skills": "Map reading, pacing, navigation and the habits that make you a calmer, more capable walker.",
     "Gear": "Honest notes on socks, layers, boots and the other kit that earns its place in your bag.",
@@ -10,10 +10,75 @@
     "Weather": "Reading the sky, dressing for rain and understanding what the day is about to do."
   },
   "faq": [
-    {"q": "How far should a beginner walk in a day?", "a": "Start with a distance you can finish comfortably, such as five to ten kilometres on easy ground. Add a little each week and let how you feel decide, not the number."},
-    {"q": "How much water should I carry?", "a": "A litre for a short walk and more for a long or warm day is a common starting point. Carry a little extra, and sip regularly rather than waiting until you are thirsty."},
-    {"q": "Do I need walking poles?", "a": "No, but many people find them useful on long descents and steep climbs because they share the load with your arms. Try a pair on a familiar route before relying on them."},
-    {"q": "What should I eat on a walk?", "a": "Simple food you enjoy and can eat easily: fruit, nuts, sandwiches and something sweet. Eat small amounts through the day instead of waiting for one big stop."},
-    {"q": "Is it better to walk alone or in a group?", "a": "Both have their pleasures. A group shares the load and the fun, while a solo walk gives you quiet and freedom. Whichever you choose, tell someone your plan before you set off."}
-  ]
+    {
+      "q": "How far should a beginner walk in a day?",
+      "a": "Start with a distance you can finish comfortably, such as five to ten kilometres on easy ground. Add a little each week and let how you feel decide, not the number."
+    },
+    {
+      "q": "How much water should I carry?",
+      "a": "A litre for a short walk and more for a long or warm day is a common starting point. Carry a little extra, and sip regularly rather than waiting until you are thirsty."
+    },
+    {
+      "q": "Do I need walking poles?",
+      "a": "No, but many people find them useful on long descents and steep climbs because they share the load with your arms. Try a pair on a familiar route before relying on them."
+    },
+    {
+      "q": "What should I eat on a walk?",
+      "a": "Simple food you enjoy and can eat easily: fruit, nuts, sandwiches and something sweet. Eat small amounts through the day instead of waiting for one big stop."
+    },
+    {
+      "q": "Is it better to walk alone or in a group?",
+      "a": "Both have their pleasures. A group shares the load and the fun, while a solo walk gives you quiet and freedom. Whichever you choose, tell someone your plan before you set off."
+    }
+  ],
+  "topbar": "Free shipping over €75 · 30-day returns",
+  "hero": {
+    "title": "Gear that earns its place in your bag",
+    "text": "Boots, packs, shells and shelters we would take ourselves, and notes on how to use them well.",
+    "image": {
+      "id": 29,
+      "alt": "Snow-covered mountain ridges under a clear sky"
+    }
+  },
+  "usps": [
+    {
+      "title": "Free shipping over €75",
+      "text": "Otherwise €4.95. Ordered before 15:00, shipped the same day."
+    },
+    {
+      "title": "30-day returns",
+      "text": "Unworn and in the original packaging? Send it back within 30 days."
+    },
+    {
+      "title": "Advice from walkers",
+      "text": "Ask us about fit, sizes or what to pack. We answer within a working day."
+    }
+  ],
+  "store": {
+    "name": "Fieldnote Outdoor",
+    "street": "Riverside 14",
+    "city": "1234 AB Fieldtown",
+    "country": "The Netherlands",
+    "phone": "+31 00 123 4567",
+    "phoneHref": "+31001234567",
+    "email": "hello@fieldnote.example",
+    "hours": [
+      [
+        "Monday–Friday",
+        "10:00–18:00"
+      ],
+      [
+        "Saturday",
+        "10:00–17:00"
+      ],
+      [
+        "Sunday",
+        "Closed"
+      ]
+    ]
+  },
+  "shipping": {
+    "freeFrom": 7500,
+    "cost": 495
+  }
 }

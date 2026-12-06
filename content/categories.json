@@ -1,0 +1,8 @@
+[
+  { "slug": "footwear", "name": "Footwear", "description": "Boots, trail shoes and sandals for every kind of path, from muddy fields to rocky ridges.", "image": { "id": 17, "alt": "A gravel path between green fields and tall pine trees" } },
+  { "slug": "backpacks", "name": "Backpacks", "description": "Daypacks, hiking packs and everyday bags that carry well and keep their shape.", "image": { "id": 46, "alt": "A wide view over dry hills and a distant mountain range" } },
+  { "slug": "jackets", "name": "Jackets", "description": "Rain shells, down, wind jackets and anoraks for weather that keeps changing its mind.", "image": { "id": 1061, "alt": "A grassy cliff edge above a long beach and a grey sea" } },
+  { "slug": "camping", "name": "Camping", "description": "Tents, shelters, sleeping bags and a small kitchen for nights out.", "image": { "id": 1022, "alt": "Green northern lights over a single pine tree at night" } },
+  { "slug": "navigation", "name": "Navigation", "description": "Compasses, GPS, map cases and notebooks for finding your way and keeping track of it.", "image": { "id": 1051, "alt": "A wooden jetty running into a calm lake below mountains" } },
+  { "slug": "accessories", "name": "Accessories", "description": "Poles, torches, bottles, socks, hats and the first aid kit you hope you never open.", "image": { "id": 28, "alt": "A forested gorge with a stream running through green trees" } }
+]

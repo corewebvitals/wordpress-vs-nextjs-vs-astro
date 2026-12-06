@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShopListing from '../../components/ShopListing.astro';
+import { CARD_SIZES, SHOP_PER_PAGE, img, pageCount, products, url } from '../../lib/content';
+const items = products.slice(0, SHOP_PER_PAGE);
+---
+<Base title="Shop" description="Every product in the Fieldnote shop: footwear, backpacks, jackets, camping, navigation and accessories." lcp={{ src: img(items[0].images[0].file), sizes: CARD_SIZES }}>
+  <ShopListing title="Shop" intro="Everything we sell, from boots to binoculars. Free shipping over €75, and 30 days to send it back." items={items} total={products.length} first={1} page={1} pages={pageCount(products.length, SHOP_PER_PAGE)} pageHref={url.shop} />
+</Base>

@@ -6,6 +6,7 @@ date: 2026-11-28
 author: Mara Lindqvist
 excerpt: "Those wiggly brown rings on your map are a complete description of the ground ahead. Learn to read them and you can see hills before you reach them."
 readingTime: 4
+relatedProducts: ["bearing-baseplate-compass", "field-map-case", "all-weather-notebook"]
 ---
 
 A map is flat, but the ground is not. Contour lines are how a flat sheet tells you what your legs will be doing in an hour. Once you can read them without effort, a map stops being a drawing and becomes a view of the land, with every hill, saddle and gully in its place.

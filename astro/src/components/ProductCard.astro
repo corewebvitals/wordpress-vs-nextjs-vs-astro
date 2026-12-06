@@ -1,0 +1,24 @@
+---
+import { Picture } from 'astro:assets';
+import Price from './Price.astro';
+import { CARD_SIZES, WIDTHS, cartImage, img, url, type Product } from '../lib/content';
+interface Props { product: Product; priority?: boolean; eager?: boolean }
+const { product: p, priority = false, eager = false } = Astro.props; // priority: the page's LCP image; eager: first row
+const href = url.product(p.slug);
+const image = p.images[0];
+const cartImg = p.inStock && !p.sizes ? await cartImage(p) : null;
+---
+<li class="product-card">
+  <a href={href}>
+    <div class="product-card__media box ar1">
+      <Picture src={img(image.file)} formats={['avif']} widths={WIDTHS} sizes={CARD_SIZES} class="ofc" alt={image.alt} loading={priority || eager ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
+      {!p.inStock ? <span class="badge">Out of stock</span> : p.onSale && <span class="badge badge--sale">Sale</span>}
+    </div>
+    <p class="product-card__cat up muted">{p.categoryName}</p>
+    <h3>{p.name}</h3>
+  </a>
+  <Price product={p} />
+      {!p.inStock ? <a class="btn btn--secondary btn--small" href={href}>View product</a>
+      : p.sizes ? <a class="btn btn--secondary btn--small" href={href}>Choose size</a>
+      : <button class="btn btn--primary btn--small" type="button" data-add-to-cart data-id={p.id} data-sku={p.sku} data-name={p.name} data-price={p.price} data-url={href} data-image={cartImg}>Add to cart</button>}
+</li>

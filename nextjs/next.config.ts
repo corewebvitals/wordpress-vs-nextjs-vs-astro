@@ -12,6 +12,12 @@ const config: NextConfig = {
     imageSizes: [320, 400, 480],
     minimumCacheTTL: 31536000,
   },
+  async headers() {
+    return [
+      // versioned by ?v=<content hash>: cache for a year, like the hashed files of the other two builds
+      { source: '/css/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+    ];
+  },
 };
 
 export default config;

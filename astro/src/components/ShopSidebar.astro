@@ -1,0 +1,28 @@
+---
+import { Picture } from 'astro:assets';
+import { THUMB_WIDTHS, categories, featured, img, products, url } from '../lib/content';
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+<aside class="g sidebar" aria-label="Shop">
+  <section class="widget box pad">
+    <h2>Categories</h2>
+    <ul class="widget__list">
+      <li><a href={url.shop()} aria-current={current === undefined ? 'page' : undefined}>All products <span class="muted sm">{products.length}</span></a></li>
+      {categories.map((c) => <li><a href={url.category(c.slug)} aria-current={current === c.slug ? 'page' : undefined}>{c.name} <span class="muted sm">{c.count}</span></a></li>)}
+    </ul>
+  </section>
+  <section class="widget box pad">
+    <h2>Featured</h2>
+    <ul class="g">
+      {featured.slice(0, 4).map((p) => (
+        <li class="mini-product">
+          <a class="fx" href={url.product(p.slug)}>
+            <Picture src={img(p.images[0].file)} formats={['avif']} widths={THUMB_WIDTHS} sizes="56px" class="ofc r" alt="" loading="lazy" decoding="async" />
+            <span><strong>{p.name}</strong><span class="price">{p.priceDisplay}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</aside>

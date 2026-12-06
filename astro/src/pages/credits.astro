@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { credits, url } from '../lib/content';
+type Credit = (typeof credits)[number] & { authorUrl?: string | null; source?: string };
+const groups = [
+  ['Product photos', (c: Credit) => c.file.startsWith('products/')],
+  ['Home page and categories', (c: Credit) => c.file === 'home-hero.jpg' || c.file.startsWith('categories/')],
+  ['Journal', (c: Credit) => !c.file.includes('/') && c.file !== 'home-hero.jpg'],
+] as const;
+const sourceName = (c: Credit) => ({ flickr: 'Flickr', wikimedia: 'Wikimedia Commons', stocksnap: 'StockSnap', wordpress: 'WordPress Photo Directory' } as Record<string, string>)[c.source ?? ''] ?? (c.license === 'Unsplash License' ? 'Unsplash' : c.source ?? 'source');
+---
+<Base title="Photo credits" description="Who took the photos in this demo shop, and under which license.">
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: 'Home', href: url.home }, { name: 'Photo credits' }]} />
+    <header class="page-head g gs">
+      <h1>Photo credits</h1>
+      <p>Fieldnote is a demo shop, so the product photos are demo photos: openly licensed pictures from Openverse that look like the product, not the product itself. The other photos come from Unsplash. Thank you to every photographer below.</p>
+    </header>
+    {groups.map(([name, test]) => (
+      <section class="section">
+        <h2>{name}</h2>
+        <ul class="credits g gs sm">
+          {(credits as Credit[]).filter(test).map((c) => (
+            <li class="box"><strong>{c.usedFor}</strong>: photo by {c.authorUrl ? <a href={c.authorUrl} rel="nofollow">{c.author}</a> : c.author}, <a href={c.url} rel="nofollow">{sourceName(c)}</a>, {c.licenseUrl ? <a href={c.licenseUrl} rel="license nofollow">{c.license}</a> : c.license}.</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

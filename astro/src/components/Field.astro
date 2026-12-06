@@ -1,0 +1,16 @@
+---
+// One form field: label, control, and a reserved line for its error (no shift when an error appears).
+interface Props {
+  id: string; label: string; name?: string; type?: string; as?: 'input' | 'textarea' | 'select';
+  autocomplete?: string; required?: boolean; full?: boolean; error?: string; options?: string[]; value?: string;
+}
+const { id, label, name = id, type = 'text', as = 'input', autocomplete, required = true, full = false, error, options = [], value } = Astro.props;
+const common = { id, name, required, autocomplete, 'aria-describedby': `${id}-error`, 'data-error': error };
+---
+<div class={`field g${full ? ' field--full' : ''}`}>
+  <label for={id}>{label}{!required && ' (optional)'}</label>
+  {as === 'textarea' ? <textarea class="textarea" {...common} /> :
+   as === 'select' ? <select class="select" {...common}>{options.map((o) => <option value={o} selected={o === value}>{o}</option>)}</select> :
+   <input class="input" type={type} {...common} />}
+  <p class="field__error" id={`${id}-error`}></p>
+</div>

@@ -1,0 +1,99 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Price from '../../components/Price.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { PRODUCT_SIZES, THUMB_WIDTHS, WIDTHS, cartImage, img, products, relatedProducts, url, type Product } from '../../lib/content';
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product: p } = Astro.props as { product: Product };
+const href = url.product(p.slug);
+const main = p.images[0];
+const cartImg = await cartImage(p);
+// One credit line for the photos on this page (CC BY needs it; CC0 and public domain get one too)
+const credits = p.images.map((i) => i.credit);
+---
+<Base shop title={p.name} description={p.short} lcp={{ src: img(main.file), sizes: PRODUCT_SIZES }}>
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: 'Home', href: url.home }, { name: 'Shop', href: url.shop() }, { name: p.categoryName, href: url.category(p.category) }, { name: p.name }]} />
+    <div class="split product">
+      <div class="product__gallery" data-gallery>
+        <div class="gallery__main box ar1">
+          {p.images.map((image, i) => (
+            <div class="gallery__slide" data-slide={i} hidden={i > 0}>
+              <Picture src={img(image.file)} formats={['avif']} widths={WIDTHS} sizes={PRODUCT_SIZES} class="ofc" alt={image.alt} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
+            </div>
+          ))}
+        </div>
+        {p.images.length > 1 && (
+          <ul class="fx gallery__thumbs">
+            {p.images.map((image, i) => (
+              <li><button class="gallery__thumb r" type="button" data-thumb={i} aria-current={i === 0 ? 'true' : 'false'} aria-label={`Show photo ${i + 1} of ${p.images.length}`}>
+                <Picture src={img(image.file)} formats={['avif']} widths={THUMB_WIDTHS} sizes="72px" class="ofc" alt="" loading="lazy" decoding="async" />
+              </button></li>
+            ))}
+          </ul>
+        )}
+        <p class="gallery__credit muted">{credits.length > 1 ? 'Photos' : 'Photo'}: {credits.map((c, i) => <Fragment>{i > 0 && '; '}<a href={c.url} rel="nofollow">{c.author}</a>, {c.licenseUrl ? <a href={c.licenseUrl} rel="license nofollow">{c.license}</a> : c.license}</Fragment>)}. A demo photo, not this exact product.</p>
+      </div>
+      <div class="product__summary g">
+        <p class="up accent"><a href={url.category(p.category)}>{p.categoryName}</a></p>
+        <h1>{p.name}</h1>
+        <Price product={p} />
+        <p class="product__short muted">{p.short}</p>
+        <p class="muted sm">SKU {p.sku}</p>
+        <form class="buy-form box pad g" data-buy-form data-id={p.id} data-sku={p.sku} data-name={p.name} data-price={p.price} data-url={href} data-image={cartImg} novalidate>
+          {p.sizes && (
+            <div class="field g">
+              <label for="size">{p.sizeLabel}</label>
+              <select class="select" id="size" name="size" required disabled={!p.inStock}>
+                <option value="">Choose a size</option>
+                {p.sizes.map((s) => <option value={s}>{s}</option>)}
+              </select>
+            </div>
+          )}
+          <div class="fx">
+            <div class="qty">
+              <button type="button" data-qty-step="-1" aria-label="One less">−</button>
+              <input type="number" name="qty" value="1" min="1" max="10" inputmode="numeric" aria-label="Quantity" disabled={!p.inStock}>
+              <button type="button" data-qty-step="1" aria-label="One more">+</button>
+            </div>
+            <button class="btn btn--primary" type="submit" disabled={!p.inStock}>{p.inStock ? 'Add to cart' : 'Out of stock'}</button>
+          </div>
+          <p class="buy-form__msg" data-buy-msg role="status" aria-live="polite"></p>
+        </form>
+        {p.inStock ? <p class="stock accent">In stock: ordered before 15:00, shipped today</p> : <p class="stock stock--out">Out of stock: back soon</p>}
+        <ul class="product__usps g gs muted">
+          <li>Free shipping over €75, otherwise €4.95</li>
+          <li>30 days to return it, unworn</li>
+          <li>2-year warranty</li>
+        </ul>
+      </div>
+    </div>
+    <div class="split product-details">
+      <section class="prose">
+        <h2>About this product</h2>
+        <Fragment set:html={p.html} />
+      </section>
+      <section>
+        <h2>Specifications</h2>
+        <table class="specs box">
+          <tbody>
+            {p.specs.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}
+          </tbody>
+        </table>
+      </section>
+    </div>
+    <section class="section">
+      <div class="fx sb section-head">
+        <h2>More {p.categoryName.toLowerCase()}</h2>
+        <a href={url.category(p.category)}>All {p.categoryName.toLowerCase()}</a>
+      </div>
+      <ul class="product-grid product-grid--4">
+        {relatedProducts(p).map((r) => <ProductCard product={r} />)}
+      </ul>
+    </section>
+  </div>
+</Base>

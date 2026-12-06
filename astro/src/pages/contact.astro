@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Field from '../components/Field.astro';
+import { pages, site, url } from '../lib/content';
+const page = pages.find((p) => p.slug === 'contact')!;
+const s = site.store;
+---
+<Base shop title={page.title} description={page.description}>
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: 'Home', href: url.home }, { name: page.title }]} />
+    <header class="page-head g gs"><h1>{page.title}</h1></header>
+    <div class="split">
+      <div>
+        <div class="prose" set:html={page.html} />
+        <form class="contact-form" data-contact-form novalidate>
+          <div class="g form-grid">
+            <Field id="contact-name" name="name" label="Name" autocomplete="name" error="Enter your name." />
+            <Field id="contact-email" name="email" label="Email address" type="email" autocomplete="email" error="Enter an email address, like you@example.com." />
+            <Field id="contact-subject" name="subject" label="Subject" required={false} full />
+            <Field id="contact-message" name="message" label="Message" as="textarea" error="Write your question or message." full />
+          </div>
+          <button class="btn btn--primary" type="submit">Send message</button>
+        </form>
+        <div class="note" data-form-done tabindex="-1" hidden>
+          <h2>Thanks, we have your message</h2>
+          <p>This is a demo shop, so nothing was sent. In a real shop we would answer within one working day.</p>
+        </div>
+      </div>
+      <aside class="store-info box pad" aria-label="Store details">
+        <h2>{s.name}</h2>
+        <address>{s.street}<br>{s.city}<br>{s.country}</address>
+        <dl>
+          {s.hours.map(([day, time]) => <Fragment><dt>{day}</dt><dd>{time}</dd></Fragment>)}
+        </dl>
+        <p>Phone <a href={`tel:${s.phoneHref}`}>{s.phone}</a><br>Email <a href={`mailto:${s.email}`}>{s.email}</a></p>
+      </aside>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,10 @@
+---
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<form class="fx wr newsletter-form" data-newsletter-form novalidate>
+  <label class="sr" for={id}>Email address</label>
+  <input class="input" type="email" id={id} name="email" placeholder="you@example.com" autocomplete="email" required>
+  <button class="btn" type="submit">Subscribe</button>
+  <p class="form-msg" role="status" aria-live="polite"></p>
+</form>

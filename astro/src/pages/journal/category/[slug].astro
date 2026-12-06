@@ -1,0 +1,13 @@
+---
+import Base from '../../../layouts/Base.astro';
+import JournalListing from '../../../components/JournalListing.astro';
+import { JOURNAL_CATEGORIES, POST_CARD_SIZES, articles, imageOf } from '../../../lib/content';
+export function getStaticPaths() {
+  return JOURNAL_CATEGORIES.map((c) => ({ params: { slug: c.slug }, props: { category: c } }));
+}
+const { category } = Astro.props as { category: (typeof JOURNAL_CATEGORIES)[number] };
+const items = articles.filter((a) => a.categorySlug === category.slug);
+---
+<Base title={category.name} description={category.description} lcp={{ src: imageOf(items[0]), sizes: POST_CARD_SIZES }}>
+  <JournalListing title={category.name} intro={category.description} items={items} category={category.slug} />
+</Base>

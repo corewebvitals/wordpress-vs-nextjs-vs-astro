@@ -1,0 +1,644 @@
+[
+  {
+    "file": "home-hero.jpg",
+    "usedFor": "Home page",
+    "author": "Go Wild",
+    "url": "https://unsplash.com/photos/V0yAek6BgGk",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "choose-walking-socks.jpg",
+    "usedFor": "Journal: Socks Matter More Than You Think",
+    "author": "Danielle MacInnes",
+    "url": "https://unsplash.com/photos/1DkWWN1dr-s",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "keep-a-trail-notebook.jpg",
+    "usedFor": "Journal: Keeping a Trail Notebook Worth Rereading",
+    "author": "Steve Carter",
+    "url": "https://unsplash.com/photos/Ixp4YhCKZkI",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "layering-for-walking.jpg",
+    "usedFor": "Journal: A Sensible Layering System for Walkers",
+    "author": "Wolfgang Lutz",
+    "url": "https://unsplash.com/photos/yOujaSETXlo",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "look-after-boots.jpg",
+    "usedFor": "Journal: Looking After Your Boots So They Last",
+    "author": "Philippe Wuyts",
+    "url": "https://unsplash.com/photos/_h7aBovKia4",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "navigate-in-fog.jpg",
+    "usedFor": "Journal: Finding Your Way When the Fog Comes Down",
+    "author": "Aleksandra Boguslawska",
+    "url": "https://unsplash.com/photos/USOu_Ob9rxo",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "pace-the-climb.jpg",
+    "usedFor": "Journal: Pacing Yourself on Long Climbs",
+    "author": "Vladimir Kudinov",
+    "url": "https://unsplash.com/photos/-wWRHIUklxM",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "pack-a-day-bag.jpg",
+    "usedFor": "Journal: What Actually Goes in a Day Bag",
+    "author": "Christian Joudrey",
+    "url": "https://unsplash.com/photos/mWRR1xj95hg",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "plan-route-bail-outs.jpg",
+    "usedFor": "Journal: Plan the Route, Then Plan the Way Out",
+    "author": "Andrew Ridley",
+    "url": "https://unsplash.com/photos/Kt5hRENuotI",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "read-contour-lines.jpg",
+    "usedFor": "Journal: How to Read a Contour Line",
+    "author": "Alexey Topolyanskiy",
+    "url": "https://unsplash.com/photos/-oWyJoSqBRM",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "read-the-clouds.jpg",
+    "usedFor": "Journal: Reading the Clouds Before You Climb",
+    "author": "Patrick Fore",
+    "url": "https://unsplash.com/photos/V6s1cmE39XM",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "start-before-sunrise.jpg",
+    "usedFor": "Journal: The Case for Starting Before Sunrise",
+    "author": "Jordan McQueen",
+    "url": "https://unsplash.com/photos/93g2k8D1Mi8",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "walk-in-the-rain.jpg",
+    "usedFor": "Journal: Walking in the Rain Without Hating It",
+    "author": "Andrew Coelho",
+    "url": "https://unsplash.com/photos/VB-w_3dnyvI",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "products/ov-05ddc73b.jpg",
+    "usedFor": "Ridgeline Mid WP hiking boot",
+    "author": "ajay_suresh",
+    "authorUrl": "https://www.flickr.com/people/83136374@N05",
+    "url": "https://commons.wikimedia.org/w/index.php?curid=104519001",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "wikimedia"
+  },
+  {
+    "file": "products/ov-5e3dca51.jpg",
+    "usedFor": "Ridgeline Mid WP hiking boot",
+    "author": "shirishpoudel07",
+    "authorUrl": "https://sirishpdl.com.np/",
+    "url": "https://wordpress.org/photos/photo/4546a0d730/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "wordpress"
+  },
+  {
+    "file": "products/ov-3e103109.jpg",
+    "usedFor": "Highmoor leather walking boot",
+    "author": "Janitors",
+    "authorUrl": "https://www.flickr.com/photos/65265630@N03",
+    "url": "https://www.flickr.com/photos/65265630@N03/30808674505",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-7b8063a0.jpg",
+    "usedFor": "Highmoor leather walking boot",
+    "author": "Eddy",
+    "authorUrl": null,
+    "url": "https://wordpress.org/photos/photo/85628e00ef/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "wordpress"
+  },
+  {
+    "file": "products/ov-7a636c54.jpg",
+    "usedFor": "Scree Low trail shoe",
+    "author": "yoppy",
+    "authorUrl": "https://www.flickr.com/photos/44124362019@N01",
+    "url": "https://www.flickr.com/photos/44124362019@N01/3785433654",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-e249b95c.jpg",
+    "usedFor": "Fellrunner trail running shoe",
+    "author": "Jon Breitenbucher",
+    "authorUrl": "https://buddypress.org/community/members/kahless/",
+    "url": "https://wordpress.org/photos/photo/29462b2449/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "wordpress"
+  },
+  {
+    "file": "products/ov-47a93e58.jpg",
+    "usedFor": "Riverbed hiking sandal",
+    "author": "OakleyOriginals",
+    "authorUrl": "https://www.flickr.com/photos/47264866@N00",
+    "url": "https://www.flickr.com/photos/47264866@N00/14289336620",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-b54bf793.jpg",
+    "usedFor": "Riverbed hiking sandal",
+    "author": "humbert15",
+    "authorUrl": "https://www.flickr.com/photos/27532236@N00",
+    "url": "https://www.flickr.com/photos/27532236@N00/5777245053",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-727db328.jpg",
+    "usedFor": "Bogside wellington boot",
+    "author": "jronaldlee",
+    "authorUrl": "https://www.flickr.com/photos/37176760@N06",
+    "url": "https://www.flickr.com/photos/37176760@N06/4490124998",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-62fb2bae.jpg",
+    "usedFor": "Bogside wellington boot",
+    "author": "{Charlotte.Morrall}",
+    "authorUrl": "https://www.flickr.com/photos/28509342@N03",
+    "url": "https://www.flickr.com/photos/28509342@N03/3852062645",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-a9a552b9.jpg",
+    "usedFor": "Daytrip 22 daypack",
+    "author": "albertoziveri",
+    "authorUrl": "https://www.flickr.com/photos/92167476@N03",
+    "url": "https://www.flickr.com/photos/92167476@N03/9415889153",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-7e0ffe41.jpg",
+    "usedFor": "Ridge 35 hiking pack",
+    "author": "Jakob Owens",
+    "authorUrl": "https://stocksnap.io/author/29351",
+    "url": "https://stocksnap.io/photo/bag-backpack-THRCTPZSJP",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "stocksnap"
+  },
+  {
+    "file": "products/ov-e3899c46.jpg",
+    "usedFor": "Longhaul 60 trekking pack",
+    "author": "ToastyKen",
+    "authorUrl": "https://www.flickr.com/photos/24226200@N00",
+    "url": "https://www.flickr.com/photos/24226200@N00/1466198389",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-005e2422.jpg",
+    "usedFor": "Longhaul 60 trekking pack",
+    "author": "ex_magician",
+    "authorUrl": "https://www.flickr.com/photos/37882873@N00",
+    "url": "https://www.flickr.com/photos/37882873@N00/6067861978",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-9a99c6a0.jpg",
+    "usedFor": "Town 18 everyday pack",
+    "author": "albertoziveri",
+    "authorUrl": "https://www.flickr.com/photos/92167476@N03",
+    "url": "https://www.flickr.com/photos/92167476@N03/9415888389",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-2135db73.jpg",
+    "usedFor": "Canopy 20 printed pack",
+    "author": "albertoziveri",
+    "authorUrl": "https://www.flickr.com/photos/92167476@N03",
+    "url": "https://www.flickr.com/photos/92167476@N03/9418656128",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-5c7388a8.jpg",
+    "usedFor": "Transit 26 travel pack",
+    "author": "albertoziveri",
+    "authorUrl": "https://www.flickr.com/photos/92167476@N03",
+    "url": "https://www.flickr.com/photos/92167476@N03/9415887985",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-af0ed332.jpg",
+    "usedFor": "Stormline 3-layer rain jacket",
+    "author": "Menswear Market",
+    "authorUrl": "https://www.flickr.com/photos/85546319@N04",
+    "url": "https://www.flickr.com/photos/85546319@N04/14404431472",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-021d8b59.jpg",
+    "usedFor": "Halden down jacket",
+    "author": "Menswear Market",
+    "authorUrl": "https://www.flickr.com/photos/85546319@N04",
+    "url": "https://www.flickr.com/photos/85546319@N04/14632384551",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-8610c1d8.jpg",
+    "usedFor": "Bothy check anorak",
+    "author": "Menswear Market",
+    "authorUrl": "https://www.flickr.com/photos/85546319@N04",
+    "url": "https://www.flickr.com/photos/85546319@N04/14448971990",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-7932eb0a.jpg",
+    "usedFor": "Ridgeback colour-block wind jacket",
+    "author": "Menswear Market",
+    "authorUrl": "https://www.flickr.com/photos/85546319@N04",
+    "url": "https://www.flickr.com/photos/85546319@N04/14179816140",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-7a33722c.jpg",
+    "usedFor": "Gust wind jacket",
+    "author": "Menswear Market",
+    "authorUrl": "https://www.flickr.com/photos/85546319@N04",
+    "url": "https://www.flickr.com/photos/85546319@N04/14201538184",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-113cb931.jpg",
+    "usedFor": "Drift print windbreaker",
+    "author": "Menswear Market",
+    "authorUrl": "https://www.flickr.com/photos/85546319@N04",
+    "url": "https://www.flickr.com/photos/85546319@N04/17031848216",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-30f39feb.jpg",
+    "usedFor": "Hollow 2 backpacking tent",
+    "author": "mdburnette",
+    "authorUrl": "https://mburnette.com",
+    "url": "https://wordpress.org/photos/photo/9616205897/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "wordpress"
+  },
+  {
+    "file": "products/ov-094a7048.jpg",
+    "usedFor": "Hollow 2 backpacking tent",
+    "author": "Ted and Jen",
+    "authorUrl": "https://www.flickr.com/photos/10637778@N00",
+    "url": "https://www.flickr.com/photos/10637778@N00/9040972743",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-a9de9a94.jpg",
+    "usedFor": "Nightfall -5 sleeping bag",
+    "author": "Frank Bueltge",
+    "authorUrl": "https://bueltge.de/",
+    "url": "https://wordpress.org/photos/photo/96263d8ba7/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "wordpress"
+  },
+  {
+    "file": "products/ov-38554321.jpg",
+    "usedFor": "Pitch 1 trekking-pole shelter",
+    "author": "ex_magician",
+    "authorUrl": "https://www.flickr.com/photos/37882873@N00",
+    "url": "https://www.flickr.com/photos/37882873@N00/5824879954",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-b2410a34.jpg",
+    "usedFor": "Pocket gas stove",
+    "author": "Anis",
+    "authorUrl": "http://anishbhaila.com.np",
+    "url": "https://wordpress.org/photos/photo/275695cdef/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "wordpress"
+  },
+  {
+    "file": "products/ov-fe2dc86d.jpg",
+    "usedFor": "Two-pot cook set",
+    "author": "eggrole",
+    "authorUrl": "https://www.flickr.com/photos/35387910@N04",
+    "url": "https://www.flickr.com/photos/35387910@N04/5402581394",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-d71cecfe.jpg",
+    "usedFor": "Two-pot cook set",
+    "author": "Apollo⠀",
+    "authorUrl": "https://www.flickr.com/photos/39185776@N02",
+    "url": "https://www.flickr.com/photos/39185776@N02/17182610293",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-4adcd7db.jpg",
+    "usedFor": "Hearth storm lantern",
+    "author": "Unknown",
+    "authorUrl": null,
+    "url": "https://collections.museumsvictoria.com.au/items/247990",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "museumsvictoria"
+  },
+  {
+    "file": "products/ov-4851cbb3.jpg",
+    "usedFor": "Hearth storm lantern",
+    "author": "Manjil Aryal",
+    "authorUrl": "https://manjil0809.github.io/Portfolio/",
+    "url": "https://wordpress.org/photos/photo/8076a27f1c/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "wordpress"
+  },
+  {
+    "file": "products/ov-4fefba07.jpg",
+    "usedFor": "Bearing baseplate compass",
+    "author": "Irina Gheorghita",
+    "authorUrl": "https://www.flickr.com/photos/90471071@N00",
+    "url": "https://www.flickr.com/photos/90471071@N00/2996339720",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-0048e3ab.jpg",
+    "usedFor": "Bearing baseplate compass",
+    "author": "psd",
+    "authorUrl": "https://www.flickr.com/photos/45581782@N00",
+    "url": "https://www.flickr.com/photos/45581782@N00/21055837",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-84f110ac.jpg",
+    "usedFor": "Pocket dial compass",
+    "author": "Theresa Thompson",
+    "authorUrl": "https://www.flickr.com/photos/22998854@N02",
+    "url": "https://www.flickr.com/photos/22998854@N02/7163227255",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-27287f07.jpg",
+    "usedFor": "Waymark handheld GPS",
+    "author": "Todd Huffman",
+    "authorUrl": "https://www.flickr.com/people/99287245@N00",
+    "url": "https://commons.wikimedia.org/w/index.php?curid=11058074",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "wikimedia"
+  },
+  {
+    "file": "products/ov-da6e3247.jpg",
+    "usedFor": "Field map case",
+    "author": "andrewtoskin",
+    "authorUrl": "https://www.flickr.com/photos/100030176@N02",
+    "url": "https://www.flickr.com/photos/100030176@N02/15555054802",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-87fbe550.jpg",
+    "usedFor": "All-weather field notebook",
+    "author": "rachelyra",
+    "authorUrl": "https://www.flickr.com/photos/88578385@N00",
+    "url": "https://www.flickr.com/photos/88578385@N00/2644854776",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-a5969b2d.jpg",
+    "usedFor": "All-weather field notebook",
+    "author": "mrbill",
+    "authorUrl": "https://www.flickr.com/photos/41894183508@N01",
+    "url": "https://www.flickr.com/photos/41894183508@N01/3452943573",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-3aad40b7.jpg",
+    "usedFor": "Pocket binoculars 8x25",
+    "author": "pxhere.com",
+    "authorUrl": null,
+    "url": "https://commons.wikimedia.org/w/index.php?curid=116998169",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "source": "wikimedia"
+  },
+  {
+    "file": "products/ov-fd0f1307.jpg",
+    "usedFor": "Fold-lock trekking poles (pair)",
+    "author": "appealdahal",
+    "authorUrl": "https://wordpress.org/photos/author/appealdahal/",
+    "url": "https://wordpress.org/photos/photo/7646a239c7/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "wordpress"
+  },
+  {
+    "file": "products/ov-9209f114.jpg",
+    "usedFor": "Fold-lock trekking poles (pair)",
+    "author": "Prashant Sinkhwal",
+    "authorUrl": "https://wordpress.org/photos/author/sinkho1448/",
+    "url": "https://wordpress.org/photos/photo/5096790741/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "wordpress"
+  },
+  {
+    "file": "products/ov-3b6f048c.jpg",
+    "usedFor": "Lumen 350 torch",
+    "author": "Creative Tools",
+    "authorUrl": "https://www.flickr.com/photos/33907867@N02",
+    "url": "https://www.flickr.com/photos/33907867@N02/5639920904",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-a5bf973a.jpg",
+    "usedFor": "Steel bottle 0.75 L",
+    "author": "Tanbir Ahmod",
+    "authorUrl": "https://tanbirahmod.com",
+    "url": "https://wordpress.org/photos/photo/69065967a1/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "wordpress"
+  },
+  {
+    "file": "products/ov-ba9e5faa.jpg",
+    "usedFor": "Mid-weight trail socks (2 pairs)",
+    "author": "ingermaaike2",
+    "authorUrl": "https://www.flickr.com/photos/17293359@N07",
+    "url": "https://www.flickr.com/photos/17293359@N07/4953424533",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-1e1fdd6c.jpg",
+    "usedFor": "Mid-weight trail socks (2 pairs)",
+    "author": "happyskrappy",
+    "authorUrl": "https://www.flickr.com/photos/51035650382@N01",
+    "url": "https://www.flickr.com/photos/51035650382@N01/37157571780",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-ad779c52.jpg",
+    "usedFor": "Ridge knit beanie",
+    "author": "Siona Karen",
+    "authorUrl": "https://www.flickr.com/photos/26149290@N02",
+    "url": "https://www.flickr.com/photos/26149290@N02/3871307470",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-9f6c9a1b.jpg",
+    "usedFor": "Ridge knit beanie",
+    "author": "Menswear Market",
+    "authorUrl": "https://www.flickr.com/photos/85546319@N04",
+    "url": "https://www.flickr.com/photos/85546319@N04/15754621447",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "flickr"
+  },
+  {
+    "file": "products/ov-d12b7e0a.jpg",
+    "usedFor": "Day first aid kit",
+    "author": "Carlos Moreno",
+    "authorUrl": "https://morenoca3.blog/",
+    "url": "https://wordpress.org/photos/photo/5426ade852/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "wordpress"
+  },
+  {
+    "file": "categories/footwear.jpg",
+    "usedFor": "Category: Footwear",
+    "author": "Paul Jarvis",
+    "url": "https://unsplash.com/photos/Ven2CV8IJ5A",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "categories/backpacks.jpg",
+    "usedFor": "Category: Backpacks",
+    "author": "Jeffrey Kam",
+    "url": "https://unsplash.com/photos/Nzw3HHsNHYU",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "categories/jackets.jpg",
+    "usedFor": "Category: Jackets",
+    "author": "Rob Bye",
+    "url": "https://unsplash.com/photos/Kc7xqFTtcc4",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "categories/camping.jpg",
+    "usedFor": "Category: Camping",
+    "author": "Vashishtha Jogi",
+    "url": "https://unsplash.com/photos/bClr95glx6k",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "categories/navigation.jpg",
+    "usedFor": "Category: Navigation",
+    "author": "Ales Krivec",
+    "url": "https://unsplash.com/photos/HkTMcmlMOUQ",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "categories/accessories.jpg",
+    "usedFor": "Category: Accessories",
+    "author": "Jerry Adney",
+    "url": "https://unsplash.com/photos/_WiFMBRT7Aw",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  }
+]

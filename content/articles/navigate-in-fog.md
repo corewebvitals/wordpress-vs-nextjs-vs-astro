@@ -6,6 +6,7 @@ date: 2026-09-21
 author: Ines Duarte
 excerpt: "Fog erases the view and bends your sense of direction. A few simple habits keep you on track until it lifts, or until you reach somewhere sensible."
 readingTime: 3
+relatedProducts: ["bearing-baseplate-compass", "waymark-handheld-gps", "lumen-350-torch"]
 ---
 
 Fog does not arrive with a warning. One minute you are admiring a ridge; the next, the ridge is gone and the cairn ten steps ahead is a grey suggestion. The danger is not the fog itself but the confident feeling that you know where you are. Your senses will lie to you here, so you need a method that does not depend on them.

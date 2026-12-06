@@ -1,10 +1,8 @@
 <?php
-// Fallback for anything without its own template (category, date and author archives redirect to /articles/).
 get_header();
-?>
-<section class="wrap">
-	<h1>Not here</h1>
-	<p><a href="<?php echo esc_url(home_url('/articles/')); ?>">See all articles</a>.</p>
-</section>
-<?php
+?><div class="wrap"><header class="page-head g gs"><h1>This page is not here</h1><p>The link may be old, or the product sold out for good. Search for it, or start from one of these.</p></header><form class="fx search-form" role="search" action="<?php echo esc_url(fn_page_url('search')); ?>" method="get"><label class="sr" for="nf-q">Search products and journal</label><input class="input" id="nf-q" type="search" name="q" placeholder="Boots, compass, rain…"><button class="btn btn--primary" type="submit">Search</button></form><ul class="widget__list"><li><a href="<?php echo esc_url(fn_shop_url()); ?>">All products</a></li><?php
+foreach (fn_product_categories() as $c) {
+	printf('<li><a href="%s">%s</a></li>', esc_url(fn_term_url($c)), esc_html($c->name));
+}
+?><li><a href="<?php echo esc_url(fn_journal_url()); ?>">The journal</a></li></ul></div><?php
 get_footer();

@@ -1,0 +1,23 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import JournalSidebar from './JournalSidebar.astro';
+import Pagination from './Pagination.astro';
+import PostCard from './PostCard.astro';
+import { url, type Article } from '../lib/content';
+interface Props { title: string; intro: string; items: Article[]; page?: number; pages?: number; category?: string }
+const { title, intro, items, page = 1, pages = 1, category } = Astro.props;
+const crumbs = category ? [{ name: 'Home', href: url.home }, { name: 'Journal', href: url.journal() }, { name: title }] : [{ name: 'Home', href: url.home }, { name: 'Journal' }];
+---
+<div class="wrap">
+  <Breadcrumbs items={crumbs} />
+  <div class="layout layout--right">
+    <div class="layout__main">
+      <header class="page-head g gs"><h1>{title}</h1><p>{intro}</p></header>
+      <ul class="post-grid">
+        {items.map((a, i) => <PostCard article={a} priority={i === 0} />)}
+      </ul>
+      <Pagination current={page} total={pages} href={url.journal} label="Journal pages" />
+    </div>
+    <div class="layout__side"><JournalSidebar current={category} /></div>
+  </div>
+</div>

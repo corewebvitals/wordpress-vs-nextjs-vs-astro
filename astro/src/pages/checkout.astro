@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Field from '../components/Field.astro';
+import { url } from '../lib/content';
+const countries = ['The Netherlands', 'Belgium', 'Germany', 'France', 'Luxembourg'];
+---
+<Base shop title="Checkout" description="Your details and your order.">
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: 'Home', href: url.home }, { name: 'Cart', href: url.cart }, { name: 'Checkout' }]} />
+    <header class="page-head g gs"><h1>Checkout</h1></header>
+    <div class="split checkout-layout">
+      <div>
+        <form class="checkout-form g gl" data-checkout-form novalidate>
+          <div class="note"><p>This is a demo shop: nothing is charged and nothing is sent. Placing the order only empties your cart.</p></div>
+          <fieldset>
+            <legend>Contact</legend>
+            <div class="g form-grid">
+              <Field id="email" label="Email address" type="email" autocomplete="email" error="Enter an email address, like you@example.com." full />
+              <Field id="phone" label="Phone" type="tel" autocomplete="tel" required={false} full />
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Shipping address</legend>
+            <div class="g form-grid">
+              <Field id="first-name" label="First name" autocomplete="given-name" error="Enter your first name." />
+              <Field id="last-name" label="Last name" autocomplete="family-name" error="Enter your last name." />
+              <Field id="street" label="Street and number" autocomplete="street-address" error="Enter your street and house number." full />
+              <Field id="postcode" label="Postcode" autocomplete="postal-code" error="Enter your postcode." />
+              <Field id="city" label="City" autocomplete="address-level2" error="Enter your city." />
+              <Field id="country" label="Country" as="select" autocomplete="country-name" options={countries} value="The Netherlands" full />
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Payment</legend>
+            <div class="field g">
+              <label><input type="radio" name="payment" value="demo" checked> Demo payment (nothing is charged)</label>
+            </div>
+          </fieldset>
+          <button class="btn btn--primary btn--block" type="submit">Place order</button>
+          <p class="form-msg" data-checkout-msg role="status" aria-live="polite"></p>
+        </form>
+        <div class="note" data-checkout-done tabindex="-1" hidden>
+          <h2>Thank you, your order is placed</h2>
+          <p>This was a demo, so nothing was charged or sent, and your cart is empty again. <a href={url.shop()}>Back to the shop</a>.</p>
+        </div>
+      </div>
+      <aside class="checkout-summary box pad" aria-label="Your order">
+        <h2>Your order</h2>
+        <div data-checkout-summary data-shop-url={url.shop()}></div>
+      </aside>
+    </div>
+  </div>
+</Base>

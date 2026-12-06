@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import JournalListing from '../../components/JournalListing.astro';
+import { JOURNAL_PER_PAGE, POST_CARD_SIZES, articles, imageOf, pageCount } from '../../lib/content';
+const items = articles.slice(0, JOURNAL_PER_PAGE);
+---
+<Base title="Journal" description="Field notes on skills, gear, planning and weather." lcp={{ src: imageOf(items[0]), sizes: POST_CARD_SIZES }}>
+  <JournalListing title="Journal" intro="Field notes from the trail: skills, gear, planning and weather." items={items} pages={pageCount(articles.length, JOURNAL_PER_PAGE)} />
+</Base>

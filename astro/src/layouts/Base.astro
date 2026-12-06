@@ -1,57 +1,204 @@
 ---
 import { Font, getImage } from 'astro:assets';
-import '../styles/site.css';
-import { CATEGORIES, WIDTHS, site } from '../lib/content';
+// The shared CSS: two files, each at most 15 kB (Arjen, 2026-12-06), as few as possible: site.css on every page and
+// shop.css after it on home, product, cart, checkout and contact (docs/shop-spec.md). Each `?url` import is emitted
+// as its own minified, content-hashed file (Vite never merges them), linked by hand right after the font preloads
+// (Astro would put its own <link> last).
+import siteCss from '../styles/css/site.css?url';
+import shopCss from '../styles/css/shop.css?url';
+import Icon from '../components/Icon.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { WIDTHS, base, categories, site, url } from '../lib/content';
 import { version } from 'astro/package.json';
-interface Props { title?: string; description?: string; lcp?: { src: ImageMetadata; sizes: string } }
-const { title, description = site.intro, lcp } = Astro.props;
-// The page's LCP image is the first thing on the line: on one slow line the server sends in the order the browser
+interface Props {
+  title?: string;
+  description?: string;
+  lcp?: { src: ImageMetadata; sizes: string };
+  shop?: boolean; // also load shop.css (home, product, cart, checkout, contact)
+}
+const { title, description = site.intro, lcp, shop = false } = Astro.props;
+const stylesheets = shop ? [siteCss, shopCss] : [siteCss];
+// The page's LCP image comes right after the stylesheets: on one slow line the server sends in the order the browser
 // asks. Same URLs as the <Picture>'s AVIF source.
 const lcpImage = lcp ? await getImage({ src: lcp.src, format: 'avif', widths: WIDTHS, sizes: lcp.sizes }) : null;
-const base = import.meta.env.BASE_URL;
 const fullTitle = title ? `${title} – ${site.name}` : `${site.name} – ${site.tagline}`;
-// The same rules the WordPress build prints (Core Web Vitals plugin, speculation "Custom": prerender, eager):
-// every internal link is prerendered as early as Chrome allows.
+// The same rules the WordPress build prints (Core Web Vitals plugin, speculation "Custom": prerender, eager): every
+// internal link is prerendered as early as Chrome allows, except the cart, the checkout, search and any URL with a
+// query string (those show the visitor's own cart or results and must be fresh).
 const rules = {
-  prerender: [{ source: 'document', where: { href_matches: `${base}*` }, eagerness: 'eager' }],
+  prerender: [
+    {
+      source: 'document',
+      where: {
+        and: [
+          { href_matches: `${base}*` },
+          { not: { href_matches: `${base}cart/*` } },
+          { not: { href_matches: `${base}checkout/*` } },
+          { not: { href_matches: `${base}search/*` } },
+          { not: { href_matches: '/*\\?(.+)' } },
+        ],
+      },
+      eagerness: 'eager',
+    },
+  ],
 };
+const help = [
+  ['Shipping & returns', url.page('shipping-returns')],
+  ['Contact', url.page('contact')],
+  ['Your cart', url.cart],
+  ['Privacy', url.page('privacy')],
+];
+const about = [
+  ['About Fieldnote', url.page('about')],
+  ['Journal', url.journal()],
+  ['Search', url.search],
+  ['Photo credits', url.credits],
+];
 ---
 <!doctype html>
 <html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{/* Head order (Arjen, 2026-12-06: "preload fonts before css to avoid FOUT"): 1. the two font preloads (Inter
+    400-700 and Fraunces 600, latin, 27 + 18 kB) with their @font-face rules, 2. the stylesheets, 3. the LCP image,
+    4. the deferred script (Astro puts it at the end of <body>). The metric-matched fallbacks with font-display: swap
+    stay as the safety net: a late font still shifts nothing. */}
+<Font cssVariable="--font-inter" preload />
+<Font cssVariable="--font-fraunces" preload />
+{stylesheets.map((href) => <link rel="stylesheet" href={href} />)}
+{lcpImage && <link rel="preload" as="image" type="image/avif" imagesrcset={lcpImage.srcSet.attribute} imagesizes={lcp!.sizes} fetchpriority="high" />}
 <title>{fullTitle}</title>
 <meta name="description" content={description}>
-{lcpImage && <link rel="preload" as="image" type="image/avif" imagesrcset={lcpImage.srcSet.attribute} imagesizes={lcp!.sizes} fetchpriority="high" />}
-{/* No font preload: with the metric-matched fallback the swap shifts nothing, and a preloaded font shares the
-    slow line with the LCP image (article LCP 1,232 ms every time without it; with it half the visits took 1.55 s). */}
-<Font cssVariable="--font-inter" />
-<style is:global>:root { --font: var(--font-inter), system-ui, sans-serif; }</style>
+{/* The font pair: Inter for text and UI, Fraunces 600 for h1-h3. Astro's family names carry their metric-matched
+    fallbacks (the same values as docs/shop-spec.md), so swapping in either font moves nothing. */}
+<style is:inline>:root { --font-body: var(--font-inter); --font-heading: var(--font-fraunces); }</style>
 <script type="speculationrules" set:html={JSON.stringify(rules)} />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><p class="wrap">{site.topbar}</p></div>
 <header class="site-header">
-  <div class="wrap header-inner">
-    <a class="logo" href={base}><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 27 12.5 9l6.2 10.4 3.8-5.4L30 27z"/></svg>Fieldnote</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href={`${base}articles/`}>All articles</a></li>
-        {CATEGORIES.map(([slug, name]) => <li><a href={`${base}articles/#${slug}`}>{name}</a></li>)}
+  <div class="wrap fx site-header__inner">
+    <button class="icon-btn menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" data-menu-open><Icon name="menu" /><span class="sr">Menu</span></button>
+    <a class="logo fx" href={url.home}><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 27 12.5 9l6.2 10.4 3.8-5.4L30 27z"/></svg>Fieldnote</a>
+    <nav class="main-nav" aria-label="Main">
+      <ul class="main-nav__list">
+        <li class="main-nav__item main-nav__item--mega">
+          <a class="main-nav__link fx" href={url.shop()}>Shop <Icon name="chevron" /></a>
+          <div class="mega">
+            <div class="wrap g mega__inner">
+              <ul class="mega__list">
+                {categories.map((c) => <li><a class="mega__link" href={url.category(c.slug)}><strong>{c.name}</strong><span class="muted sm">{c.description}</span></a></li>)}
+              </ul>
+              <div class="mega__aside">
+                <p>Free shipping over €75 and 30 days to change your mind.</p>
+                <a href={url.shop()}>All products</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="main-nav__item"><a class="main-nav__link fx" href={url.journal()}>Journal</a></li>
+        <li class="main-nav__item"><a class="main-nav__link fx" href={url.page('about')}>About</a></li>
+        <li class="main-nav__item"><a class="main-nav__link fx" href={url.page('contact')}>Contact</a></li>
+      </ul>
+    </nav>
+    <form class="header-search" id="header-search" role="search" action={url.search} method="get">
+      <div class="header-search__field">
+        <label class="sr" for="header-search-q">Search products and journal</label>
+        <input class="input header-search__input" id="header-search-q" type="search" name="q" placeholder="Search products and journal" autocomplete="off">
+        <button class="icon-btn" type="submit"><Icon name="search" /><span class="sr">Search</span></button>
+      </div>
+    </form>
+    <div class="fx header-actions">
+      <button class="icon-btn search-toggle" type="button" aria-controls="header-search" aria-expanded="false" data-search-toggle><Icon name="search" /><span class="sr">Search</span></button>
+      <a class="icon-btn" href={url.page('contact')}><Icon name="user" /><span class="sr">Account and contact</span></a>
+      <a class="icon-btn cart-button" href={url.cart} aria-label="Cart, 0 items" data-cart-open><Icon name="cart" /><span class="cart-button__count is-empty" aria-hidden="true" data-cart-count>0</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="overlay overlay--left" id="mobile-menu" aria-hidden="true" inert>
+  <div class="overlay__backdrop" data-overlay-close></div>
+  <div class="overlay__panel" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title">
+    <div class="fx sb overlay__head">
+      <h2 id="mobile-menu-title">Menu</h2>
+      <button class="icon-btn overlay__close" type="button" data-overlay-close><Icon name="close" /><span class="sr">Close menu</span></button>
+    </div>
+    <nav class="overlay__body" aria-label="Mobile">
+      <ul class="mobile-nav">
+        <li><a href={url.shop()}>Shop all products</a>
+          <ul class="mobile-nav__sub">
+            {categories.map((c) => <li><a href={url.category(c.slug)}>{c.name}</a></li>)}
+          </ul>
+        </li>
+        <li><a href={url.journal()}>Journal</a></li>
+        <li><a href={url.page('about')}>About</a></li>
+        <li><a href={url.page('contact')}>Contact</a></li>
+        <li class="mobile-nav__sep" role="presentation"></li>
+        <li><a href={url.page('shipping-returns')}>Shipping & returns</a></li>
+        <li><a href={url.cart}>Your cart</a></li>
       </ul>
     </nav>
   </div>
-</header>
+</div>
+
+<div class="overlay overlay--right" id="mini-cart" aria-hidden="true" inert>
+  <div class="overlay__backdrop" data-overlay-close></div>
+  <div class="overlay__panel" role="dialog" aria-modal="true" aria-labelledby="mini-cart-title">
+    <div class="fx sb overlay__head">
+      <h2 id="mini-cart-title">Your cart</h2>
+      <button class="icon-btn overlay__close" type="button" data-overlay-close><Icon name="close" /><span class="sr">Close cart</span></button>
+    </div>
+    <div class="overlay__body" data-mini-cart aria-live="polite"></div>
+    <div class="g gs mini-cart__foot">
+      <p class="fx sb"><span>Subtotal</span> <span data-cart-subtotal>€0.00</span></p>
+      <p class="muted sm" data-shipping-note></p>
+      <a class="btn btn--primary btn--block" href={url.checkout}>Checkout</a>
+      <a class="btn btn--secondary btn--block" href={url.cart}>View cart</a>
+    </div>
+  </div>
+</div>
+
 <main id="main"><slot /></main>
+
 <footer class="site-footer">
-  <div class="wrap">
-    <p>{site.about}</p>
+  <div class="wrap g gl site-footer__grid">
+    <section>
+      <h2>Shop</h2>
+      <ul class="g gs">
+        {categories.map((c) => <li><a href={url.category(c.slug)}>{c.name}</a></li>)}
+        <li><a href={url.shop()}>All products</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Help</h2>
+      <ul class="g gs">{help.map(([name, href]) => <li><a href={href}>{name}</a></li>)}</ul>
+    </section>
+    <section>
+      <h2>Fieldnote</h2>
+      <ul class="g gs">{about.map(([name, href]) => <li><a href={href}>{name}</a></li>)}</ul>
+    </section>
+    <section class="footer-col--news">
+      <h2>One useful email a month</h2>
+      <p>New gear, a short note from the trail. No spam, unsubscribe any time.</p>
+      <Newsletter id="footer-email" />
+    </section>
+  </div>
+  <div class="wrap g site-footer__bottom">
+    <ul class="fx wr payment-icons" aria-label="Payment methods (demo: nothing is charged)">
+      <li><svg viewBox="0 0 46 30" role="img" aria-label="Credit card"><rect x=".5" y=".5" width="45" height="29" rx="4" fill="#2c3430" stroke="#48524c"/><rect x="6" y="9" width="9" height="7" rx="1.5" fill="#d9b44a"/><rect x="6" y="20" width="22" height="2.5" rx="1" fill="#8e9892"/></svg></li>
+      <li><svg viewBox="0 0 46 30" role="img" aria-label="Debit card"><rect x=".5" y=".5" width="45" height="29" rx="4" fill="#2c3430" stroke="#48524c"/><circle cx="19" cy="15" r="7" fill="#c9cfca"/><circle cx="27" cy="15" r="7" fill="#8e9892" fill-opacity=".85"/></svg></li>
+      <li><svg viewBox="0 0 46 30" role="img" aria-label="Bank transfer"><rect x=".5" y=".5" width="45" height="29" rx="4" fill="#2c3430" stroke="#48524c"/><path d="M23 6 13 11h20L23 6zM15 13h3v8h-3zM21.5 13h3v8h-3zM28 13h3v8h-3zM12 22h22v2H12z" fill="#c9cfca"/></svg></li>
+      <li><svg viewBox="0 0 46 30" role="img" aria-label="Mobile wallet"><rect x=".5" y=".5" width="45" height="29" rx="4" fill="#2c3430" stroke="#48524c"/><rect x="18" y="5" width="10" height="20" rx="2" fill="none" stroke="#c9cfca" stroke-width="1.6"/><circle cx="23" cy="21.5" r="1" fill="#c9cfca"/></svg></li>
+      <li><svg viewBox="0 0 46 30" role="img" aria-label="Pay later"><rect x=".5" y=".5" width="45" height="29" rx="4" fill="#2c3430" stroke="#48524c"/><circle cx="23" cy="15" r="8" fill="none" stroke="#c9cfca" stroke-width="1.6"/><path d="M23 10v5l3.5 2" fill="none" stroke="#c9cfca" stroke-width="1.6" stroke-linecap="round"/></svg></li>
+    </ul>
+    <p>© 2026 {site.store.name}. {site.about}</p>
     <p class="built">This copy: Astro {version.split('.').slice(0, 2).join('.')} (static build, no framework JavaScript)</p>
-    <p>The same site in <a href="/wordpress/">WordPress</a> and <a href="/nextjs/">Next.js</a>. Photos from Unsplash, credited under each article.</p>
+    <p>The same shop in <a href="/wordpress/">WordPress</a> and <a href="/nextjs/">Next.js</a>. Photos: Unsplash (via Picsum) and Openverse, see the <a href={url.credits}>photo credits</a>.</p>
   </div>
 </footer>
+{/* site.js: Astro bundles it into one external <script type="module" src> (deferred by nature). */}
 <script src="../scripts/site.js"></script>
 </body>
 </html>

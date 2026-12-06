@@ -6,6 +6,7 @@ date: 2026-11-20
 author: Ines Duarte
 excerpt: "Rain does not have to end the day. With the right pace and a few small tricks, a wet walk can be among the best of the year."
 readingTime: 3
+relatedProducts: ["stormline-rain-jacket", "bogside-wellington-boot", "ridge-35-hiking-pack"]
 ---
 
 Wet weather separates the people who enjoy walking from the people who enjoy sunshine. Both are fine. But if you decide to go out anyway, a few habits turn a soggy slog into something quiet and surprisingly pleasant. The woods smell stronger, the colours deepen and the paths are almost yours alone.

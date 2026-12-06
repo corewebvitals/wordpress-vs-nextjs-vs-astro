@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShopListing from '../../components/ShopListing.astro';
+import { CARD_SIZES, categories, img, inCategory, type Category } from '../../lib/content';
+export function getStaticPaths() {
+  return categories.map((category) => ({ params: { slug: category.slug }, props: { category } }));
+}
+const { category } = Astro.props as { category: Category };
+const items = inCategory(category.slug);
+---
+<Base title={category.name} description={category.description} lcp={{ src: img(items[0].images[0].file), sizes: CARD_SIZES }}>
+  <ShopListing title={category.name} intro={category.description} items={items} total={items.length} first={1} category={category.slug} />
+</Base>

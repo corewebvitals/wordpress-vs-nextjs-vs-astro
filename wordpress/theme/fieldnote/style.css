@@ -1,9 +1,9 @@
 /*
 Theme Name: Fieldnote
-Description: Lean classic theme for the WordPress vs Next.js vs Astro test. Same markup and CSS as the other two builds.
-Version: 1.0.0
+Description: Lean classic theme for the WordPress vs Next.js vs Astro test: the Fieldnote outdoor shop on WooCommerce. Same markup and CSS as the other two builds.
+Version: 2.0.0
 Requires at least: 7.0
 Requires PHP: 8.1
 License: MIT
 */
-/* The styles are in assets/site.css (a copy of shared/site.css, made by wordpress/setup.sh). */
+/* The styles are in assets/ (copies of the shared stylesheets, made by wordpress/setup.sh). */

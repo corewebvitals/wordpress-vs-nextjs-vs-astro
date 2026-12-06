@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+import { JOURNAL_CATEGORIES, THUMB_WIDTHS, articles, featured, img, productBySlug, url } from '../lib/content';
+interface Props { current?: string; products?: string[] }
+const { current, products: slugs } = Astro.props;
+const shop = slugs?.length ? slugs.map(productBySlug) : featured.slice(0, 3);
+---
+<aside class="g sidebar" aria-label="Journal">
+  <section class="widget box pad">
+    <h2>Topics</h2>
+    <ul class="widget__list">
+      <li><a href={url.journal()} aria-current={current === undefined ? 'page' : undefined}>All posts <span class="muted sm">{articles.length}</span></a></li>
+      {JOURNAL_CATEGORIES.map((c) => <li><a href={url.journalCategory(c.slug)} aria-current={current === c.slug ? 'page' : undefined}>{c.name} <span class="muted sm">{c.count}</span></a></li>)}
+    </ul>
+  </section>
+  <section class="widget box pad">
+    <h2>Recent posts</h2>
+    <ul class="widget__list">
+      {articles.slice(0, 5).map((a) => <li><a href={url.post(a.slug)}>{a.title}</a></li>)}
+    </ul>
+  </section>
+  <section class="widget box pad">
+    <h2>From the shop</h2>
+    <ul class="g">
+      {shop.map((p) => (
+        <li class="mini-product">
+          <a class="fx" href={url.product(p.slug)}>
+            <Picture src={img(p.images[0].file)} formats={['avif']} widths={THUMB_WIDTHS} sizes="56px" class="ofc r" alt="" loading="lazy" decoding="async" />
+            <span><strong>{p.name}</strong><span class="price">{p.priceDisplay}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</aside>

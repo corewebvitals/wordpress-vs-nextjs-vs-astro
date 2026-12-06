@@ -1,35 +1,12 @@
 <?php
+// A journal post, with the sidebar and "Gear for this" (the post's related products).
 get_header();
-the_post();
-$fn_post = get_post();
-$cat     = fn_category($fn_post->ID);
-$thumb   = (int) get_post_thumbnail_id($fn_post);
-$related = fn_posts(3, ['category' => $cat?->term_id ?? 0, 'exclude' => [$fn_post->ID]]);
-if (count($related) < 3) {
-	$related = array_merge($related, fn_posts(3 - count($related), ['exclude' => array_merge([$fn_post->ID], wp_list_pluck($related, 'ID'))]));
-}
-?>
-<article class="post wrap">
-	<header class="post-header">
-		<p class="eyebrow"><a href="<?php echo esc_url(home_url('/articles/#' . ($cat?->slug ?? ''))); ?>"><?php echo esc_html($cat?->name ?? ''); ?></a></p>
-		<h1><?php the_title(); ?></h1>
-		<p class="lead"><?php echo esc_html(get_the_excerpt()); ?></p>
-		<p class="meta"><?php echo fn_meta_line($fn_post, true); ?></p>
-	</header>
-	<figure class="post-hero">
-		<?php echo fn_image($fn_post, 'large', FN_POST_SIZES, true); ?>
-		<figcaption>Photo: <a href="<?php echo esc_url(get_post_meta($thumb, 'fn_credit_url', true)); ?>"><?php echo esc_html(get_post_meta($thumb, 'fn_credit_author', true)); ?></a> on Unsplash</figcaption>
-	</figure>
-	<div class="prose">
-		<?php echo apply_filters('the_content', $fn_post->post_content); ?>
-	</div>
-</article>
-
-<section class="related wrap">
-	<h2>More in <?php echo esc_html($cat?->name ?? ''); ?></h2>
-	<ul class="cards">
-		<?php foreach ($related as $item) { fn_card($item); } ?>
-	</ul>
-</section>
-<?php
+$fn_post  = get_queried_object();
+$fn_cat   = fn_post_category($fn_post);
+$fn_thumb = (int) get_post_thumbnail_id($fn_post);
+$fn_credit = (array) get_post_meta($fn_thumb, 'fn_credit', true);
+$fn_slugs = (array) get_post_meta($fn_post->ID, 'fn_related_products', true);
+$fn_gear  = array_filter(array_map('fn_product_by_slug', $fn_slugs));
+$fn_cat_url = fn_term_url($fn_cat);
+?><div class="wrap"><?php fn_breadcrumbs([['Home', fn_url()], ['Journal', fn_journal_url()], [$fn_cat->name, $fn_cat_url], [$fn_post->post_title]]); ?><div class="layout layout--right"><article class="layout__main"><header class="post-header g gs"><p class="up accent"><a href="<?php echo esc_url($fn_cat_url); ?>"><?php echo esc_html($fn_cat->name); ?></a></p><h1><?php echo esc_html($fn_post->post_title); ?></h1><p class="muted meta">By <?php echo esc_html(get_the_author_meta('display_name', (int) $fn_post->post_author)); ?> · <?php echo fn_post_date($fn_post); ?> · <?php echo (int) get_post_meta($fn_post->ID, 'fn_reading_time', true); ?> min read</p></header><figure class="post-hero"><?php echo fn_img($fn_thumb, FN_POST_SIZES, ['priority' => true, 'class' => 'ofc ar32']); ?><figcaption class="muted sm">Photo: <a href="<?php echo esc_url($fn_credit['url'] ?? ''); ?>" rel="nofollow"><?php echo esc_html($fn_credit['author'] ?? ''); ?></a> (Unsplash)</figcaption></figure><div class="prose"><?php echo apply_filters('the_content', $fn_post->post_content); ?></div><?php if ($fn_gear) : ?><section class="gear"><h2>Gear for this</h2><ul class="product-grid"><?php foreach ($fn_gear as $p) { fn_product_card($p); } ?></ul></section><?php endif; ?></article><div class="layout__side"><?php fn_journal_sidebar($fn_cat->slug, $fn_slugs); ?></div></div></div><?php
 get_footer();

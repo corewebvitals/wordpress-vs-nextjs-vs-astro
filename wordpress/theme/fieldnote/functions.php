@@ -1,155 +1,295 @@
 <?php
 /**
- * Fieldnote theme: the WordPress build of the test.
- * Same HTML and CSS as the Next.js and Astro builds; vanilla JS, deferred.
+ * Fieldnote theme: the WordPress + WooCommerce build of the shop.
+ * Same HTML and CSS as the Next.js and Astro builds. WooCommerce supplies the data (products, prices, stock, the cart
+ * through the Store API); the theme prints every page itself and loads none of WooCommerce's front-end CSS or JS.
+ * The pages are the same for every visitor, so the page cache can serve them all; the cart lives in the browser
+ * (Store API + Cart-Token, see js/store-api.js).
  */
 
-const FN_FEATURE_SIZES = '(min-width: 1240px) 714px, (min-width: 900px) 58vw, calc(100vw - 40px)';
-const FN_CARD_SIZES    = '(min-width: 1240px) 371px, (min-width: 704px) calc(50vw - 32px), calc(100vw - 40px)';
-const FN_POST_SIZES    = '(min-width: 800px) 720px, calc(100vw - 40px)';
+require __DIR__ . '/inc/template-tags.php';
+
+// `sizes` per image slot, matching the CSS grid (wrap 1240 px, 20 px padding): the same strings as the other builds.
+const FN_HERO_SIZES      = '(max-width: 720px) 720px, (min-width: 1024px) and (max-width: 840px) 840px, 100vw';
+const FN_CARD_SIZES      = '(min-width: 1240px) 280px, (min-width: 1024px) 22vw, (min-width: 640px) calc(33vw - 27px), calc(50vw - 26px)';
+const FN_CATEGORY_SIZES  = '(min-width: 1240px) 387px, (min-width: 640px) calc(33vw - 27px), calc(50vw - 26px)';
+const FN_PRODUCT_SIZES   = '(min-width: 1240px) 600px, (min-width: 900px) calc(50vw - 44px), calc(100vw - 40px)';
+const FN_POST_CARD_SIZES = '(min-width: 1240px) 387px, (min-width: 1024px) 31vw, (min-width: 640px) calc(50vw - 30px), calc(100vw - 40px)';
+const FN_POST_SIZES      = '(min-width: 1240px) 860px, (min-width: 1024px) calc(100vw - 380px), calc(100vw - 40px)';
+// The same width steps as the other builds (next.config imageSizes + deviceSizes), and the thumbnails'.
+const FN_WIDTHS        = [320, 400, 480, 640, 768, 1024, 1280, 1536, 2048];
+const FN_THUMB_WIDTHS  = [160, 320];
+const FN_SEARCH_WIDTHS = [320, 480, 640];
+const FN_SHOP_PER_PAGE = 12;
 
 add_action('after_setup_theme', function () {
 	add_theme_support('title-tag');
 	add_theme_support('post-thumbnails');
-	add_theme_support('html5', ['script', 'style', 'caption', 'search-form']);
-	add_theme_support('responsive-embeds');
-	// The same width steps as the Next.js and Astro builds: without 1280 a phone at DPR 3 (~1050 px) jumps to 1536.
-	add_image_size('fieldnote-1280', 1280, 0);
+	add_theme_support('html5', ['script', 'style', 'search-form']);
+	// WooCommerce's thumbnail is the cart's small square image: 200 px, cropped 1:1, like the other builds' cart image.
+	add_theme_support('woocommerce', ['thumbnail_image_width' => 200]);
+	// Image sizes = the width steps above. WordPress's own: thumbnail 160, medium 320, medium_large 768, large 1024,
+	// 1536 and 2048 (set by setup.sh); the rest are added here.
+	foreach ([400, 480, 640, 1280] as $w) {
+		add_image_size("fieldnote-$w", $w, 0);
+	}
 });
+// WooCommerce's single and gallery sizes: the theme never prints them (its own srcset covers the gallery).
+add_action('init', function () {
+	remove_image_size('woocommerce_single');
+	remove_image_size('woocommerce_gallery_thumbnail');
+}, 20);
 
-// Sub-sizes as AVIF (the original upload stays JPEG and is not in srcset: it is wider than 2048px).
+// Sub-sizes as AVIF (big originals stay JPEG and are not in srcset; import.php uploads the rest as AVIF).
 add_filter('image_editor_output_format', function (array $formats): array {
 	$formats['image/jpeg'] = 'image/avif';
 	return $formats;
 });
-
-// GD's AVIF quality scale runs high: at the default (82) a 1024px photo is ~190 kB. At 45 it is ~65 kB,
-// the same weight Next.js and Astro produce with their defaults.
+// GD's AVIF quality scale runs high: at 45 the files weigh what Next.js and Astro produce with their defaults.
 add_filter('wp_editor_set_quality', fn(int $quality, string $mime): int => $mime === 'image/avif' ? 45 : $quality, 10, 2);
 
-// Nothing to enqueue: the stylesheet and the script are inline (see wp_head and wp_footer below).
-add_action('wp_enqueue_scripts', function () {
-	$dir = get_template_directory();
-	$uri = get_template_directory_uri();
+// The content is imported as finished HTML (the same HTML the other builds print): no curly-quote or ×-for-x
+// rewriting, no extra paragraphs.
+add_filter('run_wptexturize', '__return_false');
+remove_filter('the_content', 'wpautop');
+remove_filter('the_content', 'convert_smilies', 20);
+add_filter('wp_img_tag_add_auto_sizes', '__return_false'); // we always pass real sizes
 
-	// A classic theme without blocks needs none of these.
-	foreach (['wp-block-library', 'wp-block-library-theme', 'classic-theme-styles', 'global-styles'] as $handle) {
-		wp_dequeue_style($handle);
+// ---- Front end: nothing from WordPress core, blocks or WooCommerce -----------------------------------------------------
+// The theme prints its own CSS and its one script inline; every style and script anyone else enqueues for the front end
+// is taken out (wc-cart-fragments, woocommerce-general/-layout/-smallscreen, wc-blocks-*, wc-order-attribution,
+// sourcebuster, wp-block-library, classic-theme-styles, global-styles, core-block-supports ...).
+function fn_dequeue_all(): void {
+	if (is_admin()) {
+		return;
 	}
-}, 20);
+	foreach (wp_styles()->queue as $handle) {
+		str_starts_with($handle, 'fieldnote-') || wp_dequeue_style($handle);
+	}
+	foreach (wp_scripts()->queue as $handle) {
+		str_starts_with($handle, 'fieldnote-') || wp_dequeue_script($handle);
+	}
+}
+add_action('wp_enqueue_scripts', 'fn_dequeue_all', PHP_INT_MAX);
+add_action('wp_print_styles', 'fn_dequeue_all', PHP_INT_MAX);
+add_action('wp_print_scripts', 'fn_dequeue_all', PHP_INT_MAX);
+add_action('wp_print_footer_scripts', 'fn_dequeue_all', 1);
+add_filter('woocommerce_enqueue_styles', '__return_empty_array');
+add_action('init', function () {
+	remove_action('wp_head', 'wc_gallery_noscript');
+	remove_action('wp_footer', 'wc_no_js');
+	remove_action('wp_body_open', 'wc_no_js');
+	remove_action('wp_footer', 'wc_print_js', 25);
+	remove_action('wp_footer', 'woocommerce_demo_store');
+	// Block presets (colours, gradients, spacing) a classic theme without blocks never uses.
+	remove_action('wp_enqueue_scripts', 'wp_enqueue_global_styles');
+	remove_action('wp_footer', 'wp_enqueue_global_styles', 1);
+	remove_action('wp_body_open', 'wp_global_styles_render_svg_filters');
+	remove_action('wp_enqueue_scripts', 'wp_enqueue_classic_theme_styles');
+	remove_action('wp_head', 'print_emoji_detection_script', 7);
+	remove_action('wp_print_styles', 'print_emoji_styles');
+	remove_action('wp_head', 'wp_generator');
+	remove_action('wp_head', 'rsd_link');
+	remove_action('wp_head', 'wlwmanifest_link');
+	remove_action('wp_head', 'wp_shortlink_wp_head');
+	remove_action('wp_head', 'wp_oembed_add_discovery_links');
+	remove_action('wp_head', 'feed_links', 2);
+	remove_action('wp_head', 'feed_links_extra', 3);
+	remove_action('wp_head', 'rel_canonical');
+	remove_action('wp_head', 'rest_output_link_wp_head');
+	remove_action('wp_head', 'wp_resource_hints', 2);
+});
 
-// The head in the order a slow line needs it: the LCP image first, then the font faces and the CSS inline (2.7 kB: as a
-// file it is render-blocking and can queue behind the image). The same order the Astro and Next.js builds print.
+// The page HTML is the same for every visitor (the cart is rendered in the browser), so cart and checkout may be cached
+// like any page: no no-cache headers or DONOTCACHEPAGE from WooCommerce, and no redirect from an "empty" checkout
+// (the server can't know the visitor's cart: it lives behind the Cart-Token in the browser).
+add_action('init', fn() => remove_filter('wp_headers', ['WC_Cache_Helper', 'prevent_caching'], 5));
+add_filter('woocommerce_checkout_redirect_empty_cart', '__return_false');
+// The cart is identified by the Store API's Cart-Token, not by cookies. WooCommerce still sends its cart cookies
+// (woocommerce_items_in_cart, woocommerce_cart_hash) with every cart change; in a browser that kept them, the page cache
+// would step aside for that visitor on every page. The browser ignores them anyway (the theme's requests go without
+// cookies), and with a Cart-Token they are not sent at all.
+add_filter('woocommerce_set_cookie_enabled', fn($enabled) => empty($_SERVER['HTTP_CART_TOKEN']) ? $enabled : false);
+
+// ---- Head ------------------------------------------------------------------------------------------------------------
+add_filter('pre_get_document_title', 'fn_document_title');
+
+// The head in the order all three builds share (Arjen, 2026-12-06: "preload fonts before css to avoid FOUT", "css
+// external css file and js deferred", "max stylesheet file is 15kB per file"):
+//   1. the two font preloads, with their @font-face rules (priority 1; the metric-matched fallback faces are in site.css)
+//   2. the stylesheets, enqueued: site.css, plus shop.css on the page types that use it (wp_print_styles, priority 8)
+//   3. the LCP image preload, then the title and the description (priority 9)
+// The one script (the WordPress adapters, then site.js) is enqueued deferred, in the footer.
+add_action('wp_head', function () {
+	$dir = fn_rel(get_template_directory_uri() . '/assets/');
+	foreach (FN_FONTS as $family => [$file, $weight]) {
+		printf(
+			"<style>@font-face{font-family:%s;src:url(%s) format(\"woff2\");font-weight:%s;font-style:normal;font-display:swap}</style>\n",
+			$family, esc_url($dir . $file), $weight
+		);
+		printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url($dir . $file));
+	}
+}, 1);
+add_action('wp_enqueue_scripts', function () {
+	$assets = fn_assets();
+	foreach (fn_stylesheets() as $name) {
+		[$url, $ver] = $assets["$name.css"];
+		wp_enqueue_style("fieldnote-$name", $url, [], $ver);
+	}
+	[$url, $ver] = $assets['fieldnote.js'];
+	wp_enqueue_script('fieldnote-site', $url, [], $ver, ['in_footer' => true, 'strategy' => 'defer']);
+});
+// No id or media attribute on the theme's links, as in the other builds.
+add_filter('style_loader_tag', fn($tag, $handle, $href) => str_starts_with($handle, 'fieldnote-')
+	? sprintf('<link rel="stylesheet" href="%s">' . "\n", esc_url(fn_rel($href))) : $tag, 10, 3);
+add_filter('script_loader_tag', fn($tag, $handle, $src) => str_starts_with($handle, 'fieldnote-')
+	? sprintf('<script src="%s" defer></script>' . "\n", esc_url(fn_rel($src))) : $tag, 10, 3);
 add_action('wp_head', function () {
 	$lcp = fn_lcp_image();
 	if ($lcp) {
-		[$id, $size, $sizes] = $lcp;
+		[$id, $sizes] = $lcp;
 		printf(
 			'<link rel="preload" as="image" type="image/avif" imagesrcset="%s" imagesizes="%s" fetchpriority="high">' . "\n",
-			esc_attr((string) wp_get_attachment_image_srcset($id, $size)),
+			esc_attr(fn_srcset($id, FN_WIDTHS)['srcset']),
 			esc_attr($sizes)
 		);
 	}
-	// The font: no preload (it would share the slow line with the LCP image), and a metric-matched fallback so the
-	// swap shifts nothing.
-	$font = get_template_directory_uri() . '/assets/inter-latin-var.woff2';
-	printf(
-		"<style id=\"fieldnote-fonts\">@font-face{font-family:Inter;src:url(%s) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}%s</style>\n",
-		esc_url($font),
-		fn_fallback_face()
-	);
-	printf("<style id=\"fieldnote-css\">%s</style>\n", file_get_contents(get_template_directory() . '/assets/site.css'));
-}, 1);
+	printf("<title>%s</title>\n", wp_get_document_title());
+	printf('<meta name="description" content="%s">' . "\n", esc_attr(fn_description()));
+}, 9);
+add_action('init', fn() => remove_action('wp_head', '_wp_render_title_tag', 1));
+remove_action('wp_head', 'wp_robots', 1); // nothing to say to robots that the defaults don't
 
-// The script inline at the end of the body, as Astro does with the same file: 2 kB, so a separate file only adds a
-// request on the slow line, and until it arrives a tap on the menu does nothing. A module, so it runs once the HTML is
-// parsed. Comment lines are left out.
-add_action('wp_footer', function () {
-	$js = file_get_contents(get_template_directory() . '/assets/site.js');
-	$js = preg_replace('~^\s*//.*\R~m', '', $js);
-	printf("<script type=\"module\">%s</script>\n", $js);
-}, 20);
+/** The web fonts (shared/fonts): family => [file, weight range]. Preloaded on every page. */
+const FN_FONTS = [
+	'Inter'    => ['inter-latin-400-700.woff2', '400 700'],
+	'Fraunces' => ['fraunces-latin-600.woff2', '600'],
+];
 
-/** The LCP image of the page being shown: [attachment id, size, sizes], or null. */
-function fn_lcp_image(): ?array {
-	if (is_front_page()) {
-		$post = fn_posts(1)[0] ?? null;
-		return $post ? [(int) get_post_thumbnail_id($post), 'large', FN_FEATURE_SIZES] : null;
+/** The stylesheets of the page being shown: site.css, plus shop.css where the Astro build loads it (docs/shop-spec.md). */
+function fn_stylesheets(): array {
+	$shop = is_front_page() || is_product() || is_cart() || is_checkout() || is_page('contact');
+	return $shop ? ['site', 'shop'] : ['site'];
+}
+
+/**
+ * The front-end files under assets/: the stylesheets are shared/css/min/*.css, copied by setup.sh and served as they
+ * are; fieldnote.js is built here from the WordPress adapters (js/store-api.js, with this site's API paths) followed by
+ * the shared site.js (one deferred file, so the adapters exist before site.js runs; comment lines left out). Rebuilt by
+ * setup.sh, or here when missing. Returns file name => [URL, content hash for the ?ver=]; the printed tags make the URL root-relative.
+ * @return array<string, array{string, string}>
+ */
+function fn_assets(bool $rebuild = false): array {
+	static $assets = null;
+	if ($assets !== null && !$rebuild) {
+		return $assets;
 	}
-	if (is_page('articles')) {
-		$post = fn_posts(1)[0] ?? null;
-		return $post ? [(int) get_post_thumbnail_id($post), 'medium_large', FN_CARD_SIZES] : null;
+	$dir = get_template_directory() . '/assets';
+	$uri = get_template_directory_uri() . '/assets'; // full URL: wp_enqueue_* prefix anything else with the site URL
+	if ($rebuild || !is_file("$dir/fieldnote.js")) {
+		$strip   = fn(string $js) => preg_replace('~^\s*//.*\R~m', '', $js);
+		$adapter = str_replace(
+			['__STORE_API__', '__WP_API__'],
+			[wp_make_link_relative(rest_url('wc/store/v1/')), wp_make_link_relative(rest_url('wp/v2/'))],
+			file_get_contents(get_template_directory() . '/js/store-api.js')
+		);
+		file_put_contents("$dir/fieldnote.js", $strip($adapter) . "\n" . $strip(file_get_contents("$dir/src/site.js")));
+	}
+	$assets = [];
+	foreach (array_merge(glob("$dir/*.css"), ["$dir/fieldnote.js"]) as $file) {
+		$assets[basename($file)] = ["$uri/" . basename($file), substr(md5_file($file), 0, 10)];
+	}
+	return $assets;
+}
+
+/** The LCP image of the page being shown: [attachment id, sizes], or null. Same choice per page type as Astro. */
+function fn_lcp_image(): ?array {
+	global $wp_query;
+	if (is_front_page()) {
+		return [(int) get_option('fn_hero_image'), FN_HERO_SIZES];
+	}
+	if (is_shop() || is_product_category() || is_home() || is_category()) {
+		$first = $wp_query->posts[0] ?? null;
+		return $first ? [(int) get_post_thumbnail_id($first), is_home() || is_category() ? FN_POST_CARD_SIZES : FN_CARD_SIZES] : null;
+	}
+	if (is_product()) {
+		return [(int) get_post_thumbnail_id(get_queried_object_id()), FN_PRODUCT_SIZES];
 	}
 	if (is_singular('post')) {
-		return [(int) get_post_thumbnail_id(get_queried_object_id()), 'large', FN_POST_SIZES];
+		return [(int) get_post_thumbnail_id(get_queried_object_id()), FN_POST_SIZES];
 	}
 	return null;
 }
 
-function fn_fallback_face(): string {
-	// Arial scaled to Inter's metrics (same numbers Next.js computes for next/font).
-	return "@font-face{font-family:'Inter Fallback';src:local('Arial');ascent-override:89.79%;descent-override:22.36%;line-gap-override:0%;size-adjust:107.89%}";
-}
 
-// Head clean-up: nothing here a visitor needs.
-// Block presets (colours, gradients, spacing) that a classic theme without blocks never uses.
-remove_action('wp_enqueue_scripts', 'wp_enqueue_global_styles');
-remove_action('wp_footer', 'wp_enqueue_global_styles', 1);
-remove_action('wp_body_open', 'wp_global_styles_render_svg_filters');
-remove_action('wp_head', 'print_emoji_detection_script', 7);
-remove_action('wp_print_styles', 'print_emoji_styles');
-remove_action('wp_head', 'wp_generator');
-remove_action('wp_head', 'rsd_link');
-remove_action('wp_head', 'wlwmanifest_link');
-remove_action('wp_head', 'wp_shortlink_wp_head');
-remove_action('wp_head', 'wp_oembed_add_discovery_links');
-remove_action('wp_head', 'feed_links_extra', 3);
-add_filter('wp_img_tag_add_auto_sizes', '__return_false'); // we always pass real sizes
-
-/** Data helpers */
-function fn_category(int $post_id): ?WP_Term {
-	$terms = get_the_category($post_id);
-	return $terms[0] ?? null;
-}
-
-function fn_meta_line(WP_Post $post, bool $with_author = false): string {
-	$parts = [];
-	if ($with_author) {
-		$parts[] = 'By ' . esc_html(get_the_author_meta('display_name', (int) $post->post_author));
+// ---- URLs and queries ------------------------------------------------------------------------------------------------
+// Posts live under /journal/ (permalink /journal/%postname%/); the posts page is /journal/ and its pages /journal/page/2/,
+// which the post rule would otherwise read as a post called "page".
+add_action('init', function () {
+	$journal = (int) get_option('page_for_posts');
+	if ($journal) {
+		$slug = get_post_field('post_name', $journal);
+		add_rewrite_rule("^$slug/page/([0-9]+)/?$", 'index.php?pagename=' . $slug . '&paged=$matches[1]', 'top');
 	}
-	$parts[] = sprintf('<time datetime="%s">%s</time>', esc_attr(get_the_date('Y-m-d', $post)), esc_html(get_the_date('F j, Y', $post)));
-	$parts[] = (int) get_post_meta($post->ID, 'fn_reading_time', true) . ' min read';
-	return implode(' · ', $parts);
-}
+});
+add_filter('loop_shop_per_page', fn() => FN_SHOP_PER_PAGE, 20);
 
-function fn_image(WP_Post $post, string $size, string $sizes, bool $lcp = false): string {
-	$attr = ['sizes' => $sizes, 'decoding' => 'async'];
-	if ($lcp) {
-		$attr['fetchpriority'] = 'high';
-		$attr['loading'] = 'eager';
-	} else {
-		$attr['loading'] = 'lazy';
+// Only the page types the shop has: anything else (author, date and tag archives, attachment pages, product tags,
+// WordPress's own ?s= search) is a 404, as in the other builds.
+add_action('template_redirect', function () {
+	if (is_author() || is_date() || is_tag() || is_attachment() || is_search() || is_tax('product_tag')) {
+		global $wp_query;
+		$wp_query->set_404();
+		status_header(404);
 	}
-	return wp_get_attachment_image((int) get_post_thumbnail_id($post), $size, false, $attr);
-}
+}, 1);
 
-function fn_card(WP_Post $post, bool $lcp = false): void {
-	$cat = fn_category($post->ID);
-	?>
-	<li class="card" data-category="<?php echo esc_attr($cat?->slug ?? ''); ?>">
-		<a href="<?php echo esc_url(get_permalink($post)); ?>">
-			<?php echo fn_image($post, 'medium_large', FN_CARD_SIZES, $lcp); ?>
-			<div class="card-body">
-				<p class="eyebrow"><?php echo esc_html($cat?->name ?? ''); ?></p>
-				<h3><?php echo esc_html(get_the_title($post)); ?></h3>
-				<p class="excerpt"><?php echo esc_html(get_the_excerpt($post)); ?></p>
-				<p class="meta"><?php echo fn_meta_line($post); ?></p>
-			</div>
-		</a>
-	</li>
-	<?php
-}
+// ---- Data for the browser: Store API products and REST posts in the shape the search page renders -------------------
+// The product card's image, category and cart image, next to the Store API's own prices, stock and type. Registered
+// on init: woocommerce_blocks_loaded has already fired (on plugins_loaded) when a theme's functions.php is loaded.
+add_action('init', function () {
+	if (!function_exists('woocommerce_store_api_register_endpoint_data')) {
+		return;
+	}
+	woocommerce_store_api_register_endpoint_data([
+		'endpoint'        => \Automattic\WooCommerce\StoreApi\Schemas\V1\ProductSchema::IDENTIFIER,
+		'namespace'       => 'fieldnote',
+		'data_callback'   => function ($product) {
+			$image = (int) $product->get_image_id();
+			$cat   = fn_product_category($product);
+			return [
+				'url'       => fn_rel(get_permalink($product->get_id())),
+				'category'  => $cat ? $cat->name : '',
+				'image'     => fn_image_data($image, FN_SEARCH_WIDTHS),
+				'cartImage' => fn_rel((string) wp_get_attachment_image_url($image, 'woocommerce_thumbnail')),
+			];
+		},
+		'schema_callback' => fn() => [
+			'url'       => ['type' => 'string', 'readonly' => true],
+			'category'  => ['type' => 'string', 'readonly' => true],
+			'image'     => ['type' => 'object', 'readonly' => true],
+			'cartImage' => ['type' => 'string', 'readonly' => true],
+		],
+		'schema_type'     => ARRAY_A,
+	]);
+});
 
-function fn_posts(int $count = -1, array $extra = []): array {
-	return get_posts(array_merge(['numberposts' => $count, 'post_status' => 'publish', 'orderby' => 'date', 'order' => 'DESC'], $extra));
-}
+add_action('rest_api_init', function () {
+	register_rest_field('post', 'fieldnote', [
+		'get_callback' => function (array $post) {
+			$p   = get_post($post['id']);
+			$cat = fn_post_category($p);
+			return [
+				'title'       => $p->post_title,
+				'url'         => fn_rel(get_permalink($p)),
+				'category'    => $cat ? $cat->name : '',
+				'excerpt'     => $p->post_excerpt,
+				'date'        => get_the_date('Y-m-d', $p),
+				'dateDisplay' => get_the_date('F j, Y', $p),
+				'readingTime' => (int) get_post_meta($p->ID, 'fn_reading_time', true),
+				'image'       => fn_image_data((int) get_post_thumbnail_id($p), [400, 640, 768]),
+			];
+		},
+		'schema'       => ['type' => 'object', 'context' => ['view'], 'readonly' => true],
+	]);
+});

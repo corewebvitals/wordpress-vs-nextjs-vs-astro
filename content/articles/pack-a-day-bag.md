@@ -6,6 +6,7 @@ date: 2026-09-12
 author: Mara Lindqvist
 excerpt: "Pack too little and you are cold by two o'clock; pack too much and you carry it up every hill. Here is a calm way to get it right."
 readingTime: 3
+relatedProducts: ["daytrip-22-daypack", "day-first-aid-kit", "steel-bottle-750"]
 ---
 
 There is a particular moment on the first climb when you discover whether you packed well. If the bag sits snugly and you forget about it, you did. If you feel every sandwich and every spare gadget in your shoulders, you did not. Packing a day bag is a small craft, and it improves with a little thought.

@@ -6,6 +6,7 @@ date: 2026-11-04
 author: Mara Lindqvist
 excerpt: "Setting off in the dark sounds miserable until you try it. Quiet trails, soft light and an unhurried day are waiting, if you prepare the night before."
 readingTime: 3
+relatedProducts: ["lumen-350-torch", "pocket-gas-stove", "halden-down-jacket"]
 ---
 
 An alarm at five does not sound like leisure. Yet the walkers who do it keep coming back, and the reason is simple: the first hours of the day are the best ones. The air is still, the paths are empty and the light arrives slowly, in a way you can watch rather than merely notice.

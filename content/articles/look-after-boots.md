@@ -6,6 +6,7 @@ date: 2026-11-12
 author: Tom Ashby
 excerpt: "A decent pair of boots can outlive several pairs of trainers, but only if you treat them well. Ten minutes of care after each walk is all it takes."
 readingTime: 3
+relatedProducts: ["ridgeline-mid-boot", "highmoor-leather-boot", "bogside-wellington-boot"]
 ---
 
 Boots are an investment, and like most investments they pay back in proportion to the attention you give them. Neglected boots crack, stiffen and leak. Looked after, a good pair will carry you for years and mould themselves to your feet in a way no new pair can match.

@@ -1,0 +1,41 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import Pagination from './Pagination.astro';
+import ProductCard from './ProductCard.astro';
+import ShopSidebar from './ShopSidebar.astro';
+import { url, type Product } from '../lib/content';
+interface Props {
+  title: string;
+  intro: string;
+  items: Product[]; // the products on this page
+  total: number; // all products in this listing
+  first: number; // 1-based number of the first product on this page
+  page?: number;
+  pages?: number;
+  pageHref?: (n: number) => string;
+  category?: string;
+}
+const { title, intro, items, total, first, page = 1, pages = 1, pageHref = url.shop, category } = Astro.props;
+const crumbs = category ? [{ name: 'Home', href: url.home }, { name: 'Shop', href: url.shop() }, { name: title }] : [{ name: 'Home', href: url.home }, { name: 'Shop' }];
+const last = first + items.length - 1;
+---
+<div class="wrap">
+  <Breadcrumbs items={crumbs} />
+  <div class="layout">
+    <div class="layout__main">
+      <header class="page-head g gs">
+        <h1>{title}</h1>
+        <p>{intro}</p>
+      </header>
+      <p class="muted sm">{total > items.length ? `Showing ${first}–${last} of ${total} products` : `${total} products`}</p>
+      <ul class="product-grid">
+        {/* At 390x844 the first four cards are on screen, all the same size: any of them can be the LCP element (Chrome
+            picks the last one to paint). The first is preloaded; all four get fetchpriority high; the first six (the
+            two rows visible on a desktop) load eagerly, the rest lazily. */}
+        {items.map((p, i) => <ProductCard product={p} priority={i < 4} eager={i < 6} />)}
+      </ul>
+      <Pagination current={page} total={pages} href={pageHref} label="Shop pages" />
+    </div>
+    <div class="layout__side"><ShopSidebar current={category} /></div>
+  </div>
+</div>

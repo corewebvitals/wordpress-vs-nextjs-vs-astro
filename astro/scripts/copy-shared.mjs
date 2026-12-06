@@ -1,9 +1,11 @@
 // Copies the shared design and content into this project before a build.
-import { cpSync, mkdirSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync } from 'node:fs';
 mkdirSync('src/fonts', { recursive: true });
-cpSync('../shared/site.css', 'src/styles/site.css');
+rmSync('src/styles', { recursive: true, force: true });
+mkdirSync('src/styles/css', { recursive: true });
+for (const f of ['site.css', 'shop.css']) cpSync(`../shared/css/${f}`, `src/styles/css/${f}`); // linked by Base.astro
 cpSync('../shared/site.js', 'src/scripts/site.js');
-cpSync('../shared/fonts/inter-latin-var.woff2', 'src/fonts/inter-latin-var.woff2');
-cpSync('../content/articles.json', 'src/lib/articles.json');
-cpSync('../content/site.json', 'src/lib/site.json');
+for (const f of ['inter-latin-400-700.woff2', 'fraunces-latin-600.woff2']) cpSync(`../shared/fonts/${f}`, `src/fonts/${f}`);
+for (const f of ['articles', 'site', 'catalog', 'pages', 'credits']) cpSync(`../content/${f}.json`, `src/lib/${f}.json`);
+rmSync('src/images', { recursive: true, force: true });
 cpSync('../content/images', 'src/images', { recursive: true });

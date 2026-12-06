@@ -1,0 +1,6 @@
+---
+import type { Product } from '../lib/content';
+interface Props { product: Product; class?: string }
+const { product: p, class: cls } = Astro.props;
+---
+<p class={`price ${cls ?? ''}`.trim()}>{p.onSale ? <Fragment><del>{p.regularPriceDisplay}</del> <ins>{p.priceDisplay}</ins></Fragment> : p.priceDisplay}</p>

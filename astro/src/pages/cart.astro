@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { url } from '../lib/content';
+---
+<Base shop title="Cart" description="The products in your cart.">
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: 'Home', href: url.home }, { name: 'Cart' }]} />
+    <header class="page-head g gs"><h1>Your cart</h1></header>
+    {/* Filled in by the script from the visitor's cart; the box keeps its height meanwhile. */}
+    <div class="cart-page" data-cart-page data-shop-url={url.shop()} data-checkout-url={url.checkout} aria-live="polite"></div>
+  </div>
+</Base>

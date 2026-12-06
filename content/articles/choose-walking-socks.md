@@ -6,6 +6,7 @@ date: 2026-09-03
 author: Tom Ashby
 excerpt: "The humblest item in your pack decides whether the day ends with a smile or a plaster. Here is what to look for in socks for long walks."
 readingTime: 3
+relatedProducts: ["trail-socks-two-pack", "ridgeline-mid-boot", "highmoor-leather-boot"]
 ---
 
 People will spend an hour comparing boots and thirty seconds grabbing socks from a bargain bin. It should be the other way round. Your feet spend all day inside a small, warm, damp space, and the sock is the only thing that manages it. A good pair makes mediocre boots comfortable; a poor pair ruins an excellent boot.

@@ -1,0 +1,41 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import JournalSidebar from '../../components/JournalSidebar.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { POST_SIZES, WIDTHS, articles, imageOf, productBySlug, url, type Article } from '../../lib/content';
+export function getStaticPaths() {
+  return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+const { article: a } = Astro.props as { article: Article };
+const gear = a.relatedProducts.map(productBySlug);
+---
+<Base title={a.title} description={a.excerpt} lcp={{ src: imageOf(a), sizes: POST_SIZES }}>
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: 'Home', href: url.home }, { name: 'Journal', href: url.journal() }, { name: a.category, href: url.journalCategory(a.categorySlug) }, { name: a.title }]} />
+    <div class="layout layout--right">
+      <article class="layout__main">
+        <header class="post-header g gs">
+          <p class="up accent"><a href={url.journalCategory(a.categorySlug)}>{a.category}</a></p>
+          <h1>{a.title}</h1>
+          <p class="muted meta">By {a.author} · <time datetime={a.date}>{a.dateDisplay}</time> · {a.readingTime} min read</p>
+        </header>
+        <figure class="post-hero">
+          <Picture src={imageOf(a)} formats={['avif']} widths={WIDTHS} sizes={POST_SIZES} class="ofc ar32" alt={a.image.alt} loading="eager" fetchpriority="high" decoding="async" />
+          <figcaption class="muted sm">Photo: <a href={a.image.credit.url} rel="nofollow">{a.image.credit.author}</a> (Unsplash)</figcaption>
+        </figure>
+        <div class="prose" set:html={a.html} />
+        {gear.length > 0 && (
+          <section class="gear">
+            <h2>Gear for this</h2>
+            <ul class="product-grid">
+              {gear.map((p) => <ProductCard product={p} />)}
+            </ul>
+          </section>
+        )}
+      </article>
+      <div class="layout__side"><JournalSidebar current={a.categorySlug} products={a.relatedProducts} /></div>
+    </div>
+  </div>
+</Base>

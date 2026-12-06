@@ -1,0 +1,17 @@
+---
+import { Picture } from 'astro:assets';
+import { POST_CARD_SIZES, WIDTHS, imageOf, url, type Article } from '../lib/content';
+interface Props { article: Article; priority?: boolean }
+const { article: a, priority = false } = Astro.props;
+---
+<li class="post-card">
+  <a class="box" href={url.post(a.slug)}>
+    <Picture src={imageOf(a)} formats={['avif']} widths={WIDTHS} sizes={POST_CARD_SIZES} class="ofc ar32" alt={a.image.alt} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
+    <div class="g post-card__body">
+      <p class="up accent">{a.category}</p>
+      <h3>{a.title}</h3>
+      <p class="muted">{a.excerpt}</p>
+      <p class="muted sm"><time datetime={a.date}>{a.dateDisplay}</time> · {a.readingTime} min read</p>
+    </div>
+  </a>
+</li>

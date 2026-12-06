@@ -1,59 +1,71 @@
 ---
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Card from '../components/Card.astro';
-import { articles, site, FEATURE_SIZES, WIDTHS, imageOf } from '../lib/content';
-const [feature, ...rest] = articles.slice(0, 7);
-const base = import.meta.env.BASE_URL;
+import Icon from '../components/Icon.astro';
+import Newsletter from '../components/Newsletter.astro';
+import PostCard from '../components/PostCard.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { CATEGORY_SIZES, WIDTHS, articles, catalog, categories, featured, img, site, url } from '../lib/content';
+// The hero is 480 px tall on a phone (560 from 1024 px) and the 3:2 photo covers it, so below 720 px wide the
+// photo shows 720 CSS px of width (840 above 1024 px): sizes says so, or a phone would pick a too-small file.
+const HERO_SIZES = '(max-width: 720px) 720px, (min-width: 1024px) and (max-width: 840px) 840px, 100vw';
+const hero = img(catalog.hero.image.file);
+const icons = ['truck', 'return', 'chat'] as const;
 ---
-<Base lcp={{ src: imageOf(feature), sizes: FEATURE_SIZES }}>
-  <section class="intro wrap">
-    <h1>{site.tagline}</h1>
-    <p>{site.intro}</p>
-  </section>
-
-  <section class="feature wrap" aria-label="Latest article">
-    <a href={`${base}${feature.slug}/`}>
-      <Picture src={imageOf(feature)} formats={['avif']} widths={WIDTHS} sizes={FEATURE_SIZES} alt={feature.image.alt} loading="eager" fetchpriority="high" decoding="async" />
-      <div class="feature-text">
-        <p class="eyebrow">{feature.category}</p>
-        <h2>{feature.title}</h2>
-        <p class="lead">{feature.excerpt}</p>
-        <p class="meta">By {feature.author} · <time datetime={feature.date}>{feature.dateDisplay}</time> · {feature.readingTime} min read</p>
+<Base shop lcp={{ src: hero, sizes: HERO_SIZES }}>
+  <section class="hero">
+    <Picture class="hero__img ofc" src={hero} formats={['avif']} widths={WIDTHS} sizes={HERO_SIZES} alt={catalog.hero.image.alt} loading="eager" fetchpriority="high" decoding="async" />
+    <div class="wrap hero__content">
+      <h1>{site.hero.title}</h1>
+      <p>{site.hero.text}</p>
+      <div class="fx wr">
+        <a class="btn btn--primary" href={url.shop()}>Shop all gear</a>
+        <a class="btn" href={url.journal()}>Read the journal</a>
       </div>
-    </a>
-  </section>
-
-  <section class="wrap">
-    <div class="section-head">
-      <h2>Latest articles</h2>
-      <a href={`${base}articles/`}>All articles</a>
-    </div>
-    <ul class="cards">
-      {rest.map((a) => <Card article={a} />)}
-    </ul>
-  </section>
-
-  <section class="faq wrap">
-    <h2>Questions walkers ask</h2>
-    {site.faq.map((item) => (
-      <details>
-        <summary>{item.q}</summary>
-        <p>{item.a}</p>
-      </details>
-    ))}
-  </section>
-
-  <section class="wrap">
-    <div class="signup">
-      <h2>One walk-worthy email a month</h2>
-      <p>New articles and a short note from the trail. No spam, unsubscribe any time.</p>
-      <form novalidate>
-        <label class="visually-hidden" for="email">Email address</label>
-        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-        <button type="submit">Subscribe</button>
-        <p class="signup-msg" role="status" aria-live="polite"></p>
-      </form>
     </div>
   </section>
+
+  <div class="wrap">
+    <section class="section">
+      <div class="fx sb section-head"><h2>Shop by category</h2><a href={url.shop()}>All products</a></div>
+      <ul class="category-grid">
+        {categories.map((c) => (
+          <li><a href={url.category(c.slug)}>
+            <Picture src={img(c.image.file)} formats={['avif']} widths={WIDTHS} sizes={CATEGORY_SIZES} class="ofc ar32" alt="" loading="lazy" decoding="async" />
+            <span>{c.name}</span>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="fx sb section-head"><h2>Featured gear</h2><a href={url.shop()}>Shop all</a></div>
+      <ul class="product-grid product-grid--4">
+        {featured.map((p) => <ProductCard product={p} />)}
+      </ul>
+    </section>
+
+    <section class="section" aria-label="Why shop with us">
+      <ul class="usps box pad g">
+        {site.usps.map((u, i) => <li class="fx usp"><Icon name={icons[i]} /><div><strong>{u.title}</strong><span class="muted">{u.text}</span></div></li>)}
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="fx sb section-head"><h2>From the journal</h2><a href={url.journal()}>All posts</a></div>
+      <ul class="post-grid post-grid--3">
+        {articles.slice(0, 3).map((a) => <PostCard article={a} />)}
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="signup g">
+        <div>
+          <h2>One useful email a month</h2>
+          <p>New gear and a short note from the trail. No spam, unsubscribe any time.</p>
+        </div>
+        <Newsletter id="home-email" />
+      </div>
+    </section>
+  </div>
 </Base>

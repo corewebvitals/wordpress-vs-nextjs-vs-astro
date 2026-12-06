@@ -6,6 +6,7 @@ date: 2026-10-07
 author: Ines Duarte
 excerpt: "Dressing for a walk is less about one perfect jacket and more about thin layers you add and remove. Here is how to build a system that adapts."
 readingTime: 3
+relatedProducts: ["halden-down-jacket", "stormline-rain-jacket", "ridge-knit-beanie"]
 ---
 
 You will almost never wear the right clothes for the whole walk. You start cold at the car park, overheat on the first climb, shiver on the exposed top and sweat again going down. The answer is not a single heavy coat but several thin layers you can add and remove in seconds.

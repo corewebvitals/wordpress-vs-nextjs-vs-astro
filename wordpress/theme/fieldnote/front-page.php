@@ -1,57 +1,24 @@
 <?php
 get_header();
-$fn_list   = fn_posts(7);
-$feature = array_shift($fn_list);
-$fcat    = fn_category($feature->ID);
-?>
-<section class="intro wrap">
-	<h1><?php echo esc_html(get_bloginfo('description')); ?></h1>
-	<p><?php echo esc_html(get_option('fn_intro')); ?></p>
-</section>
-
-<section class="feature wrap" aria-label="Latest article">
-	<a href="<?php echo esc_url(get_permalink($feature)); ?>">
-		<?php echo fn_image($feature, 'large', FN_FEATURE_SIZES, true); ?>
-		<div class="feature-text">
-			<p class="eyebrow"><?php echo esc_html($fcat?->name ?? ''); ?></p>
-			<h2><?php echo esc_html(get_the_title($feature)); ?></h2>
-			<p class="lead"><?php echo esc_html(get_the_excerpt($feature)); ?></p>
-			<p class="meta"><?php echo fn_meta_line($feature, true); ?></p>
-		</div>
-	</a>
-</section>
-
-<section class="wrap">
-	<div class="section-head">
-		<h2>Latest articles</h2>
-		<a href="<?php echo esc_url(home_url('/articles/')); ?>">All articles</a>
-	</div>
-	<ul class="cards">
-		<?php foreach ($fn_list as $fn_item) { fn_card($fn_item); } ?>
-	</ul>
-</section>
-
-<section class="faq wrap">
-	<h2>Questions walkers ask</h2>
-	<?php foreach ((array) get_option('fn_faq', []) as $item) : ?>
-	<details>
-		<summary><?php echo esc_html($item['q']); ?></summary>
-		<p><?php echo esc_html($item['a']); ?></p>
-	</details>
-	<?php endforeach; ?>
-</section>
-
-<section class="wrap">
-	<div class="signup">
-		<h2>One walk-worthy email a month</h2>
-		<p>New articles and a short note from the trail. No spam, unsubscribe any time.</p>
-		<form novalidate>
-			<label class="visually-hidden" for="email">Email address</label>
-			<input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-			<button type="submit">Subscribe</button>
-			<p class="signup-msg" role="status" aria-live="polite"></p>
-		</form>
-	</div>
-</section>
-<?php
+$fn_hero = (int) get_option('fn_hero_image');
+$fn_text = fn_site('hero');
+$fn_usps = (array) fn_site('usps');
+$fn_icons = ['truck', 'return', 'chat'];
+?><section class="hero"><?php echo fn_img($fn_hero, FN_HERO_SIZES, ['priority' => true, 'class' => 'hero__img ofc']); ?><div class="wrap hero__content"><h1><?php echo esc_html($fn_text['title']); ?></h1><p><?php echo esc_html($fn_text['text']); ?></p><div class="fx wr"><a class="btn btn--primary" href="<?php echo esc_url(fn_shop_url()); ?>">Shop all gear</a><a class="btn" href="<?php echo esc_url(fn_journal_url()); ?>">Read the journal</a></div></div></section><div class="wrap"><section class="section"><div class="fx sb section-head"><h2>Shop by category</h2><a href="<?php echo esc_url(fn_shop_url()); ?>">All products</a></div><ul class="category-grid"><?php
+foreach (fn_product_categories() as $c) {
+	printf('<li><a href="%s">%s<span>%s</span></a></li>', esc_url(fn_term_url($c)), fn_img((int) get_term_meta($c->term_id, 'thumbnail_id', true), FN_CATEGORY_SIZES, ['alt' => '', 'class' => 'ofc ar32']), esc_html($c->name));
+}
+?></ul></section><section class="section"><div class="fx sb section-head"><h2>Featured gear</h2><a href="<?php echo esc_url(fn_shop_url()); ?>">Shop all</a></div><ul class="product-grid product-grid--4"><?php
+foreach (fn_featured(8) as $p) {
+	fn_product_card($p);
+}
+?></ul></section><section class="section" aria-label="Why shop with us"><ul class="usps box pad g"><?php
+foreach ($fn_usps as $i => $u) {
+	printf('<li class="fx usp">%s<div><strong>%s</strong><span class="muted">%s</span></div></li>', fn_icon($fn_icons[$i]), esc_html($u['title']), esc_html($u['text']));
+}
+?></ul></section><section class="section"><div class="fx sb section-head"><h2>From the journal</h2><a href="<?php echo esc_url(fn_journal_url()); ?>">All posts</a></div><ul class="post-grid post-grid--3"><?php
+foreach (get_posts(['numberposts' => 3]) as $post) {
+	fn_post_card($post);
+}
+?></ul></section><section class="section"><div class="signup g"><div><h2>One useful email a month</h2><p>New gear and a short note from the trail. No spam, unsubscribe any time.</p></div><?php fn_newsletter('home-email'); ?></div></section></div><?php
 get_footer();

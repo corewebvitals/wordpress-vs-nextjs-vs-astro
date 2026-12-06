@@ -6,6 +6,7 @@ date: 2026-10-14
 author: Tom Ashby
 excerpt: "Most people start a climb too fast and spend the second half paying for it. Here is how to find a pace you could hold for hours."
 readingTime: 3
+relatedProducts: ["fold-lock-trekking-poles", "daytrip-22-daypack", "steel-bottle-750"]
 ---
 
 Watch a group reach the foot of a long hill. Within a hundred metres, someone has surged ahead, someone else is already breathing hard, and the person at the back is wondering why everyone is in such a hurry. By the halfway point the order has usually reversed. Climbing rewards patience, and patience is a skill you can practise.

@@ -6,6 +6,7 @@ date: 2026-10-27
 author: Mara Lindqvist
 excerpt: "A good notebook turns forgotten afternoons into something you can learn from. Here is what to write down and why your future self will thank you."
 readingTime: 3
+relatedProducts: ["all-weather-notebook", "field-map-case"]
 ---
 
 Most walks vanish. You remember the tired feet and one good view, and the details that would have helped next time dissolve within a week. A trail notebook fixes that without turning your day into homework. Five minutes at a bench or on the train home is enough.

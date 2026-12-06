@@ -1,2 +1,6 @@
-/* next/font gives the family its own name (and a metric-matched fallback); point the shared CSS at it. */
-:root { --font: var(--font-inter), system-ui, sans-serif; }
+/* next/font gives each family its own name (with the shared fallback faces after it); point the shared CSS at them.
+   html:root outranks site.css's :root, which loads after this file. */
+html:root {
+  --font-body: var(--font-inter);
+  --font-heading: var(--font-fraunces);
+}
