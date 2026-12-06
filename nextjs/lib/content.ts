@@ -47,7 +47,11 @@ export const JOURNAL_CATEGORIES = Object.entries(site.categories).map(([name, de
 }));
 
 // `sizes` per image slot, matching the CSS grid (wrap 1240 px, 20 px padding); the same strings as Astro.
-export const HERO_SIZES = '(max-width: 720px) 720px, (min-width: 1024px) and (max-width: 840px) 840px, 100vw';
+// The home hero is art-directed: a 4:5 portrait crop below 720 px (capped at 2x: a 384 px box gives 400w at 1x, 768w at
+// 2x, so a phone never takes the 1200 px original), the 3:2 landscape from 720 px up, where the box is the full width.
+export const HERO_SIZES = '100vw';
+export const HERO_PORTRAIT_MEDIA = '(max-width: 719px)';
+export const HERO_LANDSCAPE_MEDIA = '(min-width: 720px)';
 export const CARD_SIZES = '(min-width: 1240px) 280px, (min-width: 1024px) 22vw, (min-width: 640px) calc(33vw - 27px), calc(50vw - 26px)';
 export const CATEGORY_SIZES = '(min-width: 1240px) 387px, (min-width: 640px) calc(33vw - 27px), calc(50vw - 26px)';
 export const PRODUCT_SIZES = '(min-width: 1240px) 600px, (min-width: 900px) calc(50vw - 44px), calc(100vw - 40px)';

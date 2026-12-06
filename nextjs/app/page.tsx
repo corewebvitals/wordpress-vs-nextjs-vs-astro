@@ -3,7 +3,9 @@ import { Img } from '@/components/Img';
 import { Newsletter } from '@/components/Newsletter';
 import { PostCard } from '@/components/PostCard';
 import { ProductCard } from '@/components/ProductCard';
-import { CATEGORY_SIZES, HERO_SIZES, articles, catalog, categories, featured, site, url } from '@/lib/content';
+import { getImageProps } from 'next/image';
+import { preload } from 'react-dom';
+import { CATEGORY_SIZES, HERO_LANDSCAPE_MEDIA, HERO_PORTRAIT_MEDIA, HERO_SIZES, articles, catalog, categories, featured, img, site, url } from '@/lib/content';
 import { Stylesheets } from '@/components/Stylesheets';
 import { SHOP_CSS } from '@/lib/css-map';
 
@@ -11,13 +13,24 @@ export const revalidate = 3600; // ISR: prerendered at build, regenerated at mos
 
 const icons = ['truck', 'return', 'chat'] as const;
 
+// The hero, the documented next/image art-direction pattern: getImageProps for both crops, one <picture>.
+const landscape = getImageProps({ ...img(catalog.hero.image.file), alt: catalog.hero.image.alt, sizes: HERO_SIZES }).props;
+const portrait = getImageProps({ src: img(catalog.hero.portrait.file).src, width: 384, height: 480, alt: '' }).props;
+
 export default function Home() {
+  // An <img> inside <picture> gets no automatic preload from React, so a phone never preloads the landscape. Our own
+  // two, one per media query, land where React prints image preloads: after the fonts, before the stylesheets.
+  preload(portrait.src, { as: 'image', imageSrcSet: portrait.srcSet, fetchPriority: 'high', media: HERO_PORTRAIT_MEDIA });
+  preload(landscape.src, { as: 'image', imageSrcSet: landscape.srcSet, imageSizes: HERO_SIZES, fetchPriority: 'high', media: HERO_LANDSCAPE_MEDIA });
   return (
     <>
       <Stylesheets files={SHOP_CSS} />
       <section className="hero">
-        {/* The LCP element: eager, fetchpriority high; React prints its preload first in <head>. */}
-        <Img className="hero__img ofc" file={catalog.hero.image.file} alt={catalog.hero.image.alt} sizes={HERO_SIZES} priority />
+        {/* The LCP element: eager, fetchpriority high, preloaded above per media query. */}
+        <picture>
+          <source media={HERO_PORTRAIT_MEDIA} srcSet={portrait.srcSet} />
+          <img {...landscape} className="hero__img ofc" loading="eager" fetchPriority="high" decoding="async" />
+        </picture>
         <div className="wrap hero__content">
           <h1>{site.hero.title}</h1>
           <p>{site.hero.text}</p>

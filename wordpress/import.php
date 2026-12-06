@@ -142,6 +142,8 @@ foreach ($catalog['categories'] as $c) {
 	update_term_meta($cat_ids[$c['slug']], 'thumbnail_id', fn_attach($root, $c['image']['file'], $c['image']['alt'], $c['image']['credit']));
 }
 update_option('fn_hero_image', fn_attach($root, $catalog['hero']['image']['file'], $catalog['hero']['image']['alt'], $catalog['hero']['image']['credit']));
+// The phone hero: a 4:5 crop of the same photo (shown below 720 px).
+update_option('fn_hero_portrait', fn_attach($root, $catalog['hero']['portrait']['file'], $catalog['hero']['portrait']['alt'], $catalog['hero']['portrait']['credit']));
 
 // ---- Journal ---------------------------------------------------------------------------------------------------------
 $cats = [];

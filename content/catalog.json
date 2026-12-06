@@ -16,6 +16,16 @@
         "author": "Go Wild",
         "url": "https://unsplash.com/photos/V0yAek6BgGk"
       }
+    },
+    "portrait": {
+      "file": "home-hero-portrait.jpg",
+      "width": 1200,
+      "height": 1500,
+      "alt": "Snow-covered mountain ridges under a clear sky",
+      "credit": {
+        "author": "Go Wild",
+        "url": "https://unsplash.com/photos/V0yAek6BgGk"
+      }
     }
   },
   "categories": [

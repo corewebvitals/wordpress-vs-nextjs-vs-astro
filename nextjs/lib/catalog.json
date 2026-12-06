@@ -1,0 +1,2647 @@
+{
+  "currency": "EUR",
+  "shipping": {
+    "freeFrom": 7500,
+    "cost": 495,
+    "freeFromDisplay": "€75.00",
+    "costDisplay": "€4.95"
+  },
+  "hero": {
+    "image": {
+      "file": "home-hero.jpg",
+      "width": 2400,
+      "height": 1600,
+      "alt": "Snow-covered mountain ridges under a clear sky",
+      "credit": {
+        "author": "Go Wild",
+        "url": "https://unsplash.com/photos/V0yAek6BgGk"
+      }
+    },
+    "portrait": {
+      "file": "home-hero-portrait.jpg",
+      "width": 1200,
+      "height": 1500,
+      "alt": "Snow-covered mountain ridges under a clear sky",
+      "credit": {
+        "author": "Go Wild",
+        "url": "https://unsplash.com/photos/V0yAek6BgGk"
+      }
+    }
+  },
+  "categories": [
+    {
+      "slug": "footwear",
+      "name": "Footwear",
+      "description": "Boots, trail shoes and sandals for every kind of path, from muddy fields to rocky ridges.",
+      "count": 6,
+      "image": {
+        "file": "categories/footwear.jpg",
+        "width": 1800,
+        "height": 1200,
+        "alt": "A gravel path between green fields and tall pine trees",
+        "credit": {
+          "author": "Paul Jarvis",
+          "url": "https://unsplash.com/photos/Ven2CV8IJ5A"
+        }
+      }
+    },
+    {
+      "slug": "backpacks",
+      "name": "Backpacks",
+      "description": "Daypacks, hiking packs and everyday bags that carry well and keep their shape.",
+      "count": 6,
+      "image": {
+        "file": "categories/backpacks.jpg",
+        "width": 1800,
+        "height": 1200,
+        "alt": "A wide view over dry hills and a distant mountain range",
+        "credit": {
+          "author": "Jeffrey Kam",
+          "url": "https://unsplash.com/photos/Nzw3HHsNHYU"
+        }
+      }
+    },
+    {
+      "slug": "jackets",
+      "name": "Jackets",
+      "description": "Rain shells, down, wind jackets and anoraks for weather that keeps changing its mind.",
+      "count": 6,
+      "image": {
+        "file": "categories/jackets.jpg",
+        "width": 1800,
+        "height": 1200,
+        "alt": "A grassy cliff edge above a long beach and a grey sea",
+        "credit": {
+          "author": "Rob Bye",
+          "url": "https://unsplash.com/photos/Kc7xqFTtcc4"
+        }
+      }
+    },
+    {
+      "slug": "camping",
+      "name": "Camping",
+      "description": "Tents, shelters, sleeping bags and a small kitchen for nights out.",
+      "count": 6,
+      "image": {
+        "file": "categories/camping.jpg",
+        "width": 1800,
+        "height": 1200,
+        "alt": "Green northern lights over a single pine tree at night",
+        "credit": {
+          "author": "Vashishtha Jogi",
+          "url": "https://unsplash.com/photos/bClr95glx6k"
+        }
+      }
+    },
+    {
+      "slug": "navigation",
+      "name": "Navigation",
+      "description": "Compasses, GPS, map cases and notebooks for finding your way and keeping track of it.",
+      "count": 6,
+      "image": {
+        "file": "categories/navigation.jpg",
+        "width": 1800,
+        "height": 1200,
+        "alt": "A wooden jetty running into a calm lake below mountains",
+        "credit": {
+          "author": "Ales Krivec",
+          "url": "https://unsplash.com/photos/HkTMcmlMOUQ"
+        }
+      }
+    },
+    {
+      "slug": "accessories",
+      "name": "Accessories",
+      "description": "Poles, torches, bottles, socks, hats and the first aid kit you hope you never open.",
+      "count": 6,
+      "image": {
+        "file": "categories/accessories.jpg",
+        "width": 1800,
+        "height": 1200,
+        "alt": "A forested gorge with a stream running through green trees",
+        "credit": {
+          "author": "Jerry Adney",
+          "url": "https://unsplash.com/photos/_WiFMBRT7Aw"
+        }
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": 101,
+      "slug": "ridgeline-mid-boot",
+      "sku": "FN-FW-01",
+      "name": "Ridgeline Mid WP hiking boot",
+      "category": "footwear",
+      "categoryName": "Footwear",
+      "price": 15900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€159.00",
+      "regularPriceDisplay": null,
+      "short": "A mid-height waterproof hiking boot for day walks and weekend trips on mixed, wet ground.",
+      "html": "<p>The Ridgeline Mid is the boot we hand to most people who ask for one pair to do most things. It comes up just over the ankle, which gives some support on rocky paths without the stiffness of a full mountain boot. A waterproof membrane keeps out puddles and wet grass, and the suede upper softens after a few walks.</p>\n<p>The rubber outsole has 5 mm lugs that grip well on mud and gravel. The EVA midsole is soft enough for long days on forest tracks and firm enough under a light pack. Most people find they need little or no breaking in, but a few short walks before a long trip are still a good idea.</p>\n<p>It is not a winter boot and it will not take a crampon. On hot days the membrane makes it warmer than a mesh shoe. If you mostly walk dry, flat paths, a low trail shoe will feel lighter and cooler.</p>",
+      "specs": [
+        [
+          "Weight",
+          "1,180 g per pair (EU 42)"
+        ],
+        [
+          "Upper",
+          "Suede and nylon mesh"
+        ],
+        [
+          "Waterproofing",
+          "Waterproof, breathable membrane"
+        ],
+        [
+          "Sole",
+          "Rubber outsole, 5 mm lugs, EVA midsole"
+        ],
+        [
+          "Fit",
+          "Regular width, true to size"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46"
+      ],
+      "sizeLabel": "Size (EU)",
+      "stock": "instock",
+      "inStock": true,
+      "featured": true,
+      "images": [
+        {
+          "file": "products/ov-05ddc73b.jpg",
+          "width": 960,
+          "height": 960,
+          "alt": "A pair of brown suede hiking boots with dark laces",
+          "credit": {
+            "author": "ajay_suresh",
+            "authorUrl": "https://www.flickr.com/people/83136374@N05",
+            "url": "https://commons.wikimedia.org/w/index.php?curid=104519001",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "wikimedia"
+          }
+        },
+        {
+          "file": "products/ov-5e3dca51.jpg",
+          "width": 1200,
+          "height": 1200,
+          "alt": "Tan hiking boots on a stone step, seen from above",
+          "credit": {
+            "author": "shirishpoudel07",
+            "authorUrl": "https://sirishpdl.com.np/",
+            "url": "https://wordpress.org/photos/photo/4546a0d730/",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source": "wordpress"
+          }
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "slug": "highmoor-leather-boot",
+      "sku": "FN-FW-02",
+      "name": "Highmoor leather walking boot",
+      "category": "footwear",
+      "categoryName": "Footwear",
+      "price": 18900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€189.00",
+      "regularPriceDisplay": null,
+      "short": "A full-grain leather walking boot for long days, heavier packs and rough, wet ground.",
+      "html": "<p>The Highmoor is a traditional leather boot made from one piece of full-grain leather, so there are few seams to wear or leak. It is stiffer and heavier than a fabric boot, and that is the point: it holds your foot steady on long descents, on scree and under a pack of 12 kg or more.</p>\n<p>Leather takes a little time to shape to your foot. Plan on four or five shorter walks before a big trip. Once it has settled, it is the kind of boot that lasts for years, especially if you clean it after muddy days and wax it now and then.</p>\n<p>For light summer walking on good paths it is more boot than you need. If you want something that dries fast after a river crossing, look at a sandal or a mesh shoe instead. In warm weather the leather and the lining make it a hot boot to wear all day.</p>",
+      "specs": [
+        [
+          "Weight",
+          "1,420 g per pair (EU 42)"
+        ],
+        [
+          "Upper",
+          "2.4 mm full-grain leather, one-piece"
+        ],
+        [
+          "Lining",
+          "Waterproof, breathable membrane"
+        ],
+        [
+          "Sole",
+          "Rubber outsole, 6 mm lugs, stiff nylon shank"
+        ],
+        [
+          "Care",
+          "Clean after use, wax every few months"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46"
+      ],
+      "sizeLabel": "Size (EU)",
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-3e103109.jpg",
+          "width": 843,
+          "height": 843,
+          "alt": "A pair of worn brown leather lace-up boots",
+          "credit": {
+            "author": "Janitors",
+            "authorUrl": "https://www.flickr.com/photos/65265630@N03",
+            "url": "https://www.flickr.com/photos/65265630@N03/30808674505",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        },
+        {
+          "file": "products/ov-7b8063a0.jpg",
+          "width": 1200,
+          "height": 1200,
+          "alt": "Well-used walking boots resting on a rock in a mountain valley",
+          "credit": {
+            "author": "Eddy",
+            "authorUrl": null,
+            "url": "https://wordpress.org/photos/photo/85628e00ef/",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source": "wordpress"
+          }
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "slug": "scree-low-trail-shoe",
+      "sku": "FN-FW-03",
+      "name": "Scree Low trail shoe",
+      "category": "footwear",
+      "categoryName": "Footwear",
+      "price": 11900,
+      "regularPrice": 13900,
+      "onSale": true,
+      "priceDisplay": "€119.00",
+      "regularPriceDisplay": "€139.00",
+      "short": "A light, low-cut trail shoe for fast day walks on good paths in dry or changeable weather.",
+      "html": "<p>The Scree Low is for people who like to move quickly and do not want the weight of a boot. It feels close to a running shoe but has a firmer sole and a toe cap that takes the knocks from roots and rocks. The mesh upper breathes well, so it stays comfortable on warm days.</p>\n<p>There is no membrane. Your feet will get wet in long grass or deep puddles, but the shoe also dries out quickly, often within a few hours of walking. Many people prefer that to a waterproof shoe that stays damp inside once water gets over the top. It gives little ankle support. On steep, loose ground or with a heavy pack, a mid boot is the safer choice.</p>",
+      "specs": [
+        [
+          "Weight",
+          "780 g per pair (EU 42)"
+        ],
+        [
+          "Upper",
+          "Nylon mesh with a synthetic toe cap"
+        ],
+        [
+          "Sole",
+          "Rubber outsole, 4 mm lugs, EVA midsole"
+        ],
+        [
+          "Drop",
+          "8 mm"
+        ],
+        [
+          "Fit",
+          "Regular width, roomy toe box"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46"
+      ],
+      "sizeLabel": "Size (EU)",
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-7a636c54.jpg",
+          "width": 819,
+          "height": 819,
+          "alt": "A pair of grey and red trail shoes on a wooden floor",
+          "credit": {
+            "author": "yoppy",
+            "authorUrl": "https://www.flickr.com/photos/44124362019@N01",
+            "url": "https://www.flickr.com/photos/44124362019@N01/3785433654",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "slug": "fellrunner-trail-running-shoe",
+      "sku": "FN-FW-04",
+      "name": "Fellrunner trail running shoe",
+      "category": "footwear",
+      "categoryName": "Footwear",
+      "price": 12900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€129.00",
+      "regularPriceDisplay": null,
+      "short": "A grippy, close-fitting trail running shoe for soft, muddy and steep ground.",
+      "html": "<p>The Fellrunner is built for running on soft ground: wet grass, mud and steep hillsides where a road shoe slides out from under you. The deep lugs bite into soft earth, and the low, firm sole keeps your foot close to the ground so you can feel where you land.</p>\n<p>The fit is snug on purpose, so your foot does not move around on side slopes. If you have wide feet, try a pair on before you buy. The soft rubber grips well but wears faster on tarmac, so it is not a good choice if half your run is on roads. This shoe is currently out of stock. A new batch is expected; ask us if you want to know when.</p>",
+      "specs": [
+        [
+          "Weight",
+          "580 g per pair (EU 42)"
+        ],
+        [
+          "Upper",
+          "Thin nylon mesh, reinforced at the sides"
+        ],
+        [
+          "Sole",
+          "Soft rubber outsole, 6 mm lugs"
+        ],
+        [
+          "Drop",
+          "6 mm"
+        ],
+        [
+          "Fit",
+          "Narrow and snug through the midfoot"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46"
+      ],
+      "sizeLabel": "Size (EU)",
+      "stock": "outofstock",
+      "inStock": false,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-e249b95c.jpg",
+          "width": 1200,
+          "height": 1200,
+          "alt": "A tan and grey running shoe on a wooden bench",
+          "credit": {
+            "author": "Jon Breitenbucher",
+            "authorUrl": "https://buddypress.org/community/members/kahless/",
+            "url": "https://wordpress.org/photos/photo/29462b2449/",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source": "wordpress"
+          }
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "slug": "riverbed-hiking-sandal",
+      "sku": "FN-FW-05",
+      "name": "Riverbed hiking sandal",
+      "category": "footwear",
+      "categoryName": "Footwear",
+      "price": 6900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€69.00",
+      "regularPriceDisplay": null,
+      "short": "An adjustable walking sandal for warm days, river crossings and camp, with a grippy rubber sole.",
+      "html": "<p>The Riverbed is a sandal you can actually walk in. Three straps adjust at the toes, the instep and the heel, so your foot stays put on uneven ground and in water. The rubber sole grips on wet rock, and the textured footbed stops your foot sliding when it is damp.</p>\n<p>It is the pair we take for river crossings, beach walks and the evening at camp, when boots need to dry. On easy, warm summer paths many people walk all day in them. It does not protect your toes from stones or your ankles from a twist. For rocky trails or a heavy pack, keep it as a second pair rather than your main shoe.</p>",
+      "specs": [
+        [
+          "Weight",
+          "620 g per pair (EU 42)"
+        ],
+        [
+          "Straps",
+          "Polyester webbing with hook-and-loop closures"
+        ],
+        [
+          "Footbed",
+          "Textured, quick-drying EVA"
+        ],
+        [
+          "Sole",
+          "Rubber outsole, 3.5 mm lugs"
+        ],
+        [
+          "Fit",
+          "Three adjustment points"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46"
+      ],
+      "sizeLabel": "Size (EU)",
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-47a93e58.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "Feet in grey hiking sandals at the front of a canoe on a river",
+          "credit": {
+            "author": "OakleyOriginals",
+            "authorUrl": "https://www.flickr.com/photos/47264866@N00",
+            "url": "https://www.flickr.com/photos/47264866@N00/14289336620",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        },
+        {
+          "file": "products/ov-b54bf793.jpg",
+          "width": 820,
+          "height": 820,
+          "alt": "Grey hiking sandals worn with dark socks on grass",
+          "credit": {
+            "author": "humbert15",
+            "authorUrl": "https://www.flickr.com/photos/27532236@N00",
+            "url": "https://www.flickr.com/photos/27532236@N00/5777245053",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "slug": "bogside-wellington-boot",
+      "sku": "FN-FW-06",
+      "name": "Bogside wellington boot",
+      "category": "footwear",
+      "categoryName": "Footwear",
+      "price": 5900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€59.00",
+      "regularPriceDisplay": null,
+      "short": "A tall natural-rubber wellington boot for wet fields, boggy ground and muddy mornings at camp.",
+      "html": "<p>The Bogside is a plain wellington boot made from natural rubber. It comes up to just below the knee, so you can walk through wet fields, soggy meadows and shallow streams and keep your feet dry. The tread is deep and widely spaced, so mud falls out of it instead of building up.</p>\n<p>It is the boot to leave by the door of a cabin or in the porch of a tent: easy to pull on, easy to hose down. The jersey lining dries quickly overnight. A kick plate at the heel helps you get them off without using your hands.</p>\n<p>Wellingtons give little support and get hot on a long walk. On steep or rocky ground, or for more than a few hours at a time, a hiking boot is the better choice. In winter, add a thick wool sock, because rubber does little to keep the cold out.</p>",
+      "specs": [
+        [
+          "Weight",
+          "2,100 g per pair (EU 42)"
+        ],
+        [
+          "Upper",
+          "Hand-laid natural rubber"
+        ],
+        [
+          "Lining",
+          "Polyester jersey, quick-drying"
+        ],
+        [
+          "Height",
+          "38 cm (EU 42)"
+        ],
+        [
+          "Sole",
+          "Rubber outsole with deep, self-cleaning tread"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46"
+      ],
+      "sizeLabel": "Size (EU)",
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-727db328.jpg",
+          "width": 893,
+          "height": 893,
+          "alt": "Two pairs of red rubber wellington boots",
+          "credit": {
+            "author": "jronaldlee",
+            "authorUrl": "https://www.flickr.com/photos/37176760@N06",
+            "url": "https://www.flickr.com/photos/37176760@N06/4490124998",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        },
+        {
+          "file": "products/ov-62fb2bae.jpg",
+          "width": 976,
+          "height": 976,
+          "alt": "Patterned rubber boots on a wooden chair in a garden",
+          "credit": {
+            "author": "{Charlotte.Morrall}",
+            "authorUrl": "https://www.flickr.com/photos/28509342@N03",
+            "url": "https://www.flickr.com/photos/28509342@N03/3852062645",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "slug": "daytrip-22-daypack",
+      "sku": "FN-BP-01",
+      "name": "Daytrip 22 daypack",
+      "category": "backpacks",
+      "categoryName": "Backpacks",
+      "price": 8900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€89.00",
+      "regularPriceDisplay": null,
+      "short": "A 22-litre daypack with a ventilated back, enough room for a day of food, water and layers.",
+      "html": "<p>The Daytrip 22 holds what most people carry on a day walk: a rain jacket, a warm layer, lunch, a litre or two of water and a few small things. The main compartment opens wide, and a top pocket keeps your keys, phone and map within reach.</p>\n<p>A mesh panel holds the pack a few centimetres off your back, so air can move and your shirt stays drier on warm climbs. The hip belt is light and has two zip pockets for snacks. There is a sleeve for a hydration bladder and stretch side pockets for bottles.</p>\n<p>The fabric resists showers, but in steady rain you will want a cover or a dry bag inside. With more than about 8 kg in it, the light frame starts to feel its limit. For heavier loads or winter kit, the Ridge 35 has a padded hip belt that carries the weight better.</p>",
+      "specs": [
+        [
+          "Volume",
+          "22 litres"
+        ],
+        [
+          "Weight",
+          "740 g"
+        ],
+        [
+          "Fabric",
+          "210D recycled nylon ripstop"
+        ],
+        [
+          "Back",
+          "Mesh panel on a sprung frame"
+        ],
+        [
+          "Fits",
+          "Torso length 40-52 cm"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": true,
+      "images": [
+        {
+          "file": "products/ov-a9a552b9.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "A grey daypack with an orange top panel",
+          "credit": {
+            "author": "albertoziveri",
+            "authorUrl": "https://www.flickr.com/photos/92167476@N03",
+            "url": "https://www.flickr.com/photos/92167476@N03/9415889153",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "slug": "ridge-35-hiking-pack",
+      "sku": "FN-BP-02",
+      "name": "Ridge 35 hiking pack",
+      "category": "backpacks",
+      "categoryName": "Backpacks",
+      "price": 13900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€139.00",
+      "regularPriceDisplay": null,
+      "short": "A 35-litre pack for long days, hut-to-hut walks and winter day trips with extra kit.",
+      "html": "<p>The Ridge 35 is the size up from a daypack. It takes the extra layers of a winter day, the food and spare clothes for a night in a hut, or the kit of a walking group leader who carries for others. The back length adjusts, so you can set it to fit your torso rather than guess between sizes.</p>\n<p>A padded hip belt carries most of the weight, which matters once the pack goes past 8 or 9 kg. The main bag opens at the top and through a zip at the front, so you can reach the bottom without unpacking. A rain cover sits in its own pocket in the base. It is not a camping pack. A tent, sleeping bag and stove will not fit with your food and clothes.</p>",
+      "specs": [
+        [
+          "Volume",
+          "35 litres"
+        ],
+        [
+          "Weight",
+          "1,150 g"
+        ],
+        [
+          "Fabric",
+          "420D nylon with a coated base"
+        ],
+        [
+          "Back",
+          "Adjustable back length, foam and mesh panel"
+        ],
+        [
+          "Fits",
+          "Torso length 42-54 cm"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-7e0ffe41.jpg",
+          "width": 960,
+          "height": 960,
+          "alt": "A green canvas backpack held up against a wide valley view",
+          "credit": {
+            "author": "Jakob Owens",
+            "authorUrl": "https://stocksnap.io/author/29351",
+            "url": "https://stocksnap.io/photo/bag-backpack-THRCTPZSJP",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source": "stocksnap"
+          }
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "slug": "longhaul-60-trekking-pack",
+      "sku": "FN-BP-03",
+      "name": "Longhaul 60 trekking pack",
+      "category": "backpacks",
+      "categoryName": "Backpacks",
+      "price": 22900,
+      "regularPrice": 25900,
+      "onSale": true,
+      "priceDisplay": "€229.00",
+      "regularPriceDisplay": "€259.00",
+      "short": "A 60-litre trekking pack for multi-day trips with a tent, sleeping bag and several days of food.",
+      "html": "<p>The Longhaul 60 is for trips where you carry your house on your back. There is room for a two-person tent, a sleeping bag, a mat, a stove and food for three or four days. An aluminium stay moves the weight onto your hips, and the back length adjusts so the hip belt sits where it should.</p>\n<p>The lid can be raised to take extra kit and comes off for side trips. A separate bottom compartment holds the sleeping bag, and a front zip lets you reach the middle of the pack without emptying it. Side straps compress the load when it is half full. At just over 2 kg it is not a light pack. If your kit is small and you carry less than 10 kg, a lighter frameless pack will serve you better.</p>",
+      "specs": [
+        [
+          "Volume",
+          "60 litres, plus 10 litres in the lid"
+        ],
+        [
+          "Weight",
+          "2,050 g"
+        ],
+        [
+          "Fabric",
+          "420D nylon ripstop, 600D base"
+        ],
+        [
+          "Frame",
+          "Aluminium stay with a padded, adjustable back"
+        ],
+        [
+          "Load",
+          "Comfortable up to about 18 kg"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-e3899c46.jpg",
+          "width": 844,
+          "height": 844,
+          "alt": "A large black hiking backpack with a label still attached",
+          "credit": {
+            "author": "ToastyKen",
+            "authorUrl": "https://www.flickr.com/photos/24226200@N00",
+            "url": "https://www.flickr.com/photos/24226200@N00/1466198389",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        },
+        {
+          "file": "products/ov-005e2422.jpg",
+          "width": 1009,
+          "height": 1009,
+          "alt": "A hiker with a large pack and poles on a forest path",
+          "credit": {
+            "author": "ex_magician",
+            "authorUrl": "https://www.flickr.com/photos/37882873@N00",
+            "url": "https://www.flickr.com/photos/37882873@N00/6067861978",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "slug": "town-18-everyday-pack",
+      "sku": "FN-BP-04",
+      "name": "Town 18 everyday pack",
+      "category": "backpacks",
+      "categoryName": "Backpacks",
+      "price": 7900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€79.00",
+      "regularPriceDisplay": null,
+      "short": "A slim 18-litre everyday pack with a padded laptop sleeve, for commuting, town and short walks.",
+      "html": "<p>The Town 18 is the pack for the days in between walks. It carries a laptop, a lunch box, a water bottle and a jacket, and stays slim enough to wear on a busy train. The padded sleeve keeps the laptop off the bottom of the bag, so it is protected when you put the pack down.</p>\n<p>A front pocket holds keys, cables and a phone, and a small side pocket takes a bottle. The shoulder straps are padded but simple, and the back is a flat foam panel. It is fine for a short walk in the park or a stroll after work. For a day in the hills, it has no hip belt and no ventilated back, so a daypack like the Daytrip 22 will carry better.</p>",
+      "specs": [
+        [
+          "Volume",
+          "18 litres"
+        ],
+        [
+          "Weight",
+          "620 g"
+        ],
+        [
+          "Fabric",
+          "Recycled polyester with a water-repellent finish"
+        ],
+        [
+          "Laptop sleeve",
+          "Padded, fits up to 15 in"
+        ],
+        [
+          "Dimensions",
+          "44 x 28 x 14 cm"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-9a99c6a0.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "A slim dark grey backpack seen from the side",
+          "credit": {
+            "author": "albertoziveri",
+            "authorUrl": "https://www.flickr.com/photos/92167476@N03",
+            "url": "https://www.flickr.com/photos/92167476@N03/9415888389",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "slug": "canopy-20-printed-pack",
+      "sku": "FN-BP-05",
+      "name": "Canopy 20 printed pack",
+      "category": "backpacks",
+      "categoryName": "Backpacks",
+      "price": 6900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€69.00",
+      "regularPriceDisplay": null,
+      "short": "A 20-litre top-zip pack with a grey camouflage-style print and a tough, coated orange base.",
+      "html": "<p>The Canopy 20 is a simple pack with a bit of character. The body has a grey camouflage-style print, and the base is a coated orange panel that does not soak up water when you put the pack down on wet grass or a station floor.</p>\n<p>A wide zip runs across the top, so you can see into the bag and reach most things without unpacking. Inside there is a flat sleeve for papers or a tablet, and a small zip pocket on the front holds keys and a phone. It works for town, school and short walks. The straps are simple and there is no hip belt or back ventilation, so it is not made for long days with a full load.</p>",
+      "specs": [
+        [
+          "Volume",
+          "20 litres"
+        ],
+        [
+          "Weight",
+          "560 g"
+        ],
+        [
+          "Fabric",
+          "Printed polyester, coated base panel"
+        ],
+        [
+          "Opening",
+          "Wide zip across the top"
+        ],
+        [
+          "Dimensions",
+          "46 x 30 x 15 cm"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-2135db73.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "A backpack with a grey camouflage print and an orange base",
+          "credit": {
+            "author": "albertoziveri",
+            "authorUrl": "https://www.flickr.com/photos/92167476@N03",
+            "url": "https://www.flickr.com/photos/92167476@N03/9418656128",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "slug": "transit-26-travel-pack",
+      "sku": "FN-BP-06",
+      "name": "Transit 26 travel pack",
+      "category": "backpacks",
+      "categoryName": "Backpacks",
+      "price": 9900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€99.00",
+      "regularPriceDisplay": null,
+      "short": "A black 26-litre pack that opens flat like a suitcase, for trains, flights and city days.",
+      "html": "<p>The Transit 26 opens all the way round on three sides, like a small suitcase. Lay it flat, pack your clothes in, and zip it shut. That makes it easy to live out of for a long weekend, and you can find a shirt at the bottom without emptying the rest.</p>\n<p>A padded sleeve at the back takes a laptop, and the front pocket is laid out for a passport, chargers and a book. The shoulder straps tuck away behind a panel when you check the bag in. It is plain black and does not look like hiking kit. For walking it is too boxy and heavy; use it to travel and carry a small daypack for the hills.</p>",
+      "specs": [
+        [
+          "Volume",
+          "26 litres"
+        ],
+        [
+          "Weight",
+          "1,050 g"
+        ],
+        [
+          "Fabric",
+          "Black 600D polyester, water-repellent finish"
+        ],
+        [
+          "Opening",
+          "Clamshell, zips open on three sides"
+        ],
+        [
+          "Dimensions",
+          "50 x 32 x 18 cm, fits most cabin size limits"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-5c7388a8.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "A black backpack with a padded shoulder strap",
+          "credit": {
+            "author": "albertoziveri",
+            "authorUrl": "https://www.flickr.com/photos/92167476@N03",
+            "url": "https://www.flickr.com/photos/92167476@N03/9415887985",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "slug": "stormline-rain-jacket",
+      "sku": "FN-JK-01",
+      "name": "Stormline 3-layer rain jacket",
+      "category": "jackets",
+      "categoryName": "Jackets",
+      "price": 24900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€249.00",
+      "regularPriceDisplay": null,
+      "short": "A tough, fully waterproof 3-layer jacket for long days of rain and wind on open hills.",
+      "html": "<p>The Stormline is the jacket for days when it rains from start to finish. The three-layer fabric bonds the membrane between a tough face and a smooth lining, so it lasts longer and feels less clammy than lighter jackets. Every seam is taped, and the main zip has a storm flap behind it.</p>\n<p>The hood adjusts at the back and both sides, so it turns with your head instead of covering your eyes. The hand pockets sit high enough to use with a hip belt done up, and long pit zips let heat out on climbs.</p>\n<p>No rain jacket stays completely dry inside on a hard uphill; some sweat will build up. At 420 g it is heavier than an emergency shell. Wash it now and then to keep the outer fabric shedding water; dirt and sweat make it soak up rain sooner.</p>",
+      "specs": [
+        [
+          "Weight",
+          "420 g (size M)"
+        ],
+        [
+          "Shell",
+          "3-layer nylon with a waterproof, breathable membrane"
+        ],
+        [
+          "Waterproofing",
+          "20,000 mm hydrostatic head, taped seams"
+        ],
+        [
+          "Hood",
+          "Helmet-compatible, adjustable in three places"
+        ],
+        [
+          "Pockets",
+          "Two hand pockets above the hip belt, one chest pocket"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "sizeLabel": "Size",
+      "stock": "instock",
+      "inStock": true,
+      "featured": true,
+      "images": [
+        {
+          "file": "products/ov-af0ed332.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "A red hooded rain jacket on a mannequin",
+          "credit": {
+            "author": "Menswear Market",
+            "authorUrl": "https://www.flickr.com/photos/85546319@N04",
+            "url": "https://www.flickr.com/photos/85546319@N04/14404431472",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "slug": "halden-down-jacket",
+      "sku": "FN-JK-02",
+      "name": "Halden down jacket",
+      "category": "jackets",
+      "categoryName": "Jackets",
+      "price": 19900,
+      "regularPrice": 23900,
+      "onSale": true,
+      "priceDisplay": "€199.00",
+      "regularPriceDisplay": "€239.00",
+      "short": "A warm, light down jacket for cold stops, cold evenings at camp and winter days in town.",
+      "html": "<p>The Halden gives you the most warmth for its weight. It is the layer you pull on at a lunch stop on a cold ridge, in the evening at camp, or over a fleece on a frosty walk. It packs into its own chest pocket, so it takes little space in a daypack.</p>\n<p>The down is from a certified supply chain that checks how the birds are kept. The shell has a water-repellent finish that copes with light snow and a short shower. Down loses much of its warmth when it gets wet, so this is not the jacket to walk in during steady rain. Put a rain shell over it, or choose a jacket with synthetic insulation for damp climates.</p>",
+      "specs": [
+        [
+          "Weight",
+          "380 g (size M)"
+        ],
+        [
+          "Fill",
+          "160 g responsibly sourced duck down, 700 fill power"
+        ],
+        [
+          "Shell",
+          "20D nylon ripstop, water-repellent finish"
+        ],
+        [
+          "Packed size",
+          "Stuffs into its own pocket, 22 x 14 cm"
+        ],
+        [
+          "Fit",
+          "Regular, room for a fleece underneath"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "sizeLabel": "Size",
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-021d8b59.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "A silver quilted down jacket with a hood",
+          "credit": {
+            "author": "Menswear Market",
+            "authorUrl": "https://www.flickr.com/photos/85546319@N04",
+            "url": "https://www.flickr.com/photos/85546319@N04/14632384551",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "slug": "bothy-check-anorak",
+      "sku": "FN-JK-03",
+      "name": "Bothy check anorak",
+      "category": "jackets",
+      "categoryName": "Jackets",
+      "price": 11900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€119.00",
+      "regularPriceDisplay": null,
+      "short": "A half-length checked anorak in a cotton blend, for dry, breezy days around camp and town.",
+      "html": "<p>The Bothy is an old-style anorak: you pull it over your head, close the half zip and tighten the cord at the waist. The tightly woven check fabric keeps out a cold breeze and feels softer than a nylon shell. It is the jacket for an evening at camp, a walk to the village or a day in town.</p>\n<p>The big kangaroo pocket at the front holds a map, gloves and a hat, and you can warm your hands in it. The cotton blend is hard-wearing and does not melt when a spark from a campfire lands on it. It is not waterproof. In a shower it will get damp and take a while to dry, so carry a rain jacket on any day that looks wet.</p>",
+      "specs": [
+        [
+          "Weight",
+          "640 g (size M)"
+        ],
+        [
+          "Fabric",
+          "65% cotton, 35% polyester, woven check"
+        ],
+        [
+          "Length",
+          "Hip length, drawcord at the waist"
+        ],
+        [
+          "Opening",
+          "Half-length front zip with a storm flap"
+        ],
+        [
+          "Pockets",
+          "Large kangaroo pocket at the front"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "sizeLabel": "Size",
+      "stock": "instock",
+      "inStock": true,
+      "featured": true,
+      "images": [
+        {
+          "file": "products/ov-8610c1d8.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "A checked anorak in green, pink and blue on a mannequin",
+          "credit": {
+            "author": "Menswear Market",
+            "authorUrl": "https://www.flickr.com/photos/85546319@N04",
+            "url": "https://www.flickr.com/photos/85546319@N04/14448971990",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "slug": "ridgeback-colour-block-jacket",
+      "sku": "FN-JK-04",
+      "name": "Ridgeback colour-block wind jacket",
+      "category": "jackets",
+      "categoryName": "Jackets",
+      "price": 12900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€129.00",
+      "regularPriceDisplay": null,
+      "short": "A green wind jacket with red and blue panels and a light woven shell, for breezy walks.",
+      "html": "<p>The Ridgeback is a wind jacket you can see from a distance. The body is green, with red and blue panels across the shoulders and sleeves. The light woven shell blocks the wind that chills you on open ground and lets enough moisture out to keep wearing it on a climb.</p>\n<p>A simple hood with a drawcord keeps the wind off your ears, and the two zipped hand pockets hold a phone and a snack. It packs down small enough for the top of a daypack. The water-repellent finish copes with drizzle for a short while, but it is not a rain jacket. It adds little warmth on its own, so wear a fleece under it on a cold day.</p>",
+      "specs": [
+        [
+          "Weight",
+          "260 g (size M)"
+        ],
+        [
+          "Shell",
+          "Light woven nylon, water-repellent finish"
+        ],
+        [
+          "Colour",
+          "Green with red and blue panels"
+        ],
+        [
+          "Hood",
+          "Fixed hood with drawcord"
+        ],
+        [
+          "Pockets",
+          "Two zipped hand pockets"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "sizeLabel": "Size",
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-7932eb0a.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "A green wind jacket with red and blue colour blocks",
+          "credit": {
+            "author": "Menswear Market",
+            "authorUrl": "https://www.flickr.com/photos/85546319@N04",
+            "url": "https://www.flickr.com/photos/85546319@N04/14179816140",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "slug": "gust-wind-jacket",
+      "sku": "FN-JK-05",
+      "name": "Gust wind jacket",
+      "category": "jackets",
+      "categoryName": "Jackets",
+      "price": 9900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€99.00",
+      "regularPriceDisplay": null,
+      "short": "A red zip-up wind jacket in a bomber cut, with ribbed collar, cuffs and hem and a sleeve pocket.",
+      "html": "<p>The Gust is a light red wind jacket in a short bomber cut. The ribbed collar, cuffs and hem sit close to the body, so the wind cannot get in at the neck, the wrists or the waist. It zips up the front and blocks the breeze that cools you down on an open ridge or at the start of a cold morning.</p>\n<p>A zipped pocket on the sleeve holds a key, a lift pass or a few coins where you can reach them. The thin nylon breathes well enough to keep it on while you walk. It has no hood and is not a rain jacket; the water-repellent finish handles only a light shower. It adds little warmth, so wear a fleece under it in the cold.</p>",
+      "specs": [
+        [
+          "Weight",
+          "240 g (size M)"
+        ],
+        [
+          "Shell",
+          "Light nylon, water-repellent finish"
+        ],
+        [
+          "Cut",
+          "Bomber cut, ribbed collar, cuffs and hem"
+        ],
+        [
+          "Pockets",
+          "Two hand pockets, one zipped sleeve pocket"
+        ],
+        [
+          "Colour",
+          "Red"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "sizeLabel": "Size",
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-7a33722c.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "A red zip-up jacket with ribbed cuffs",
+          "credit": {
+            "author": "Menswear Market",
+            "authorUrl": "https://www.flickr.com/photos/85546319@N04",
+            "url": "https://www.flickr.com/photos/85546319@N04/14201538184",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "slug": "drift-print-windbreaker",
+      "sku": "FN-JK-06",
+      "name": "Drift print windbreaker",
+      "category": "jackets",
+      "categoryName": "Jackets",
+      "price": 8900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€89.00",
+      "regularPriceDisplay": null,
+      "short": "A light zip-up windbreaker with a blue and turquoise pattern and ribbed collar and cuffs.",
+      "html": "<p>The Drift is a light, easy windbreaker with a blue and turquoise pattern. It zips up the front and has a ribbed collar and ribbed cuffs that sit close and keep the breeze out at the neck and wrists. It is the layer to throw on for a coastal walk, a bike ride or a cool summer evening.</p>\n<p>The thin polyester shell weighs very little and rolls up small in a bag. A water-repellent finish sheds a few drops of rain. It has no hood and no insulation, and it will wet through in a proper shower. Think of it as a light outer layer for fair weather, not as protection from the hills.</p>",
+      "specs": [
+        [
+          "Weight",
+          "220 g (size M)"
+        ],
+        [
+          "Shell",
+          "Light polyester, water-repellent finish"
+        ],
+        [
+          "Pattern",
+          "Blue and turquoise print"
+        ],
+        [
+          "Collar and cuffs",
+          "Ribbed knit"
+        ],
+        [
+          "Pockets",
+          "Two hand pockets"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "sizeLabel": "Size",
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-113cb931.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "A zip-up jacket with a blue and turquoise pattern",
+          "credit": {
+            "author": "Menswear Market",
+            "authorUrl": "https://www.flickr.com/photos/85546319@N04",
+            "url": "https://www.flickr.com/photos/85546319@N04/17031848216",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "slug": "hollow-2-tent",
+      "sku": "FN-CP-01",
+      "name": "Hollow 2 backpacking tent",
+      "category": "camping",
+      "categoryName": "Camping",
+      "price": 34900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€349.00",
+      "regularPriceDisplay": null,
+      "short": "A light two-person tent with two doors, for backpacking trips from spring to autumn.",
+      "html": "<p>The Hollow 2 has room for two people and their kit, with a door and a porch on each side so nobody climbs over anyone at night. It pitches outer first, so the inner stays dry when you put it up in the rain. Two colour-coded aluminium poles cross at the top and make it quick to learn.</p>\n<p>Mesh panels in the inner let air through and cut down on condensation. Pitch it with the doors half open on a still night and you will wake up with a much drier tent. It is a three-season tent. It handles wind and rain well when it is pegged out properly, but it is not built for heavy snow or very exposed winter camps. Two people with big packs will find it snug.</p>",
+      "specs": [
+        [
+          "Weight",
+          "1,750 g packed, 1,520 g minimum"
+        ],
+        [
+          "Flysheet",
+          "20D nylon ripstop, 3,000 mm hydrostatic head"
+        ],
+        [
+          "Floor",
+          "30D nylon, 5,000 mm hydrostatic head"
+        ],
+        [
+          "Inner size",
+          "215 x 130 cm, 105 cm high"
+        ],
+        [
+          "Packed size",
+          "45 x 15 cm"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": true,
+      "images": [
+        {
+          "file": "products/ov-30f39feb.jpg",
+          "width": 1200,
+          "height": 1200,
+          "alt": "A green dome tent lit from inside at night",
+          "credit": {
+            "author": "mdburnette",
+            "authorUrl": "https://mburnette.com",
+            "url": "https://wordpress.org/photos/photo/9616205897/",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source": "wordpress"
+          }
+        },
+        {
+          "file": "products/ov-094a7048.jpg",
+          "width": 813,
+          "height": 813,
+          "alt": "A green tunnel tent pitched on moorland under grey clouds",
+          "credit": {
+            "author": "Ted and Jen",
+            "authorUrl": "https://www.flickr.com/photos/10637778@N00",
+            "url": "https://www.flickr.com/photos/10637778@N00/9040972743",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "slug": "nightfall-sleeping-bag",
+      "sku": "FN-CP-02",
+      "name": "Nightfall -5 sleeping bag",
+      "category": "camping",
+      "categoryName": "Camping",
+      "price": 19900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€199.00",
+      "regularPriceDisplay": null,
+      "short": "A down mummy sleeping bag rated to -5 °C, for camping from early spring to late autumn.",
+      "html": "<p>The Nightfall is a mummy-shaped down bag for most of the camping year. The comfort rating of 0 °C is the temperature at which most people sleep warm; the limit of -5 °C is where most people will still get through the night, curled up. A shaped hood and a collar around the shoulders stop warm air escaping when you turn over.</p>\n<p>The zip runs down one side and has a stiff guard so it does not catch on the fabric. It packs into a compression sack small enough for a 40-litre pack. Down needs to be kept dry, so put it in a dry bag on wet trips. A bag only works with a good mat under it: on cold ground, a thin mat will make you cold however warm the bag is.</p>",
+      "specs": [
+        [
+          "Weight",
+          "1,050 g (regular)"
+        ],
+        [
+          "Fill",
+          "600 g responsibly sourced duck down, 650 fill power"
+        ],
+        [
+          "Temperature",
+          "Comfort 0 °C, limit -5 °C"
+        ],
+        [
+          "Fits",
+          "People up to 185 cm"
+        ],
+        [
+          "Packed size",
+          "Compression sack, 23 x 30 cm"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": true,
+      "images": [
+        {
+          "file": "products/ov-a9de9a94.jpg",
+          "width": 1200,
+          "height": 1200,
+          "alt": "Sleeping bags laid out on grass by a lake at sunrise",
+          "credit": {
+            "author": "Frank Bueltge",
+            "authorUrl": "https://bueltge.de/",
+            "url": "https://wordpress.org/photos/photo/96263d8ba7/",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source": "wordpress"
+          }
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "slug": "pitch-1-trekking-pole-shelter",
+      "sku": "FN-CP-03",
+      "name": "Pitch 1 trekking-pole shelter",
+      "category": "camping",
+      "categoryName": "Camping",
+      "price": 15900,
+      "regularPrice": 17900,
+      "onSale": true,
+      "priceDisplay": "€159.00",
+      "regularPriceDisplay": "€179.00",
+      "short": "A light one-person pyramid shelter that pitches with a trekking pole, with a separate mesh inner.",
+      "html": "<p>The Pitch 1 saves weight by using what you already carry. A single trekking pole holds up the middle of the pyramid, and eight pegs hold the edges down. Without a tent pole of its own it weighs under a kilo with the inner, and packs to the size of a water bottle.</p>\n<p>The mesh inner clips in under the flysheet and keeps out midges and creeping things. On a dry, bug-free night you can leave it at home and sleep under the fly alone. One door opens to a porch big enough for a pack and boots. A pyramid takes practice to pitch tight, and it needs good ground for the pegs. It suits one person; two will be cramped.</p>",
+      "specs": [
+        [
+          "Weight",
+          "890 g (flysheet 560 g, inner 330 g)"
+        ],
+        [
+          "Flysheet",
+          "20D silicone-coated nylon ripstop"
+        ],
+        [
+          "Inner",
+          "Mesh walls with a 30D nylon floor"
+        ],
+        [
+          "Size",
+          "Footprint 250 x 150 cm, 125 cm high"
+        ],
+        [
+          "Pole",
+          "Not included, uses one trekking pole of 125 cm"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-38554321.jpg",
+          "width": 937,
+          "height": 937,
+          "alt": "A green pyramid shelter pitched in a forest clearing",
+          "credit": {
+            "author": "ex_magician",
+            "authorUrl": "https://www.flickr.com/photos/37882873@N00",
+            "url": "https://www.flickr.com/photos/37882873@N00/5824879954",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "slug": "pocket-gas-stove",
+      "sku": "FN-CP-04",
+      "name": "Pocket gas stove",
+      "category": "camping",
+      "categoryName": "Camping",
+      "price": 4500,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€45.00",
+      "regularPriceDisplay": null,
+      "short": "A small, light gas stove that screws onto a standard threaded canister and boils water fast.",
+      "html": "<p>The Pocket stove folds down to the size of an egg and screws onto any standard threaded gas canister. Turn the valve, press the igniter, and it boils a litre of water in about three and a half minutes. Three folding arms hold a pot up to 20 cm across.</p>\n<p>The flame turns down low enough to simmer, so you can cook more than just boil-in-the-bag meals. Always carry matches or a lighter as well, because piezo igniters can fail when they are wet or cold. It has no wind shield, and in a breeze it uses much more gas. Shelter it with your body or a rock, never by closing a tent around it. Gas canisters lose pressure below about 0 °C.</p>",
+      "specs": [
+        [
+          "Weight",
+          "88 g"
+        ],
+        [
+          "Fuel",
+          "Threaded screw-on gas canisters (sold separately)"
+        ],
+        [
+          "Output",
+          "2.6 kW"
+        ],
+        [
+          "Boil time",
+          "About 3.5 minutes for 1 litre, no wind"
+        ],
+        [
+          "Ignition",
+          "Built-in piezo igniter"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-b2410a34.jpg",
+          "width": 1152,
+          "height": 1152,
+          "alt": "A small red camping stove with a pot, mountains behind",
+          "credit": {
+            "author": "Anis",
+            "authorUrl": "http://anishbhaila.com.np",
+            "url": "https://wordpress.org/photos/photo/275695cdef/",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source": "wordpress"
+          }
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "slug": "two-pot-cook-set",
+      "sku": "FN-CP-05",
+      "name": "Two-pot cook set",
+      "category": "camping",
+      "categoryName": "Camping",
+      "price": 3900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€39.00",
+      "regularPriceDisplay": null,
+      "short": "A nesting set of two hard-anodised aluminium pots and a lid, for cooking for one or two people.",
+      "html": "<p>Two pots, one lid and a mesh bag. The larger pot holds enough pasta for two people, and the smaller one boils water for drinks at the same time. The lid fits both and has holes along one edge for draining.</p>\n<p>The pots nest inside each other, and a small gas canister and the Pocket stove fit inside the larger pot, so your whole kitchen packs into one round bundle. The folding handles have silicone sleeves that stay cooler to hold. Aluminium heats quickly but also burns food that sits on a high flame. Stir often and keep the flame low. Avoid metal scourers on the inside.</p>",
+      "specs": [
+        [
+          "Weight",
+          "390 g"
+        ],
+        [
+          "Capacity",
+          "1.3 L and 0.9 L pots"
+        ],
+        [
+          "Material",
+          "Hard-anodised aluminium"
+        ],
+        [
+          "Includes",
+          "Two pots, one lid with strainer holes, mesh bag"
+        ],
+        [
+          "Packed size",
+          "15 x 11 cm"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-fe2dc86d.jpg",
+          "width": 955,
+          "height": 955,
+          "alt": "A metal camping pot over a blue gas flame",
+          "credit": {
+            "author": "eggrole",
+            "authorUrl": "https://www.flickr.com/photos/35387910@N04",
+            "url": "https://www.flickr.com/photos/35387910@N04/5402581394",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        },
+        {
+          "file": "products/ov-d71cecfe.jpg",
+          "width": 870,
+          "height": 870,
+          "alt": "A steel pot steaming over a campfire",
+          "credit": {
+            "author": "Apollo⠀",
+            "authorUrl": "https://www.flickr.com/photos/39185776@N02",
+            "url": "https://www.flickr.com/photos/39185776@N02/17182610293",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "slug": "hearth-storm-lantern",
+      "sku": "FN-CP-06",
+      "name": "Hearth storm lantern",
+      "category": "camping",
+      "categoryName": "Camping",
+      "price": 3500,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€35.00",
+      "regularPriceDisplay": null,
+      "short": "A classic metal paraffin storm lantern with a glass globe, for camp tables, cabins and porches.",
+      "html": "<p>The Hearth is a storm lantern of the old kind. The flame burns inside a glass globe with air drawn in through the frame, so it keeps going in a breeze. Turn the wick up or down with the small wheel to set the light from a glow to enough to read by.</p>\n<p>It gives a warm, soft light for a camp table, a cabin or a porch, and a full tank lasts an evening or two. Lift the globe with the side lever to light it. Never use it inside a tent or a small closed space: it burns real fuel, gets hot and gives off fumes. Carry it upright and empty the tank before travelling.</p>",
+      "specs": [
+        [
+          "Weight",
+          "680 g empty"
+        ],
+        [
+          "Body",
+          "Galvanised steel with a glass globe"
+        ],
+        [
+          "Fuel",
+          "Lamp paraffin, 0.3 L tank"
+        ],
+        [
+          "Burn time",
+          "About 15 hours per tank"
+        ],
+        [
+          "Height",
+          "26 cm"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-4adcd7db.jpg",
+          "width": 916,
+          "height": 916,
+          "alt": "An old metal storm lantern with a glass globe",
+          "credit": {
+            "author": "Unknown",
+            "authorUrl": null,
+            "url": "https://collections.museumsvictoria.com.au/items/247990",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "source": "museumsvictoria"
+          }
+        },
+        {
+          "file": "products/ov-4851cbb3.jpg",
+          "width": 1200,
+          "height": 1200,
+          "alt": "A storm lantern glowing in a dark room",
+          "credit": {
+            "author": "Manjil Aryal",
+            "authorUrl": "https://manjil0809.github.io/Portfolio/",
+            "url": "https://wordpress.org/photos/photo/8076a27f1c/",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source": "wordpress"
+          }
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "slug": "bearing-baseplate-compass",
+      "sku": "FN-NV-01",
+      "name": "Bearing baseplate compass",
+      "category": "navigation",
+      "categoryName": "Navigation",
+      "price": 3500,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€35.00",
+      "regularPriceDisplay": null,
+      "short": "A clear baseplate compass with map scales and a liquid-filled capsule, for learning and everyday navigation.",
+      "html": "<p>This is the compass most courses teach with, and the one we would pick if you only own one. The clear baseplate lies flat on the map so you can see the paths and contours underneath. Scales for the two most common map scales let you measure distances without a separate ruler.</p>\n<p>The liquid in the capsule slows the needle so it settles quickly and does not swing. A small magnifier helps with the fine print on a map, and the luminous points make it usable in poor light. The lanyard is long enough to keep it around your wrist while you read the map.</p>\n<p>The needle is balanced for Europe; in the far south of the world it can tilt and stick. A baseplate compass is accurate to a couple of degrees, which is enough for nearly all walking. For precise bearings over long distances, a sighting compass is better.</p>",
+      "specs": [
+        [
+          "Weight",
+          "38 g"
+        ],
+        [
+          "Baseplate",
+          "Clear acrylic, 10 x 6 cm"
+        ],
+        [
+          "Scales",
+          "1:25,000 and 1:50,000, plus a ruler in mm"
+        ],
+        [
+          "Capsule",
+          "Liquid-filled, 2-degree markings"
+        ],
+        [
+          "Extras",
+          "Magnifier, luminous points, lanyard"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": true,
+      "images": [
+        {
+          "file": "products/ov-4fefba07.jpg",
+          "width": 919,
+          "height": 919,
+          "alt": "A clear baseplate compass on a red lanyard",
+          "credit": {
+            "author": "Irina Gheorghita",
+            "authorUrl": "https://www.flickr.com/photos/90471071@N00",
+            "url": "https://www.flickr.com/photos/90471071@N00/2996339720",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        },
+        {
+          "file": "products/ov-0048e3ab.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "Close-up of a compass dial with a red and white needle",
+          "credit": {
+            "author": "psd",
+            "authorUrl": "https://www.flickr.com/photos/45581782@N00",
+            "url": "https://www.flickr.com/photos/45581782@N00/21055837",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "slug": "pocket-dial-compass",
+      "sku": "FN-NV-02",
+      "name": "Pocket dial compass",
+      "category": "navigation",
+      "categoryName": "Navigation",
+      "price": 2900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€29.00",
+      "regularPriceDisplay": null,
+      "short": "A small, round liquid-filled compass in a metal case, a backup for your pocket or keyring.",
+      "html": "<p>The Pocket dial compass is small enough to live on a keyring or in a jacket pocket and forget about. The liquid-filled capsule steadies the needle, and the hinged metal lid protects the glass when it knocks against keys and coins.</p>\n<p>It tells you which way is north, and that is often enough: to check a direction at a junction, to orient yourself in a town, or to confirm what your phone says when the screen is hard to read. It has no baseplate and no scales, so you cannot take an accurate bearing from a map with it. Use it as a backup, and carry a baseplate compass for real navigation.</p>",
+      "specs": [
+        [
+          "Weight",
+          "32 g"
+        ],
+        [
+          "Case",
+          "Brass with a hinged lid"
+        ],
+        [
+          "Capsule",
+          "Liquid-filled, 5-degree markings"
+        ],
+        [
+          "Diameter",
+          "45 mm"
+        ],
+        [
+          "Extras",
+          "Ring for a lanyard or keyring"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-84f110ac.jpg",
+          "width": 905,
+          "height": 905,
+          "alt": "A small round pocket compass on a white background",
+          "credit": {
+            "author": "Theresa Thompson",
+            "authorUrl": "https://www.flickr.com/photos/22998854@N02",
+            "url": "https://www.flickr.com/photos/22998854@N02/7163227255",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "slug": "waymark-handheld-gps",
+      "sku": "FN-NV-03",
+      "name": "Waymark handheld GPS",
+      "category": "navigation",
+      "categoryName": "Navigation",
+      "price": 29900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€299.00",
+      "regularPriceDisplay": null,
+      "short": "A rugged handheld GPS with long battery life and topographic maps, as a backup to map and compass.",
+      "html": "<p>A phone can do much of what a GPS does, but its battery and screen are not made for a cold, wet day on a hill. The Waymark is. It runs for about 25 hours on two AA batteries, which you can buy almost anywhere, and it keeps working in rain and with gloves on.</p>\n<p>It shows your position on a topographic map, records your track and guides you along a route you planned at home. The buttons are big and easy to press with cold fingers. A GPS is a backup, not a replacement for a paper map and a compass. Batteries run out and electronics fail. This model is currently out of stock; ask us if you want to know when it returns.</p>",
+      "specs": [
+        [
+          "Weight",
+          "210 g with batteries"
+        ],
+        [
+          "Screen",
+          "2.6 in colour, readable in sunlight"
+        ],
+        [
+          "Battery",
+          "Two AA batteries or the rechargeable pack, about 25 hours"
+        ],
+        [
+          "Maps",
+          "Topographic maps of Europe included"
+        ],
+        [
+          "Water resistance",
+          "Survives 30 minutes at 1 m"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "outofstock",
+      "inStock": false,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-27287f07.jpg",
+          "width": 1200,
+          "height": 1200,
+          "alt": "A row of handheld GPS units charging on a table",
+          "credit": {
+            "author": "Todd Huffman",
+            "authorUrl": "https://www.flickr.com/people/99287245@N00",
+            "url": "https://commons.wikimedia.org/w/index.php?curid=11058074",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "wikimedia"
+          }
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "slug": "field-map-case",
+      "sku": "FN-NV-04",
+      "name": "Field map case",
+      "category": "navigation",
+      "categoryName": "Navigation",
+      "price": 2900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€29.00",
+      "regularPriceDisplay": null,
+      "short": "A flat coated-canvas map case with a shoulder strap and buckle flap, for maps, notes and papers.",
+      "html": "<p>The Field map case is a flat canvas bag that hangs at your side. It holds a folded map, a notebook, a pencil and a few papers, and keeps them flat and close at hand. The flap closes with a buckle, and the strap adjusts so the case sits at your hip.</p>\n<p>The canvas is wax-coated, which sheds a shower and keeps dust and dirt off your map. It softens and darkens with use. It is water-resistant, not waterproof. In steady rain water will find its way in at the edges, so keep the map in a clear plastic sleeve inside the case on wet days.</p>",
+      "specs": [
+        [
+          "Weight",
+          "240 g"
+        ],
+        [
+          "Material",
+          "Wax-coated cotton canvas, leather trim"
+        ],
+        [
+          "Size",
+          "30 x 24 cm, fits a folded map and a notebook"
+        ],
+        [
+          "Closure",
+          "Flap with a metal buckle"
+        ],
+        [
+          "Strap",
+          "Adjustable shoulder strap"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-da6e3247.jpg",
+          "width": 908,
+          "height": 908,
+          "alt": "A brown map case with a shoulder strap",
+          "credit": {
+            "author": "andrewtoskin",
+            "authorUrl": "https://www.flickr.com/photos/100030176@N02",
+            "url": "https://www.flickr.com/photos/100030176@N02/15555054802",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "slug": "all-weather-notebook",
+      "sku": "FN-NV-05",
+      "name": "All-weather field notebook",
+      "category": "navigation",
+      "categoryName": "Navigation",
+      "price": 1200,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€12.00",
+      "regularPriceDisplay": null,
+      "short": "A small notebook with water-resistant paper that you can write on in the rain with a pencil.",
+      "html": "<p>Notes on a walk are useful: times between landmarks, bearings, the name of a farm where you filled your bottle. This notebook takes a pencil or ballpoint on wet pages, so you can write in the rain without the ink running or the paper tearing.</p>\n<p>The size fits in a chest pocket or the top pocket of a pack. One side of each page is lined, the other side has a grid for sketching a route or a campsite. Fountain pens and gel pens smudge on this paper. A pencil works best in every weather.</p>",
+      "specs": [
+        [
+          "Pages",
+          "48 sheets, lined on one side, grid on the other"
+        ],
+        [
+          "Size",
+          "9 x 14 cm"
+        ],
+        [
+          "Paper",
+          "Water-resistant, takes pencil and ballpoint"
+        ],
+        [
+          "Cover",
+          "Polyurethane-coated card"
+        ],
+        [
+          "Weight",
+          "60 g"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-87fbe550.jpg",
+          "width": 839,
+          "height": 839,
+          "alt": "An old pocket notebook open at handwritten pages",
+          "credit": {
+            "author": "rachelyra",
+            "authorUrl": "https://www.flickr.com/photos/88578385@N00",
+            "url": "https://www.flickr.com/photos/88578385@N00/2644854776",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        },
+        {
+          "file": "products/ov-a5969b2d.jpg",
+          "width": 928,
+          "height": 928,
+          "alt": "A stack of notebooks with coloured covers",
+          "credit": {
+            "author": "mrbill",
+            "authorUrl": "https://www.flickr.com/photos/41894183508@N01",
+            "url": "https://www.flickr.com/photos/41894183508@N01/3452943573",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "slug": "pocket-binoculars-8x25",
+      "sku": "FN-NV-06",
+      "name": "Pocket binoculars 8x25",
+      "category": "navigation",
+      "categoryName": "Navigation",
+      "price": 8900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€89.00",
+      "regularPriceDisplay": null,
+      "short": "Small, folding 8x25 binoculars for spotting paths, landmarks and wildlife on a walk.",
+      "html": "<p>Binoculars help you find the path on the far side of a valley, check whether that stile is the one on the map, or watch a buzzard without walking closer. These fold small enough for a jacket pocket and weigh about as much as a full water bottle.</p>\n<p>The 8x magnification is easy to hold steady by hand. The body is sealed and filled with nitrogen, so it does not fog up when you move from a cold hill into a warm car. Small lenses let in less light than full-size binoculars. At dusk and in deep forest the image gets dim. For serious birdwatching, a larger 8x42 pair is the better tool.</p>",
+      "specs": [
+        [
+          "Weight",
+          "310 g"
+        ],
+        [
+          "Magnification",
+          "8x, 25 mm lenses"
+        ],
+        [
+          "Field of view",
+          "122 m at 1,000 m"
+        ],
+        [
+          "Close focus",
+          "2.5 m"
+        ],
+        [
+          "Build",
+          "Rubber-armoured, waterproof and fog-proof"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-3aad40b7.jpg",
+          "width": 853,
+          "height": 853,
+          "alt": "A pair of dark green binoculars on an open field guide",
+          "credit": {
+            "author": "pxhere.com",
+            "authorUrl": null,
+            "url": "https://commons.wikimedia.org/w/index.php?curid=116998169",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+            "source": "wikimedia"
+          }
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "slug": "fold-lock-trekking-poles",
+      "sku": "FN-AC-01",
+      "name": "Fold-lock trekking poles (pair)",
+      "category": "accessories",
+      "categoryName": "Accessories",
+      "price": 8900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€89.00",
+      "regularPriceDisplay": null,
+      "short": "A pair of folding aluminium trekking poles that take weight off your knees on long climbs and descents.",
+      "html": "<p>Poles share the work with your arms. On a long descent they take some of the load off your knees, and on a climb they help you keep a steady rhythm. On river crossings and slippery ground they give you two extra points of contact.</p>\n<p>These fold into three sections and are 38 cm long when packed, so they fit inside a daypack or strap to the side when you need your hands. A lever lock sets the length, and a single push button folds them. The foam grips extend down the shaft so you can hold lower on short, steep climbs. Folding poles are a little less stiff than one-piece poles. Rubber tip covers are included for tarmac and rock.</p>",
+      "specs": [
+        [
+          "Weight",
+          "470 g per pair"
+        ],
+        [
+          "Length",
+          "Adjustable 110-130 cm"
+        ],
+        [
+          "Folded length",
+          "38 cm"
+        ],
+        [
+          "Material",
+          "Aluminium shaft, foam grips, carbide tips"
+        ],
+        [
+          "Locks",
+          "Lever lock for length, push button to fold"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": true,
+      "images": [
+        {
+          "file": "products/ov-fd0f1307.jpg",
+          "width": 1200,
+          "height": 1200,
+          "alt": "A green trekking pole leaning against a brick wall",
+          "credit": {
+            "author": "appealdahal",
+            "authorUrl": "https://wordpress.org/photos/author/appealdahal/",
+            "url": "https://wordpress.org/photos/photo/7646a239c7/",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source": "wordpress"
+          }
+        },
+        {
+          "file": "products/ov-9209f114.jpg",
+          "width": 1200,
+          "height": 1200,
+          "alt": "A walker with a large pack and trekking poles on a grassy ridge",
+          "credit": {
+            "author": "Prashant Sinkhwal",
+            "authorUrl": "https://wordpress.org/photos/author/sinkho1448/",
+            "url": "https://wordpress.org/photos/photo/5096790741/",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source": "wordpress"
+          }
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "slug": "lumen-350-torch",
+      "sku": "FN-AC-02",
+      "name": "Lumen 350 torch",
+      "category": "accessories",
+      "categoryName": "Accessories",
+      "price": 3900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€39.00",
+      "regularPriceDisplay": null,
+      "short": "A rechargeable aluminium LED hand torch with a zoomable beam, for camp, the car and power cuts.",
+      "html": "<p>The Lumen 350 is a hand torch in a solid aluminium body. Slide the head forward for a wide beam that lights the ground around you, or back for a narrow spot that reaches a signpost or the far side of a field. It charges by USB-C, so there are no batteries to buy.</p>\n<p>It is a good torch for camp, for the glovebox of the car and for the drawer at home when the power goes out. The body takes knocks well, and a small clip-on strap stops it slipping from your hand. For walking in the dark, a head torch is easier because it leaves both hands free. On high the battery lasts about three hours.</p>",
+      "specs": [
+        [
+          "Weight",
+          "120 g with battery"
+        ],
+        [
+          "Light",
+          "350 lumens maximum, zoom from wide to spot"
+        ],
+        [
+          "Battery",
+          "Built-in 2,000 mAh, charges by USB-C"
+        ],
+        [
+          "Burn time",
+          "3 hours on high, 20 hours on low"
+        ],
+        [
+          "Body",
+          "Aluminium, splash-proof"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-3b6f048c.jpg",
+          "width": 810,
+          "height": 810,
+          "alt": "Two black LED torches standing on a white surface",
+          "credit": {
+            "author": "Creative Tools",
+            "authorUrl": "https://www.flickr.com/photos/33907867@N02",
+            "url": "https://www.flickr.com/photos/33907867@N02/5639920904",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "slug": "steel-bottle-750",
+      "sku": "FN-AC-03",
+      "name": "Steel bottle 0.75 L",
+      "category": "accessories",
+      "categoryName": "Accessories",
+      "price": 2500,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€25.00",
+      "regularPriceDisplay": null,
+      "short": "A single-wall stainless steel bottle that lasts for years and does not taste of plastic.",
+      "html": "<p>A simple bottle that does one job. The stainless steel does not take on flavours, so water tastes the same at the end of the week as at the start. It shrugs off drops on rock and can be cleaned with hot water and a brush.</p>\n<p>Because it is single-wall, it does not keep drinks hot or cold for long. That also makes it lighter than an insulated bottle, and on a cold morning you can warm water in it at the edge of a stove, with the cap off. The narrow opening is easy to drink from but harder to fill with ice cubes. It fits most side pockets on our packs.</p>",
+      "specs": [
+        [
+          "Capacity",
+          "0.75 litres"
+        ],
+        [
+          "Weight",
+          "230 g"
+        ],
+        [
+          "Material",
+          "18/8 stainless steel, single wall"
+        ],
+        [
+          "Lid",
+          "Screw cap with carry loop"
+        ],
+        [
+          "Care",
+          "Dishwasher safe, lid on top rack"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-a5bf973a.jpg",
+          "width": 1200,
+          "height": 1200,
+          "alt": "A brushed steel water bottle on a table",
+          "credit": {
+            "author": "Tanbir Ahmod",
+            "authorUrl": "https://tanbirahmod.com",
+            "url": "https://wordpress.org/photos/photo/69065967a1/",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source": "wordpress"
+          }
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "slug": "trail-socks-two-pack",
+      "sku": "FN-AC-04",
+      "name": "Mid-weight trail socks (2 pairs)",
+      "category": "accessories",
+      "categoryName": "Accessories",
+      "price": 2900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€29.00",
+      "regularPriceDisplay": null,
+      "short": "Two pairs of cushioned wool-blend walking socks for boots and trail shoes, comfortable all year.",
+      "html": "<p>Good socks do more for comfort than most people expect. These are a blend of merino wool and nylon: the wool handles sweat and stays warm when damp, and the nylon makes them last. Cushioning sits under the heel and the ball of the foot, where you need it, and the top is thinner so they do not overheat.</p>\n<p>They come up above the ankle, so the top of a boot does not rub. Flat toe seams avoid pressure points on long days. One size covers EU 39 to 46. If your feet are at either end of that range, the fit will be a little loose or a little snug.</p>",
+      "specs": [
+        [
+          "Material",
+          "62% merino wool, 35% nylon, 3% elastane"
+        ],
+        [
+          "Cushioning",
+          "Under the heel and the ball of the foot"
+        ],
+        [
+          "Height",
+          "Crew, above the ankle"
+        ],
+        [
+          "Size",
+          "One size, fits EU 39-46"
+        ],
+        [
+          "Care",
+          "Machine wash at 30 °C, do not tumble dry"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-ba9e5faa.jpg",
+          "width": 896,
+          "height": 896,
+          "alt": "Striped wool socks in green, blue and red on a wooden floor",
+          "credit": {
+            "author": "ingermaaike2",
+            "authorUrl": "https://www.flickr.com/photos/17293359@N07",
+            "url": "https://www.flickr.com/photos/17293359@N07/4953424533",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        },
+        {
+          "file": "products/ov-1e1fdd6c.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "A red knitted sock with a cable pattern",
+          "credit": {
+            "author": "happyskrappy",
+            "authorUrl": "https://www.flickr.com/photos/51035650382@N01",
+            "url": "https://www.flickr.com/photos/51035650382@N01/37157571780",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 135,
+      "slug": "ridge-knit-beanie",
+      "sku": "FN-AC-05",
+      "name": "Ridge knit beanie",
+      "category": "accessories",
+      "categoryName": "Accessories",
+      "price": 2400,
+      "regularPrice": 2900,
+      "onSale": true,
+      "priceDisplay": "€24.00",
+      "regularPriceDisplay": "€29.00",
+      "short": "A chunky hand-knitted beanie in a wool blend, warm for winter walks and cold evenings at camp.",
+      "html": "<p>A warm hat makes more difference on a cold day than most people think. The Ridge is hand-knitted in a thick rib from a wool blend, so it holds heat well and stays warm when it gets a little damp. The deep cuff folds down over your ears when the wind picks up.</p>\n<p>The acrylic in the blend makes it softer against the skin than pure wool and helps it keep its shape. Because each one is knitted by hand, the size and the rib vary a little from hat to hat. It is too warm for a hard climb on a mild day, and wind passes through the open knit. Under a hood it works well.</p>",
+      "specs": [
+        [
+          "Weight",
+          "110 g"
+        ],
+        [
+          "Material",
+          "70% wool, 30% acrylic"
+        ],
+        [
+          "Knit",
+          "Chunky rib, hand-knitted"
+        ],
+        [
+          "Size",
+          "One size, stretches to fit most adults"
+        ],
+        [
+          "Care",
+          "Hand wash cold, dry flat"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-ad779c52.jpg",
+          "width": 948,
+          "height": 948,
+          "alt": "A chunky knitted beanie in brown with green and yellow stripes",
+          "credit": {
+            "author": "Siona Karen",
+            "authorUrl": "https://www.flickr.com/photos/26149290@N02",
+            "url": "https://www.flickr.com/photos/26149290@N02/3871307470",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        },
+        {
+          "file": "products/ov-9f6c9a1b.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "A navy and cream knitted hat on a mannequin head",
+          "credit": {
+            "author": "Menswear Market",
+            "authorUrl": "https://www.flickr.com/photos/85546319@N04",
+            "url": "https://www.flickr.com/photos/85546319@N04/15754621447",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "source": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "id": 136,
+      "slug": "day-first-aid-kit",
+      "sku": "FN-AC-06",
+      "name": "Day first aid kit",
+      "category": "accessories",
+      "categoryName": "Accessories",
+      "price": 2900,
+      "regularPrice": null,
+      "onSale": false,
+      "priceDisplay": "€29.00",
+      "regularPriceDisplay": null,
+      "short": "A small first aid kit for day walks, with what you need for blisters, cuts and minor sprains.",
+      "html": "<p>Most problems on a walk are small: a blister, a graze, a splinter, a twisted ankle. This kit covers those, in a pouch small enough to live in your pack all the time. Clear inner pockets let you find the right item without tipping everything out.</p>\n<p>There is a foil blanket for keeping someone warm while you wait for help, and tick tweezers for summer walks in long grass. Add any medicines you or your group need. A kit is only as useful as the person using it. A short first aid course is worth more than anything in the bag. Check the contents each spring and replace what you used.</p>",
+      "specs": [
+        [
+          "Weight",
+          "180 g"
+        ],
+        [
+          "Contents",
+          "Plasters, blister dressings, gauze, tape, bandage, wipes, tweezers, foil blanket"
+        ],
+        [
+          "Bag",
+          "Water-resistant pouch with clear inner pockets"
+        ],
+        [
+          "Dimensions",
+          "16 x 11 x 5 cm"
+        ],
+        [
+          "Fits",
+          "One to four people on a day walk"
+        ],
+        [
+          "Warranty",
+          "2 years"
+        ]
+      ],
+      "sizes": null,
+      "sizeLabel": null,
+      "stock": "instock",
+      "inStock": true,
+      "featured": false,
+      "images": [
+        {
+          "file": "products/ov-d12b7e0a.jpg",
+          "width": 1200,
+          "height": 1200,
+          "alt": "A white first aid box with a red cross on a stone ledge",
+          "credit": {
+            "author": "Carlos Moreno",
+            "authorUrl": "https://morenoca3.blog/",
+            "url": "https://wordpress.org/photos/photo/5426ade852/",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source": "wordpress"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "about",
+    "title": "About Fieldnote",
+    "description": "Fieldnote is a demo outdoor shop, built three times in WordPress, Next.js and Astro to compare how fast each one loads.",
+    "html": "<p>Fieldnote is not a real shop. It is a demo, built for a public speed experiment. The same shop has been built three times: once in WordPress with WooCommerce, once in Next.js and once in Astro. Each copy has the same products, pages and journal, so we can compare how fast each one loads for real visitors.</p>\n<p>Everything you see here is invented. The products, prices, people, the store and its address, and the journal articles are made up for the test. Nothing can be bought, no orders are taken and no money changes hands. The cart and the checkout work so that they can be measured, but they send nothing anywhere.</p>\n<h2>Why a shop</h2>\n<p>Most speed comparisons use a simple blog page. A shop is harder: it has product lists, images, a cart that changes on every click and pages that differ per visitor. That is where the differences between the three ways of building a site show up.</p>\n<h2>What we measure</h2>\n<p>We look at how quickly each copy shows its main content, how fast it responds when you click, and whether the layout stays still while it loads. The numbers come from anonymous measurements of page loads, without any personal data.</p>"
+  },
+  {
+    "slug": "contact",
+    "title": "Contact",
+    "description": "How to reach Fieldnote Outdoor by email, phone or in the store, and how quickly we answer.",
+    "html": "<p>You can reach us by email, by phone during opening hours, or with the form on this page. We answer every email within one working day, and often sooner.</p>\n<p>Questions about fit and gear are welcome. Tell us where you plan to walk, when and for how long, and we will help you choose a boot size, a pack or a sleeping bag that suits the trip. If you can, come by the store and try things on.</p>"
+  },
+  {
+    "slug": "privacy",
+    "title": "Privacy",
+    "description": "What the Fieldnote demo shop stores about you: no personal data on a server and no tracking cookies.",
+    "html": "<p>Fieldnote is a demo shop, and it is built to store as little as possible.</p>\n<h2>Your cart</h2>\n<p>Your cart lives in your own browser, in local storage. It is not sent to a server. On the WordPress copy of the shop, WooCommerce keeps the cart under an anonymous cart token that is stored in your browser. The token is not linked to your name or any other personal data.</p>\n<h2>Forms</h2>\n<p>The contact form, the newsletter form and the checkout send nothing. What you type is not stored or passed on.</p>\n<h2>Cookies and measurements</h2>\n<p>We use no tracking cookies and no analytics, except anonymous speed measurements of page loads (Core Web Vitals). These record how fast a page loads and responds, without personal data.</p>\n<h2>Questions</h2>\n<p>If you have a question about privacy, email <a href=\"mailto:hello@fieldnote.example\">hello@fieldnote.example</a>.</p>"
+  },
+  {
+    "slug": "shipping-returns",
+    "title": "Shipping & returns",
+    "description": "Shipping costs, delivery times, returns and the 2-year warranty at Fieldnote Outdoor.",
+    "html": "<p>Fieldnote is a demo shop. No orders are shipped, and the details below describe how the invented shop works.</p>\n<h2>Shipping costs</h2>\n<p>Shipping is free on orders over €75. Below that, shipping costs €4.95.</p>\n<h2>When your order ships</h2>\n<p>Orders placed before 15:00 on a working day leave our store the same day. Orders placed later, or at the weekend, ship on the next working day.</p>\n<h2>Delivery times</h2>\n<p>Delivery takes 1-3 working days in the Netherlands and Belgium, and 2-5 working days elsewhere in the EU.</p>\n<h2>Returns</h2>\n<p>You can return an item within 30 days of receiving it. It must be unworn and in its original packaging. You pay the return postage, unless the item is faulty.</p>\n<h2>Refunds</h2>\n<p>We refund the amount you paid within 14 days of receiving your return, to the same payment method you used.</p>\n<h2>Faulty items and warranty</h2>\n<p>Everything we sell has a 2-year warranty. If something breaks or fails through normal use within that time, contact us. We will repair or replace it, or refund you, and we pay the postage.</p>"
+  }
+]

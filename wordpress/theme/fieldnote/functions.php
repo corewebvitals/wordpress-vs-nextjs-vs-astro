@@ -10,7 +10,11 @@
 require __DIR__ . '/inc/template-tags.php';
 
 // `sizes` per image slot, matching the CSS grid (wrap 1240 px, 20 px padding): the same strings as the other builds.
-const FN_HERO_SIZES      = '(max-width: 720px) 720px, (min-width: 1024px) and (max-width: 840px) 840px, 100vw';
+const FN_HERO_SIZES      = '100vw';
+// The hero below 720 px: the 4:5 portrait crop, at most 768 px wide (a 3x phone gets 768w, not the 1200 px original).
+const FN_HERO_MEDIA_PORTRAIT  = '(max-width: 719px)';
+const FN_HERO_MEDIA_LANDSCAPE = '(min-width: 720px)';
+const FN_HERO_PORTRAIT_WIDTHS = [480, 640, 768];
 const FN_CARD_SIZES      = '(min-width: 1240px) 280px, (min-width: 1024px) 22vw, (min-width: 640px) calc(33vw - 27px), calc(50vw - 26px)';
 const FN_CATEGORY_SIZES  = '(min-width: 1240px) 387px, (min-width: 640px) calc(33vw - 27px), calc(50vw - 26px)';
 const FN_PRODUCT_SIZES   = '(min-width: 1240px) 600px, (min-width: 900px) calc(50vw - 44px), calc(100vw - 40px)';
@@ -145,7 +149,14 @@ add_filter('style_loader_tag', fn($tag, $handle, $href) => str_starts_with($hand
 add_filter('script_loader_tag', fn($tag, $handle, $src) => str_starts_with($handle, 'fieldnote-')
 	? sprintf('<script src="%s" defer></script>' . "\n", esc_url(fn_rel($src))) : $tag, 10, 3);
 add_action('wp_head', function () {
-	$lcp = fn_lcp_image();
+	// Home: the hero is a <picture> (portrait crop on phones, landscape from 720 px), so two preloads, one per media query;
+	// each viewport downloads only the image it shows.
+	if (is_front_page()) {
+		$preload = '<link rel="preload" as="image" type="image/avif" media="%s" imagesrcset="%s" imagesizes="100vw" fetchpriority="high">' . "\n";
+		printf($preload, FN_HERO_MEDIA_PORTRAIT, esc_attr(fn_srcset((int) get_option('fn_hero_portrait'), FN_HERO_PORTRAIT_WIDTHS)['srcset']));
+		printf($preload, FN_HERO_MEDIA_LANDSCAPE, esc_attr(fn_srcset((int) get_option('fn_hero_image'), FN_WIDTHS)['srcset']));
+	}
+	$lcp = is_front_page() ? null : fn_lcp_image();
 	if ($lcp) {
 		[$id, $sizes] = $lcp;
 		printf(

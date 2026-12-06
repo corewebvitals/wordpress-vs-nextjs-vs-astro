@@ -5,6 +5,7 @@
 //   content/credits.json    every photo, its author and its license (for the /credits/ page)
 // and copies the photos the builds use into content/images/ (articles at the top, products/ and categories/).
 //   npm run content
+import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, readdirSync, copyFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -158,11 +159,23 @@ const categories = categoryList.map((c) => {
 copyFileSync(join(dir, 'originals', `${site.hero.image.id}.jpg`), join(dir, 'images', 'home-hero.jpg'));
 const heroCredit = picsum(site.hero.image.id);
 credits.unshift({ file: 'home-hero.jpg', usedFor: 'Home page', author: heroCredit.author, url: heroCredit.url, ...UNSPLASH });
+// Phones get a 4:5 crop of the same photo: the hero box there is 390 x 480 px, so the 3:2 photo would need 720 CSS px
+// of width (2048 px on a 3x screen, 428 kB) to cover it, of which half is cut off (home LCP 3.2-3.4 s, 2026-12-06).
+{
+  const sharp = createRequire(new URL('../astro/package.json', import.meta.url))('sharp');
+  await sharp(join(dir, 'originals', `${site.hero.image.id}.jpg`))
+    .resize(1200, 1500, { fit: 'cover', position: 'centre' })
+    .jpeg({ quality: 90, mozjpeg: true })
+    .toFile(join(dir, 'images', 'home-hero-portrait.jpg'));
+}
 
 const catalog = {
   currency: 'EUR',
   shipping: { ...site.shipping, freeFromDisplay: formatPrice(site.shipping.freeFrom), costDisplay: formatPrice(site.shipping.cost) },
-  hero: { image: { file: 'home-hero.jpg', width: 2400, height: 1600, alt: site.hero.image.alt, credit: heroCredit } },
+  hero: {
+    image: { file: 'home-hero.jpg', width: 2400, height: 1600, alt: site.hero.image.alt, credit: heroCredit },
+    portrait: { file: 'home-hero-portrait.jpg', width: 1200, height: 1500, alt: site.hero.image.alt, credit: heroCredit },
+  },
   categories,
   products,
 };

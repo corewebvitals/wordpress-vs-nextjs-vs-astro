@@ -1,0 +1,98 @@
+/* shop.css: after site.css on home, product, cart, checkout and contact (table in docs/shop-spec.md). */
+
+/* ---- Forms and the quantity stepper ---- */
+.field { gap: 6px; }
+.field label { font-weight: 600; font-size: 0.875rem; }
+.field__error { min-height: 1.25em; color: var(--sale); font-size: 0.8125rem; }
+.textarea { min-height: 140px; resize: vertical; }
+.select { appearance: none; padding-right: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231d2320' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center; }
+.form-grid { gap: 4px 16px; }
+@media (min-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } .field--full { grid-column: 1 / -1; } }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { margin-bottom: 12px; padding: 0; font-weight: 700; font-size: 1.125rem; }
+.note { padding: 16px 20px; border-radius: var(--radius); background: var(--accent-soft); }
+.note > :last-child { margin: 0; }
+/* Quantity stepper (product page, cart lines) */
+.qty { display: inline-flex; height: 44px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); }
+.qty button { width: 40px; border: 0; background: none; font-size: 1.125rem; }
+.qty button:hover { background: var(--bg); }
+.qty :is(input, span) { display: grid; place-items: center; width: 44px; border: 0; background: none; font-weight: 600; text-align: center; appearance: textfield; }
+.qty input::-webkit-inner-spin-button { display: none; }
+.qty--small { height: 36px; }
+.qty--small :is(button, span) { width: 32px; }
+
+/* ---- Product page ---- */
+.product { --side: minmax(0, 1fr); }
+@media (min-width: 1240px) { .product { --main: 600px; } }
+.gallery__main { position: relative; overflow: hidden; }
+.gallery__slide { height: 100%; }
+.gallery__thumbs { gap: 10px; margin-top: 12px; }
+.gallery__thumb { display: block; width: 72px; height: 72px; padding: 0; border: 2px solid var(--line); overflow: hidden; background: var(--surface); }
+.gallery__thumb[aria-current="true"] { border-color: var(--accent); }
+.gallery__credit { margin-top: 10px; font-size: 0.75rem; }
+.product__summary h1 { font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem); }
+.product__summary .price { font-size: 1.5rem; }
+.product__short { font-size: 1.0625rem; }
+.buy-form { gap: 14px; }
+.buy-form .btn { flex: 1; }
+.buy-form__msg { min-height: 1.5em; color: var(--sale); font-size: 0.875rem; font-weight: 600; }
+.stock { font-size: 0.875rem; font-weight: 600; }
+.stock--out { color: var(--sale); }
+.product__usps { font-size: 0.875rem; }
+.product__usps li::before { content: "✓"; margin-right: 8px; color: var(--accent); font-weight: 700; }
+.product-details { --main: 3fr; --side: 2fr; margin-top: 48px; }
+.specs { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.specs :is(th, td) { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.specs tr:last-child > * { border: 0; }
+.specs th { width: 40%; color: var(--muted); font-weight: 600; }
+
+/* ---- Cart and checkout ---- */
+/* The cart renders client-side: as tall as the screen, so the footer starts below it and a long cart moves nothing visible (CLS 0, same in all three builds, no script needed). */
+.cart-page { min-height: 100vh; }
+.cart-layout { --side: 340px; }
+.cart-lines .item { --s: 88px; padding: 16px; }
+.cart-lines .item:last-child { border: 0; }
+.cart-lines .item > a { grid-row: span 2; }
+.cart-line__controls { grid-column: 2 / -1; gap: 12px; }
+.cart-line__total { margin-left: auto; font-weight: 700; }
+.cart-totals h2, .checkout-summary h2 { font-size: 1.25rem; }
+.totals { margin: 0 0 16px; }
+.totals div { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.totals dt { color: var(--muted); }
+.totals dd { margin: 0; font-weight: 600; }
+.totals .totals__total { border: 0; font-size: 1.125rem; }
+.totals__total dt { color: var(--ink); font-weight: 700; }
+.cart-totals__note { min-height: 1.4em; margin-bottom: 16px; }
+.cart-empty { padding: 48px 20px; text-align: center; font-size: 1.125rem; }
+.checkout-layout { --side: 380px; }
+.checkout-summary { min-height: 360px; }
+.summary-lines { margin-bottom: 12px; }
+.summary-lines .item { --s: 56px; align-items: center; padding: 10px 0; font-size: 0.9375rem; }
+
+/* ---- Home ---- */
+.hero { position: relative; height: 480px; margin-top: -24px; overflow: hidden; background: var(--dark); color: #fff; }
+.hero__img, .hero::after { position: absolute; inset: 0; }
+.hero::after { content: ""; background: linear-gradient(#0000000d 25%, #000000a6); }
+.hero__content { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; padding-bottom: 40px; }
+.hero h1 { max-width: 9em; margin-bottom: 12px; font-size: clamp(2.125rem, 1.4rem + 3vw, 3.75rem); }
+.hero p { max-width: 29em; margin-bottom: 20px; font-size: 1.0625rem; }
+.hero .fx { gap: 10px; }
+@media (min-width: 1024px) {
+  .hero { height: 560px; }
+  .hero__content { padding-bottom: 72px; }
+  .hero p { font-size: 1.1875rem; }
+}
+.category-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.category-grid a { position: relative; display: block; overflow: hidden; border-radius: var(--radius); background: var(--dark); color: #fff; }
+.category-grid a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, #0009); }
+.category-grid span { position: absolute; left: 14px; bottom: 10px; z-index: 1; font-weight: 700; font-size: 1.0625rem; }
+@media (min-width: 640px) { .category-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } .category-grid span { left: 18px; bottom: 14px; font-size: 1.25rem; } }
+.usp { align-items: flex-start; gap: 14px; }
+.usp svg { width: 28px; height: 28px; color: var(--accent); }
+.usp strong { display: block; }
+@media (min-width: 800px) { .usps { grid-template-columns: repeat(3, 1fr); padding: 24px 28px; } }
+.signup { padding: 28px 24px; border-radius: var(--radius); background: var(--accent); color: #fff; }
+.signup .input { border: 0; }
+.signup .btn { border: 2px solid; background: none; color: #fff; }
+.signup .btn:hover { background: #fff; color: var(--accent); }
+@media (min-width: 800px) { .signup { grid-template-columns: 1fr 1fr; align-items: center; padding: 36px 40px; } }

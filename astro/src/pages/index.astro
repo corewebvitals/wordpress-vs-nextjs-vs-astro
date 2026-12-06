@@ -1,20 +1,30 @@
 ---
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Newsletter from '../components/Newsletter.astro';
 import PostCard from '../components/PostCard.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { CATEGORY_SIZES, WIDTHS, articles, catalog, categories, featured, img, site, url } from '../lib/content';
-// The hero is 480 px tall on a phone (560 from 1024 px) and the 3:2 photo covers it, so below 720 px wide the
-// photo shows 720 CSS px of width (840 above 1024 px): sizes says so, or a phone would pick a too-small file.
-const HERO_SIZES = '(max-width: 720px) 720px, (min-width: 1024px) and (max-width: 840px) 840px, 100vw';
+// Art direction (2026-12-06): the hero box is 390 x 480 px on a phone, so the 3:2 photo needed 720 CSS px of width
+// to cover it and a 3x phone fetched the 2048w file (428 kB; home LCP 3.2-3.4 s on the slow line). Below 720 px the
+// phone gets a 4:5 crop, at most 768 px wide (about 2x): enough for a photo under text.
 const hero = img(catalog.hero.image.file);
+const heroTall = img(catalog.hero.portrait.file);
+const TALL_WIDTHS = [480, 640, 768];
+const PHONE = '(max-width: 719px)';
+const tall = await getImage({ src: heroTall, format: 'avif', widths: TALL_WIDTHS, sizes: '100vw' });
+const wide = await getImage({ src: hero, format: 'avif', widths: WIDTHS, sizes: '100vw' });
+const wideJpg = await getImage({ src: hero, widths: WIDTHS, sizes: '100vw' });
+const lcp = [
+  { src: heroTall, sizes: '100vw', widths: TALL_WIDTHS, media: PHONE },
+  { src: hero, sizes: '100vw', media: '(min-width: 720px)' },
+];
 const icons = ['truck', 'return', 'chat'] as const;
 ---
-<Base shop lcp={{ src: hero, sizes: HERO_SIZES }}>
+<Base shop lcp={lcp}>
   <section class="hero">
-    <Picture class="hero__img ofc" src={hero} formats={['avif']} widths={WIDTHS} sizes={HERO_SIZES} alt={catalog.hero.image.alt} loading="eager" fetchpriority="high" decoding="async" />
+    <picture><source media={PHONE} type="image/avif" srcset={tall.srcSet.attribute} sizes="100vw"><source type="image/avif" srcset={wide.srcSet.attribute} sizes="100vw"><img class="hero__img ofc" src={wideJpg.src} srcset={wideJpg.srcSet.attribute} sizes="100vw" width={catalog.hero.image.width} height={catalog.hero.image.height} alt={catalog.hero.image.alt} loading="eager" fetchpriority="high" decoding="async"></picture>
     <div class="wrap hero__content">
       <h1>{site.hero.title}</h1>
       <p>{site.hero.text}</p>
