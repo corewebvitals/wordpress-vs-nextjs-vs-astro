@@ -1,0 +1,12 @@
+{"run":0,"build":"nextjs","page":"home","lcp":3364,"cls":0,"inp":64,"fcp":1216,"ttfb":687.3000001907349,"inpTarget":"body>header.site-header>div.fx.site-header__inner.wrap>button.icon-btn.menu-toggle>svg>path","clsTarget":"","lcpTarget":"#main>section.hero>img.hero__img.ofc","errors":[]}
+{"run":0,"build":"astro","page":"home","lcp":3484,"cls":0,"inp":48,"fcp":1232,"ttfb":670.2999992370605,"inpTarget":"html>body>header.site-header>div.fx.site-header__inner.wrap>button.icon-btn.menu-toggle>svg>path","clsTarget":"","lcpTarget":"#main>section.hero>picture>img.hero__img.ofc","errors":[]}
+{"run":0,"build":"wordpress","page":"home","lcp":3232,"cls":0,"inp":48,"fcp":1232,"ttfb":681.4000005722046,"inpTarget":"html>body>header.site-header>div.fx.site-header__inner.wrap>button.icon-btn.menu-toggle>svg>path","clsTarget":"","lcpTarget":"#main>section.hero>img.hero__img.ofc","errors":[]}
+{"run":1,"build":"nextjs","page":"home","lcp":3124,"cls":0,"inp":40,"fcp":2356,"ttfb":654.8000001907349,"inpTarget":"body>header.site-header>div.fx.site-header__inner.wrap>button.icon-btn.menu-toggle>svg>path","clsTarget":"","lcpTarget":"#main>section.hero>img.hero__img.ofc","errors":[]}
+{"run":1,"build":"astro","page":"home","lcp":3492,"cls":0,"inp":64,"fcp":1244,"ttfb":681.6000003814697,"inpTarget":"html>body>header.site-header>div.fx.site-header__inner.wrap>button.icon-btn.menu-toggle>svg>path","clsTarget":"","lcpTarget":"#main>section.hero>picture>img.hero__img.ofc","errors":[]}
+{"run":1,"build":"wordpress","page":"home","lcp":3232,"cls":0,"inp":48,"fcp":1216,"ttfb":676.3999996185303,"inpTarget":"html>body>header.site-header>div.fx.site-header__inner.wrap>button.icon-btn.menu-toggle>svg>path","clsTarget":"","lcpTarget":"#main>section.hero>img.hero__img.ofc","errors":[]}
+
+Real Chrome, 2 runs per page and build (phone, CPU 4x, slow 4G, line: shared). median / p75
+page     build        LCP ms          INP ms        CLS             FCP ms        TTFB ms     errors
+home     wordpress  3232 / 3232     48 / 48         0.000 / 0.000   1224 / 1228     679 / 680       0
+home     nextjs     3244 / 3304     52 / 58         0.000 / 0.000   1786 / 2071     671 / 679       0
+home     astro      3488 / 3490     56 / 60         0.000 / 0.000   1238 / 1241     676 / 679       0

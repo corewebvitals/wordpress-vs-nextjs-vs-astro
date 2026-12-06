@@ -48,7 +48,8 @@ const LINE = process.env.LINE || 'shared';
 const PROXY = process.env.PROXY || '127.0.0.1:8899';
 const launch = () => puppeteer.launch({
   headless: false, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  args: LINE === 'shared' ? [`--proxy-server=http://${PROXY}`] : [],
+  // CHROME_FLAGS adds flags for a variant, e.g. CHROME_FLAGS=--disable-features=Prerender2 (no prerendering)
+  args: [...(LINE === 'shared' ? [`--proxy-server=http://${PROXY}`] : []), ...(process.env.CHROME_FLAGS ? process.env.CHROME_FLAGS.split(' ') : [])],
 });
 const slowNetwork = async (page) => {
   if (LINE === 'shared') return; // the proxy is the network
@@ -78,30 +79,38 @@ async function tap(page, selector) {
 }
 
 const JOURNEYS = {
+  // The shop (since 2026-12-06): what a shopper does on each page type.
   home: async (page) => {
     await wheel(page, 1);
     await wheel(page, -1);
-    await tap(page, '.menu-toggle');
-    await tap(page, '.menu-toggle');
-    await tap(page, '.faq summary');
-    await page.$eval('#email', (el) => el.scrollIntoView({ block: 'center' }));
-    await page.type('#email', 'walker@example.com', { delay: 60 });
-    await tap(page, '.signup button');
+    await tap(page, '[data-menu-open]');
+    await tap(page, '#mobile-menu .overlay__close');
+    await tap(page, '[data-add-to-cart]'); // first featured product without sizes: the mini-cart opens
+    await page.keyboard.press('Escape'); await wait(400);
   },
-  archive: async (page) => {
-    await tap(page, 'button[data-filter="gear"]');
-    await tap(page, 'button[data-filter="all"]');
-    await page.click('input[type="search"]');
-    await page.type('input[type="search"]', 'rain', { delay: 120 });
-    await wait(400);
-  },
-  article: async (page) => {
+  shop: async (page) => {
+    await tap(page, '[data-add-to-cart]');
+    await page.keyboard.press('Escape'); await wait(400);
     await wheel(page, 1);
     await wheel(page, -1);
-    await tap(page, '.menu-toggle');
+  },
+  product: async (page) => {
+    await page.select('#size', await page.$eval('#size option:nth-child(3)', (o) => o.value));
+    await wait(300);
+    await tap(page, '[data-qty-step="1"]');
+    await tap(page, 'form[data-buy-form] button[type="submit"]');
+    await page.keyboard.press('Escape'); await wait(400);
+    await wheel(page, 1);
+    await wheel(page, -1);
+  },
+  post: async (page) => {
+    await wheel(page, 1);
+    await wheel(page, -1);
+    await tap(page, '[data-menu-open]');
+    await tap(page, '#mobile-menu .overlay__close');
   },
 };
-const PATHS = { home: '', archive: 'articles/', article: 'pace-the-climb/' };
+const PATHS = { home: '', shop: 'shop/', product: 'product/ridgeline-mid-boot/', post: 'journal/pace-the-climb/' };
 
 async function visit(shared, build, pageName) {
   const browser = shared || (await launch()); // shared line: a fresh Chrome per visit
@@ -122,10 +131,16 @@ async function visit(shared, build, pageName) {
     await page.waitForFunction(() => performance.now() >= 5000, { polling: 50 });
     await page.tracing.stop();
   }
+  if (process.env.QUICK) {
+    // QUICK=1: the load only. 6 s after load (LCP is final by then on this line), one tap on the menu for INP.
+    await wait(6000);
+    await Promise.race([(async () => { await tap(page, '[data-menu-open]'); await tap(page, '#mobile-menu .overlay__close'); })(), wait(5000)]).catch(() => {});
+  } else {
   // A visitor looks before they scroll: wait until the page is quiet (lazy images in view loaded too), then 1.5 s.
   await page.waitForNetworkIdle({ idleTime: 1000, timeout: 20000 }).catch(() => {});
   await wait(1500);
   await JOURNEYS[pageName](page);
+  }
   await wait(1000);
   // Hide the page, as a visitor leaving does: web-vitals reports its final values on visibilitychange.
   await page.evaluate(() => {
