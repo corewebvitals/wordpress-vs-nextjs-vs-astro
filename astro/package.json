@@ -11,6 +11,7 @@
     "check-links": "node scripts/check-links.mjs"
   },
   "dependencies": {
+    "@astrojs/node": "11.1.15",
     "astro": "7.4.14",
     "sharp": "latest"
   }

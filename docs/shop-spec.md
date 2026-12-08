@@ -91,20 +91,22 @@ same CSS, same images, same behaviour. Differences only where the framework itse
 - **Contact**: store info + form (name, email, message). The form validates and shows a thank-you in place; it sends
   nothing (no mail server in this test).
 
-- **Search** (Arjen, 2026-12-06): `/search/` is a static shell. It reads `q` from the URL, shows skeleton cards (the
-  same size as the real cards, so nothing shifts) and renders the results client-side: products first (name,
-  category, short text, SKU), then journal posts (title, excerpt). Empty state (no query) and a no-results state.
-  The field on the page updates the results as you type (debounced, INP stays good).
+- **Search** (Arjen, 2026-12-06; server rendering 2026-12-07): `/search/?q=` comes with that query's results rendered
+  on the server in every build (WordPress `page-search.php`, with the page cache skipping `?q=`; Next.js a server
+  component in `app/search/page.tsx`; Astro an on-demand route of its Node adapter, `src/pages/search.astro`):
+  products first (name, category, short text, SKU), then journal posts (title, excerpt), with an empty state and a
+  no-results state. The field on the page updates the results as you type (debounced, INP stays good): a typed query
+  goes to the build's search API and renders in the browser (`shared/site.js`; Next.js `components/SearchPage.tsx`,
+  which gives each query its own list so a card that is in both answers isn't moved).
   **One server query per search** (Arjen, 2026-12-06: a cached search index in the browser doesn't generalise to a
   real catalogue): WordPress a REST route with a real database query (`/wp-json/fieldnote/v1/search`, ~34 ms);
-  Next.js a route handler (`/nextjs/api/search`) and Astro a small service (`astro/search-server.mjs`,
-  `/astro/api/search`) that rank the catalogue and wait an artificial delay "that most resembles a real query" (31 ms
+  Next.js a route handler (`/nextjs/api/search`) and Astro an on-demand route (`astro/src/pages/api/search.ts`,
+  `/astro/api/search/`) that rank the catalogue and wait an artificial delay "that most resembles a real query" (31 ms
   + ranking = the WordPress route's time). The same ranking rules and result shape in all three (`shared/site.js`,
-  SEARCH API). Speed, the same in all three: the query is preloaded with the HTML (`Link: <api?q>; rel=preload;
-  as=fetch`; Caddy for WordPress and Astro, proxy.ts for Next.js); `/search/` is one HTML for every query
-  (`No-Vary-Search: params=("q")`, `Cache-Control: no-store` so a stored page and its preload are never reused for
-  another query); focusing the header search prerenders `/search/`, Enter activates it with the query; the first two
-  result images get `fetchpriority="high"`.
+  SEARCH API). Server rendering pays here only because the search answers in tens of milliseconds; with a slower
+  search, render the results in the browser. The empty `/search/` is one shell for every query
+  (`No-Vary-Search: params=("q")`, `Cache-Control: no-store`); focusing the header search prerenders it; the first
+  two result images get `fetchpriority="high"`.
 
 ## Cart (the part that must work)
 

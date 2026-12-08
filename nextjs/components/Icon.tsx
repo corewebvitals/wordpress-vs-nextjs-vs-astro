@@ -1,5 +1,5 @@
 import css from '@/lib/css.json';
-import { base } from '@/lib/content';
+import { base } from '@/lib/base'; // not '@/lib/content': that pulls the whole catalogue into the client bundle
 
 // Every icon comes from one SVG map (shared/icons.svg, served as /nextjs/icons.svg?v=<content hash>) with <use>; the
 // sizes come from the CSS. The same symbols in all three builds.

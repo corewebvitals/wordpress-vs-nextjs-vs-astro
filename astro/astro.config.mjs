@@ -1,10 +1,14 @@
 import { defineConfig, fontProviders } from 'astro/config';
+import node from '@astrojs/node';
 
 export default defineConfig({
   site: process.env.FN_PUBLIC_URL || 'http://localhost:8100',
   base: '/astro',
   trailingSlash: 'always',
-  output: 'static', // every page is an HTML file at build time
+  // Every page is an HTML file at build time, except the two that answer a search: /search/ (with its query's results)
+  // and /api/search, rendered on demand by the Node adapter's server (bin/serve.sh, port 3103). Caddy serves the files.
+  output: 'static',
+  adapter: node({ mode: 'standalone' }),
   // External CSS and deferred JS (Arjen, 2026-12-06: "css external css file and js deferred"; "max stylesheet file is
   // 15kB per file", "smaller stylesheets can be combined"): Base.astro links shared/css/site.css (+ shop.css on
   // shop pages) right after the font preloads, nothing is inlined. The shared script is one external file: Astro

@@ -25,16 +25,19 @@
 //              key is unique per line (local: "<id>|<size>"; store: the Store API item key).
 //
 // SEARCH API
-// The /search/ page renders results client-side from one server query per search, as a real shop does (Arjen,
-// 2026-12-06: no cached search index in the browser, it doesn't scale to a real catalogue). Every build has an
-// endpoint, named in [data-search-page][data-search-api]: WordPress a REST route with a real database query, Next.js
-// a route handler and Astro a small search service, both with an artificial delay as long as the WordPress query.
+// One server query per search, as a real shop does (Arjen, 2026-12-06: no cached search index in the browser, it
+// doesn't scale to a real catalogue). /search/?q=... comes from the server with that query's results in the HTML
+// (every build renders it on the server, in its own way: WordPress in PHP, Next.js a server component, Astro an
+// on-demand route), marked [data-search-results][data-search-query="<q>"]; this script then doesn't ask again. A
+// query typed on the page goes to the build's endpoint, named in [data-search-page][data-search-api] (WordPress a
+// REST route with a real database query, Next.js a route handler, Astro its server, the last two with an artificial
+// delay as long as the WordPress query), and is rendered here. This only pays because the search answers in tens of
+// milliseconds: a slow search would hold the whole page back, and then rendering in the browser is the better choice.
 //
 //   GET <api>?q=<query>  -> { products: SearchProduct[], posts: SearchPost[] }   ranked, products first
-//   The first query of a page load asks for <api> + location.search exactly, so a server that sends
-//   `Link: <api?query>; rel=preload; as=fetch; crossorigin` for /search/?q=... gets its preload used.
-//   /search/ is the same HTML for every query (the server sends `No-Vary-Search: params=("q")`): focusing the header
-//   search prerenders /search/, and the search that follows activates that prerender with its own ?q=.
+//   The empty /search/ is a shell with skeleton cards (the server sends `No-Vary-Search: params=("q")`): focusing the
+//   header search prerenders it, and the search that follows activates that prerender with its own ?q=, which this
+//   script then searches.
 //   SearchProduct = { id, sku, name, url, category, price, regularPrice: number|null, priceDisplay,
 //                     regularPriceDisplay: string|null, inStock: boolean, hasSizes: boolean,
 //                     image: { src, srcset, width, height, alt }, cartImage }
@@ -58,7 +61,7 @@
 //   Forms:    form[data-newsletter-form] > .form-msg; form[data-contact-form] + its next sibling [data-form-done].
 //             Fields: .field > label + .input/.select/.textarea#id + p.field__error#<id>-error
 //   Search:   [data-search-page][data-search-api] > form[data-search-form] input[name=q], [data-search-status],
-//             [data-search-results] (server prints skeleton cards here)
+//             [data-search-results] (server prints the results of ?q=, or skeleton cards)
 // Markup this script renders (Next.js renders the same; helper classes from base.css: .item line item, .ofc, .r,
 // .muted, .sm, .fx, .sb, .wr, .box, .pad, .split, .link-btn):
 //   line item  li.item[data-key] > a(img.ofc.r) + div(a.item__name, p.muted.sm ...) + button.link-btn.muted.sm[data-cart-remove]
@@ -321,8 +324,7 @@ if (searchPage) {
   const results = $('[data-search-results]', searchPage);
   let run = 0;
   const empty = (text) => `<div class="search-empty box muted"><p>${text}</p></div>`;
-  // query: the query string to send (location.search on page load, so a preload of it is used)
-  const runSearch = async (q, query = `?q=${encodeURIComponent(q.trim())}`) => {
+  const runSearch = async (q) => {
     const mine = ++run;
     q = q.trim();
     if (!q) {
@@ -333,7 +335,7 @@ if (searchPage) {
     status.textContent = `Searching for “${q}”…`;
     let found;
     try {
-      found = await search(query);
+      found = await search(`?q=${encodeURIComponent(q)}`);
     } catch {
       if (mine === run) status.textContent = 'Search is not available right now. Please try again.';
       return;
@@ -353,7 +355,11 @@ if (searchPage) {
   const start = () => {
     const q = new URLSearchParams(location.search).get('q') || '';
     input.value = q;
-    runSearch(q, location.search);
+    // the server rendered this query's results already (once: a page restored from the bfcache searches again)
+    const rendered = results.dataset.searchQuery;
+    delete results.dataset.searchQuery;
+    if (rendered !== undefined && rendered === q.trim()) return;
+    runSearch(q);
   };
   // A prerendered /search/ has no query yet: it gets one when the visitor's search activates it
   if (document.prerendering) document.addEventListener('prerenderingchange', start, { once: true });

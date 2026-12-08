@@ -67,3 +67,15 @@ export function search(q: string) {
   if (!terms.length) return { products: [], posts: [] };
   return { products: rank(productIndex, terms), posts: rank(postIndex, terms) };
 }
+
+// The time a search takes on top of the ranking, so it costs what the WordPress build's database query costs: this
+// shop's catalogue fits in memory, a real one doesn't. The API and the server-rendered search page wait the same.
+const delayMs = () => {
+  const ms = Number(process.env.SEARCH_DELAY_MS);
+  return process.env.SEARCH_DELAY_MS && ms >= 0 ? ms : 31; // 31 ms + ranking = the 34 ms of the WordPress route for "boot" (median, 2026-12-06)
+};
+export async function searchSlow(q: string) {
+  const found = search(q);
+  await new Promise((resolve) => setTimeout(resolve, delayMs()));
+  return found;
+}

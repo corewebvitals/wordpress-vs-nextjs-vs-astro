@@ -1,35 +1,97 @@
 ---
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { base, url } from '../lib/content';
-// A static shell, the same for every query: the results come from the search API, one query per search
-// (astro/search-server.mjs; WordPress: a REST route with a database query).
-// The skeleton cards have the same size as real cards, so nothing moves when the results arrive.
+import { CARD_SIZES, POST_CARD_SIZES, base, url } from '../lib/content';
+import { search } from '../lib/search';
+// /search/?q=...: rendered on demand by the Astro server (the Node adapter; every other page is a static file), so the
+// results of the page's own query are in the HTML, with the same markup site.js renders, and the first row's images
+// load with it, without waiting for a script. Later queries, typed on the page, go to the search API (api/search.ts)
+// and render in the browser (site.js). Without a query, or prerendered (the header search prerenders /search/, which
+// gets its query on activation), the page is the shell with skeleton cards, the same size as real cards.
+export const prerender = false;
+const q = (Astro.url.searchParams.get('q') || '').trim();
+const found = q ? await search(q) : null;
+const n = found ? found.products.length + found.posts.length : 0;
+const status = !found ? '' : n ? `${n} ${n === 1 ? 'result' : 'results'} for “${q}”` : `No results for “${q}”`;
 ---
 <Base title="Search" description="Search the Fieldnote shop and journal.">
-  <div class="wrap" data-search-page data-search-api={`${base}api/search`}>
+  <div class="wrap" data-search-page data-search-api={`${base}api/search/`}>
     <Breadcrumbs items={[{ name: 'Home', href: url.home }, { name: 'Search' }]} />
     <header class="page-head g gs"><h1>Search</h1></header>
     <form class="fx search-form" role="search" action={url.search} method="get" data-search-form>
       <label class="sr" for="search-q">Search products and journal</label>
-      <input class="input" id="search-q" type="search" name="q" placeholder="Boots, compass, rain…" autocomplete="off">
+      <input class="input" id="search-q" type="search" name="q" placeholder="Boots, compass, rain…" autocomplete="off" value={q || undefined}>
       <button class="btn btn--primary" type="submit">Search</button>
     </form>
-    <p class="search-status muted" data-search-status role="status" aria-live="polite"></p>
-    <div class="search-results g" data-search-results>
-      <div aria-hidden="true">
-        <ul class="product-grid product-grid--4">
-          {Array.from({ length: 8 }, () => (
-            <li class="product-card product-card--skeleton">
-              <div class="product-card__media box ar1 skeleton"></div>
-              <p class="product-card__cat skeleton"></p>
-              <h3 class="skeleton"></h3>
-              <p class="price skeleton"></p>
-              <span class="btn btn--small skeleton"></span>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <p class="search-status muted" data-search-status role="status" aria-live="polite">{status}</p>
+    <div class="search-results g" data-search-results data-search-query={found ? q : undefined}>
+      {!found ? (
+        <div aria-hidden="true">
+          <ul class="product-grid product-grid--4">
+            {Array.from({ length: 8 }, () => (
+              <li class="product-card product-card--skeleton">
+                <div class="product-card__media box ar1 skeleton"></div>
+                <p class="product-card__cat skeleton"></p>
+                <h3 class="skeleton"></h3>
+                <p class="price skeleton"></p>
+                <span class="btn btn--small skeleton"></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : !n ? (
+        <div class="search-empty box muted"><p>Nothing matches “{q}”. Try a shorter word, or browse the shop by category.</p></div>
+      ) : (
+        <Fragment>
+          {found.products.length > 0 && (
+            <div>
+              <h2>Products ({found.products.length})</h2>
+              <ul class="product-grid product-grid--4">
+                {found.products.map((p, i) => (
+                  <li class="product-card">
+                    <a href={p.url}>
+                      <div class="product-card__media box ar1">
+                        <img class="ofc" src={p.image.src} srcset={p.image.srcset} sizes={CARD_SIZES} alt={p.image.alt} width={p.image.width} height={p.image.height} fetchpriority={i < 2 ? 'high' : undefined} decoding="async">
+                        {!p.inStock ? <span class="badge">Out of stock</span> : p.regularPrice ? <span class="badge badge--sale">Sale</span> : null}
+                      </div>
+                      <p class="product-card__cat up muted">{p.category}</p>
+                      <h3>{p.name}</h3>
+                    </a>
+                    <p class="price">{p.regularPrice ? <Fragment><del>{p.regularPriceDisplay}</del> <ins>{p.priceDisplay}</ins></Fragment> : p.priceDisplay}</p>
+                    {!p.inStock ? (
+                      <a class="btn btn--secondary btn--small" href={p.url}>View product</a>
+                    ) : p.hasSizes ? (
+                      <a class="btn btn--secondary btn--small" href={p.url}>Choose size</a>
+                    ) : (
+                      <button class="btn btn--primary btn--small" type="button" data-add-to-cart data-id={p.id} data-sku={p.sku} data-name={p.name} data-price={p.price} data-url={p.url} data-image={p.cartImage}>Add to cart</button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {found.posts.length > 0 && (
+            <div>
+              <h2>From the journal ({found.posts.length})</h2>
+              <ul class="post-grid post-grid--3">
+                {found.posts.map((a) => (
+                  <li class="post-card">
+                    <a class="box" href={a.url}>
+                      <img class="ofc ar32" src={a.image.src} srcset={a.image.srcset} sizes={POST_CARD_SIZES} alt={a.image.alt} width={a.image.width} height={a.image.height} loading="lazy" decoding="async">
+                      <div class="g post-card__body">
+                        <p class="up accent">{a.category}</p>
+                        <h3>{a.title}</h3>
+                        <p class="muted">{a.excerpt}</p>
+                        <p class="muted sm"><time datetime={a.date}>{a.dateDisplay}</time> · {a.readingTime} min read</p>
+                      </div>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </Fragment>
+      )}
     </div>
   </div>
 </Base>

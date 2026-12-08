@@ -37,6 +37,7 @@ define('WP_SITEURL', '$FN_PUBLIC_URL/wordpress');
 define('WP_ENVIRONMENT_TYPE', 'production');
 define('WP_DEBUG', false);
 define('AUTOMATIC_UPDATER_DISABLED', true);
+define('DISABLE_WP_CRON', true); // cron runs from bin/serve.sh, not on a visitor's request
 PHP
 
 PASS=$(openssl rand -hex 16)
@@ -109,16 +110,16 @@ else
   # The theme is built right, so the plugin only does what a theme can't: the page cache (served by its
   # advanced-cache dropin) and the speculation rules, set to "Custom", prerender, eager. The plugin already leaves out
   # WooCommerce's cart and checkout; the search page is excluded too (site.js prerenders /search/ itself when the
-  # header search gets focus). The page cache keeps one copy of /search/: ?q= is a parameter it doesn't know, so
-  # /search/?q=... is served from that copy (the HTML is the same for every query) and never written as a page of its
-  # own; on such a hit WordPress doesn't run, so the preload of the query comes from Caddy (server/Caddyfile), not the
-  # theme. Every front-end optimisation is off: the theme orders the head, links its CSS, defers
+  # header search gets focus). /search/?q=... bypasses the page cache (cwv_query_bypass "q"): the theme renders that
+  # query's results in the page, so every search runs WordPress, as a search does; the empty /search/ is cached.
+  # Every front-end optimisation is off: the theme orders the head, links its CSS, defers
   # its one script and sets lazy/eager/fetchpriority itself. Then the page cache is cleared.
   wp eval '$s = get_option("wpcwv_settings");
     $s["cwv_combine_css"] = 0; // an int since plugin 8 (0 off, 1 smart bundles): false would read as the default, on
     foreach (["cwv_combine_inline_css","cwv_lazy_load_images","cwv_lazy_load_bg_images","cwv_async_render_images","cwv_img_width_height","cwv_lcp_auto","cwv_defer_scripts","cwv_footer_scripts","cwv_delay_analytics","cwv_bfcache","cwv_page_minify","cwv_page_remove_dns_prefetch","cwv_page_remove_preconnect","cwv_page_remove_prefetch","cwv_page_remove_preload","cwv_lazy_load_iframes","cwv_video_facades","cwv_text_rendering","cwv_lazy_load_icons"] as $k) { $s[$k] = false; }
     $s["cwv_speculation"] = 3; $s["cwv_speculation_mode"] = 2; $s["cwv_speculation_eagerness"] = 3;
     $s["cwv_speculation_exclude"] = "/search/*";
+    $s["cwv_query_bypass"] = "q";
     update_option("wpcwv_settings", $s); do_action("switch_theme");'
 fi
 echo "WordPress ready: $FN_PUBLIC_URL/wordpress/ (admin password in wordpress/.admin-password)"

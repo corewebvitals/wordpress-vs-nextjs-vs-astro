@@ -36,11 +36,7 @@ export function proxy(request: NextRequest) {
   }
   const { pathname } = request.nextUrl;
   const response = NextResponse.next();
-  let link = shopPage.test(pathname) ? LINK.shop : LINK.plain;
-  // /search/?q=...: the page's first query, which the search page asks for as <api> + location.search exactly, so
-  // the results are on their way while the HTML and the scripts load. The HTML itself stays the same for every query.
-  // The query string as the browser sent it (next.config skipProxyUrlNormalize: Next's own copy turns %20 into +).
-  if (pathname === '/search/' && raw.search) link += `, <${BASE}/api/search${raw.search}>; rel=preload; as=fetch; crossorigin`;
+  const link = shopPage.test(pathname) ? LINK.shop : LINK.plain;
   response.headers.set('Link', link);
   return response;
 }

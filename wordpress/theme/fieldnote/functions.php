@@ -411,3 +411,29 @@ function fn_search_post(WP_Post $p): array {
 		'image'       => fn_image_data((int) get_post_thumbnail_id($p), [400, 640, 768]),
 	];
 }
+
+// ---- Search results in the page: the markup of site.js's productCard and postCard, from the same item arrays ---------
+function fn_search_product_card(array $p, bool $first): void {
+	$url   = esc_url($p['url']);
+	$badge = !$p['inStock'] ? '<span class="badge">Out of stock</span>' : ($p['regularPrice'] ? '<span class="badge badge--sale">Sale</span>' : '');
+	$price = $p['regularPrice'] ? '<del>' . esc_html($p['regularPriceDisplay']) . '</del> <ins>' . esc_html($p['priceDisplay']) . '</ins>' : esc_html($p['priceDisplay']);
+	if (!$p['inStock']) {
+		$action = '<a class="btn btn--secondary btn--small" href="' . $url . '">View product</a>';
+	} elseif ($p['hasSizes']) {
+		$action = '<a class="btn btn--secondary btn--small" href="' . $url . '">Choose size</a>';
+	} else {
+		$action = sprintf('<button class="btn btn--primary btn--small" type="button" data-add-to-cart data-id="%s" data-sku="%s" data-name="%s" data-price="%s" data-url="%s" data-image="%s">Add to cart</button>',
+			esc_attr($p['id']), esc_attr($p['sku']), esc_attr($p['name']), esc_attr($p['price']), esc_attr($p['url']), esc_attr($p['cartImage']));
+	}
+	$img = $p['image'];
+	printf('<li class="product-card"><a href="%s"><div class="product-card__media box ar1"><img class="ofc" src="%s" srcset="%s" sizes="(min-width: 1240px) 280px, (min-width: 1024px) 22vw, (min-width: 640px) calc(33vw - 27px), calc(50vw - 26px)" alt="%s" width="%s" height="%s"%s decoding="async">%s</div><p class="product-card__cat up muted">%s</p><h3>%s</h3></a><p class="price">%s</p>%s</li>',
+		$url, esc_url($img['src']), esc_attr($img['srcset']), esc_attr($img['alt']), esc_attr($img['width']), esc_attr($img['height']),
+		$first ? ' fetchpriority="high"' : '', $badge, esc_html($p['category']), esc_html($p['name']), $price, $action);
+}
+
+function fn_search_post_card(array $a): void {
+	$img = $a['image'];
+	printf('<li class="post-card"><a class="box" href="%s"><img class="ofc ar32" src="%s" srcset="%s" sizes="(min-width: 1240px) 387px, (min-width: 1024px) 31vw, (min-width: 640px) calc(50vw - 30px), calc(100vw - 40px)" alt="%s" width="%s" height="%s" loading="lazy" decoding="async"><div class="g post-card__body"><p class="up accent">%s</p><h3>%s</h3><p class="muted">%s</p><p class="muted sm"><time datetime="%s">%s</time> · %d min read</p></div></a></li>',
+		esc_url($a['url']), esc_url($img['src']), esc_attr($img['srcset']), esc_attr($img['alt']), esc_attr($img['width']), esc_attr($img['height']),
+		esc_html($a['category']), esc_html($a['title']), esc_html($a['excerpt']), esc_attr($a['date']), esc_html($a['dateDisplay']), $a['readingTime']);
+}

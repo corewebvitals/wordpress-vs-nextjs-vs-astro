@@ -19,7 +19,8 @@ export const categories: Category[] = catalogJson.categories;
 export const pages: Page[] = pagesJson;
 export const credits = creditsJson;
 
-export const base = '/nextjs/'; // next.config basePath + trailing slash
+import { base } from './base';
+export { base };
 export const url = {
   home: base,
   shop: (page = 1) => (page > 1 ? `${base}shop/page/${page}/` : `${base}shop/`),

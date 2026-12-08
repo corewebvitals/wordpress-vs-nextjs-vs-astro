@@ -38,3 +38,6 @@ astro/src/fonts/
 astro/src/lib/*.json
 astro/src/images/
 content/images/
+
+# build state
+nextjs/tsconfig.tsbuildinfo

@@ -32,7 +32,10 @@ const BUILDS = ['wordpress', 'nextjs', 'astro'].filter((b) => !onlyBuild || b ==
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const webVitals = readFileSync(new URL('../node_modules/web-vitals/dist/web-vitals.iife.js', import.meta.url), 'utf8');
 
-const PROXIES = { fast4g: '127.0.0.1:8898', slow4g: '127.0.0.1:8899' };
+// KERNEL_LINE=1: slow 4G is shaped in the macOS kernel (bench/kernel-line.sh), so the server or CDN sees the slow link;
+// Chrome then goes direct, without QUIC (dummynet shapes UDP too, but HTTP/2 keeps the runs comparable).
+const KERNEL = !!process.env.KERNEL_LINE;
+const PROXIES = KERNEL ? { fast4g: '127.0.0.1:8898' } : { fast4g: '127.0.0.1:8898', slow4g: '127.0.0.1:8899' };
 const PROFILES = {
   desktop: { viewport: { width: 1440, height: 900, deviceScaleFactor: 1, isMobile: false, hasTouch: false }, cpu: 1 },
   fast4g: { viewport: { width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: false }, cpu: 4 },
@@ -119,7 +122,7 @@ async function bundle(profileName, build, name) {
   const proxy = PROXIES[profileName];
   const browser = await puppeteer.launch({
     headless: false, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    args: proxy ? [`--proxy-server=http://${proxy}`] : [],
+    args: proxy ? [`--proxy-server=http://${proxy}`] : KERNEL && profileName === 'slow4g' ? ['--disable-quic'] : [],
   });
   const out = [];
   const url = (p) => `${base}/${build}/${p}`;

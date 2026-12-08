@@ -1,4 +1,5 @@
-// The static search index the Astro (and Next.js) search page fetches: every product and post, card-size images.
+// The catalogue the Astro server searches (src/lib/search.ts): every product and post, card-size images, written with
+// the static pages so its image URLs are the built files.
 import type { APIRoute } from 'astro';
 import { getImage } from 'astro:assets';
 import { CARD_SIZES, POST_CARD_SIZES, articles, cartImage, imageOf, img, products, url } from '../lib/content';

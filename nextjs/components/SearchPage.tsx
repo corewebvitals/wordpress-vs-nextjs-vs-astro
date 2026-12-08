@@ -1,10 +1,11 @@
 'use client';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
 import { safeUrl } from '@/lib/store';
 import { AddToCart } from './AddToCart';
 
-// The /search/ page: a static shell with skeleton cards (the same HTML for every query); the results come from one
-// server query per search (app/api/search) and are rendered here with the same markup and rules as shared/site.js.
+// The /search/ page. The page's own query comes rendered from the server (app/search/page.tsx, prop initial); a
+// query typed here goes to the search API (app/api/search) and is rendered here, with the same markup and rules as
+// shared/site.js. Without a query, or prerendered, the page starts as skeleton cards.
 type Img = { src: string; srcset: string; width: number; height: number; alt: string };
 type SearchProduct = {
   id: number; sku: string; name: string; url: string; category: string; short: string; price: number;
@@ -14,6 +15,7 @@ type SearchProduct = {
 type SearchPost = { title: string; url: string; category: string; excerpt: string; dateDisplay: string; date: string; readingTime: number; image: Img };
 type Results = { products: SearchProduct[]; posts: SearchPost[] };
 type Found = { q: string; products: SearchProduct[]; posts: SearchPost[] } | { q: string; error: true } | { q: ''; empty: true };
+export type InitialResults = { q: string } & Results;
 
 const API = '/nextjs/api/search'; // next.config basePath + app/api/search
 const CARD_SIZES = '(min-width: 1240px) 280px, (min-width: 1024px) 22vw, (min-width: 640px) calc(33vw - 27px), calc(50vw - 26px)';
@@ -25,15 +27,6 @@ const get = async (query: string): Promise<Results> => {
   return res.json();
 };
 const prerendering = () => (document as Document & { prerendering?: boolean }).prerendering === true;
-
-// The first query starts when this module is evaluated, not after hydration: the request goes out as early as the
-// script allows, and it is <api> + location.search exactly, the URL proxy.ts preloads, so the preload is used.
-// A prerendered page has no query yet (it gets one on activation) and asks nothing here.
-let early: { query: string; results: Promise<Results> } | undefined;
-if (typeof window !== 'undefined' && !prerendering() && new URLSearchParams(location.search).get('q')?.trim()) {
-  early = { query: location.search, results: get(location.search) };
-  early.results.catch(() => {}); // the search reports a failure when it reads this; not an unhandled rejection
-}
 
 // The first row of results holds the LCP image: those load first
 function ProductResult({ p, first }: { p: SearchProduct; first: boolean }) {
@@ -101,18 +94,17 @@ const Skeleton = () => (
   </div>
 );
 
-export function SearchPage({ searchUrl, children }: { searchUrl: string; children: React.ReactNode }) {
-  const [status, setStatus] = useState('');
-  const [found, setFound] = useState<Found | null>(null); // null: the skeleton (server HTML, before the first search)
+const statusFor = (q: string, n: number) => (n ? `${n} ${n === 1 ? 'result' : 'results'} for “${q}”` : `No results for “${q}”`);
+
+export function SearchPage({ searchUrl, initial, children }: { searchUrl: string; initial: InitialResults | null; children: React.ReactNode }) {
+  const [status, setStatus] = useState(initial ? statusFor(initial.q, initial.products.length + initial.posts.length) : '');
+  const [found, setFound] = useState<Found | null>(initial); // null: the skeleton (no query yet, or prerendered)
   const input = useRef<HTMLInputElement>(null);
   const run = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  // query: the query string to send (location.search on page load, so a preload of it is used)
-  async function runSearch(raw: string, query = `?q=${encodeURIComponent(raw.trim())}`) {
+  async function runSearch(raw: string) {
     const mine = ++run.current;
-    const pending = early?.query === query ? early.results : undefined;
-    early = undefined;
     const q = raw.trim();
     if (!q) {
       setStatus('');
@@ -122,14 +114,14 @@ export function SearchPage({ searchUrl, children }: { searchUrl: string; childre
     setStatus(`Searching for “${q}”…`);
     let result;
     try {
-      result = await (pending || get(query));
+      result = await get(`?q=${encodeURIComponent(q)}`);
     } catch {
       if (mine === run.current) setStatus('Search is not available right now. Please try again.');
       return;
     }
     if (mine !== run.current) return; // a newer query is on its way
     const n = result.products.length + result.posts.length;
-    setStatus(n ? `${n} ${n === 1 ? 'result' : 'results'} for “${q}”` : `No results for “${q}”`);
+    setStatus(statusFor(q, n));
     setFound({ q, ...result });
   }
   const setUrl = (q: string) => history.replaceState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname);
@@ -138,15 +130,17 @@ export function SearchPage({ searchUrl, children }: { searchUrl: string; childre
     const start = () => {
       const q = new URLSearchParams(location.search).get('q') || '';
       if (input.current) input.current.value = q;
-      runSearch(q, location.search);
+      runSearch(q);
     };
     // A prerendered /search/ has no query yet: it gets one when the visitor's search activates it
-    if (prerendering()) document.addEventListener('prerenderingchange', start, { once: true });
-    else start();
+    // A query the server rendered already needs no search; a prerender gets its query on activation
+    const ask = () => (!initial || initial.q !== (new URLSearchParams(location.search).get('q') || '').trim()) && start();
+    if (prerendering()) document.addEventListener('prerenderingchange', ask, { once: true });
+    else ask();
     const onShow = (event: PageTransitionEvent) => event.persisted && start();
     addEventListener('pageshow', onShow);
     return () => {
-      document.removeEventListener('prerenderingchange', start);
+      document.removeEventListener('prerenderingchange', ask);
       removeEventListener('pageshow', onShow);
       clearTimeout(timer.current);
     };
@@ -202,6 +196,7 @@ export function SearchPage({ searchUrl, children }: { searchUrl: string; childre
           name="q"
           placeholder="Boots, compass, rain…"
           autoComplete="off"
+          defaultValue={initial?.q}
           ref={input}
           onInput={() => {
             clearTimeout(timer.current);
@@ -215,7 +210,11 @@ export function SearchPage({ searchUrl, children }: { searchUrl: string; childre
         <button className="btn btn--primary" type="submit">Search</button>
       </form>
       <p className="search-status muted" data-search-status="" role="status" aria-live="polite">{status}</p>
-      <div className="search-results g" data-search-results="">{results}</div>
+      {/* A new query gets a new list, as site.js replaces the results' HTML: React would otherwise keep a card that is in
+          both answers and move it, which Chrome counts as a layout shift */}
+      <div className="search-results g" data-search-results="">
+        <Fragment key={found ? found.q : ''}>{results}</Fragment>
+      </div>
     </div>
   );
 }
