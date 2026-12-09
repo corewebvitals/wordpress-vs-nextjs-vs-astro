@@ -60,8 +60,8 @@ remove_filter('the_content', 'convert_smilies', 20);
 add_filter('wp_img_tag_add_auto_sizes', '__return_false'); // we always pass real sizes
 
 // ---- Front end: nothing from WordPress core, blocks or WooCommerce -----------------------------------------------------
-// The theme prints its own CSS and its one script inline; every style and script anyone else enqueues for the front end
-// is taken out (wc-cart-fragments, woocommerce-general/-layout/-smallscreen, wc-blocks-*, wc-order-attribution,
+// The theme enqueues its own two stylesheets and its one deferred script; every style and script anyone else enqueues for
+// the front end is taken out (wc-cart-fragments, woocommerce-general/-layout/-smallscreen, wc-blocks-*, wc-order-attribution,
 // sourcebuster, wp-block-library, classic-theme-styles, global-styles, core-block-supports ...).
 function fn_dequeue_all(): void {
 	if (is_admin()) {
@@ -99,7 +99,9 @@ add_action('init', function () {
 	remove_action('wp_head', 'wp_oembed_add_discovery_links');
 	remove_action('wp_head', 'feed_links', 2);
 	remove_action('wp_head', 'feed_links_extra', 3);
+	// The canonical stays, printed after the title and the description so the head order above doesn't change.
 	remove_action('wp_head', 'rel_canonical');
+	add_action('wp_head', 'rel_canonical', 11);
 	remove_action('wp_head', 'rest_output_link_wp_head');
 	remove_action('wp_head', 'wp_resource_hints', 2);
 });
@@ -169,7 +171,9 @@ add_action('wp_head', function () {
 	printf('<meta name="description" content="%s">' . "\n", esc_attr(fn_description()));
 }, 9);
 add_action('init', fn() => remove_action('wp_head', '_wp_render_title_tag', 1));
-remove_action('wp_head', 'wp_robots', 1); // nothing to say to robots that the defaults don't
+// The robots meta stays (WordPress adds max-image-preview:large), printed after the title and the description.
+remove_action('wp_head', 'wp_robots', 1);
+add_action('wp_head', 'wp_robots', 11);
 
 /** The web fonts (shared/fonts): family => [file, weight range]. Preloaded on every page. */
 const FN_FONTS = [

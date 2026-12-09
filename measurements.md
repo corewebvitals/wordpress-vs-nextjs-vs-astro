@@ -1,5 +1,9 @@
 # Measurements: how they were made and what could skew them
 
+> **Earlier round.** This file describes the first measurement round of 5 December 2026 (a magazine, inline CSS and JS,
+> no font preload, Tailscale Funnel). The shop as it is now, behind Cloudflare, and how its final numbers were
+> measured are in the [README](README.md) ("How it was measured" and the table of result files).
+
 Measured 5 December 2026 on a Mac mini (Apple M4), Chrome 158.0.8127.108, Puppeteer 24.37, Lighthouse 13.7. Every
 browser test runs in a visible Chrome window (not headless), one test at a time, builds in random order per round.
 Raw output per test in [bench/raw](bench/raw) (logs) and [bench/results](bench/results) (JSON, one row per run).
