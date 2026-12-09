@@ -242,7 +242,7 @@ function fn_price(WC_Product $p, string $class = ''): void {
 }
 
 // ---- Shared parts ----------------------------------------------------------------------------------------------------
-/** Inline SVG icons (stroke, 24x24). The same paths in all three builds. */
+/** SVG icons from the one sprite (icons.svg, <use>), stroke, 24x24. The same paths in all three builds. */
 function fn_icon(string $name, int $width = 24, int $height = 24, ?string $label = null): string {
 	$a11y = $label === null ? 'aria-hidden="true"' : sprintf('role="img" aria-label="%s"', esc_attr($label));
 	return sprintf('<svg width="%d" height="%d" %s><use href="%s#%s"></use></svg>', $width, $height, $a11y, esc_url(fn_sprite()), esc_attr($name));
