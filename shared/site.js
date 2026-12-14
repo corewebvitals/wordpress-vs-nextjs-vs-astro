@@ -17,9 +17,16 @@
 //   adapter.update(key, qty)       -> Promise<Cart> qty 0 removes the line
 //   adapter.remove(key)            -> Promise<Cart>
 //   adapter.clear()                -> Promise<Cart> (the demo checkout empties the cart)
+//   adapter.checkout(fields)       -> Promise<{ redirect }> optional: places a real order (the WordPress theme on
+//                                                    another shop); the checkout form's fields by name. Without it the
+//                                                    checkout is the demo.
 //
-//   Cart     = { items: CartItem[], count: number, subtotal: number, shipping?: number, total?: number }
-//              money in integer cents (EUR). Without shipping/total the UI computes them: free from €75, else €4.95.
+//   Cart     = { items: CartItem[], count: number, subtotal: number,
+//                shipping?: number | null, tax?: number, taxIncluded?: boolean, total?: number, currency?: Currency }
+//              money in integer cents (EUR). Without total the UI computes shipping and total: free from €75, else
+//              €4.95. With total (the WordPress theme on another shop) they are the shop's: shipping null = not known
+//              yet, tax shown when there is any (taxIncluded: the prices include it), and
+//              currency = { prefix, suffix, decimals, decimal, thousand }.
 //   CartItem = { key: string, id: number, sku: string, name: string, url: string, image: string,
 //                size: string | null, price: number, qty: number }
 //              key is unique per line (local: "<id>|<size>"; store: the Store API item key).
@@ -82,7 +89,12 @@ const yieldToMain = () =>
 
 const FREE_SHIPPING_FROM = 7500; // the same numbers as catalog.json "shipping"
 const SHIPPING_COST = 495;
-const money = (cents) => `€${(cents / 100).toFixed(2)}`;
+let currency = null; // the shop's money format, from the last cart that had one (only the WordPress theme on another shop)
+const money = (cents) => {
+  if (!currency) return `€${(cents / 100).toFixed(2)}`;
+  const [whole, part] = (cents / 100).toFixed(currency.decimals).split('.');
+  return `${cents < 0 ? '-' : ''}${currency.prefix}${whole.replace('-', '').replace(/\B(?=(\d{3})+(?!\d))/g, currency.thousand)}${part ? currency.decimal + part : ''}${currency.suffix}`;
+};
 const esc = (value) =>
   String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const safeUrl = (url) => (/^(\/(?!\/)|https?:\/\/)/.test(String(url)) ? esc(url) : '#'); // never javascript: from storage
@@ -141,14 +153,16 @@ const cart = globalThis.fieldnoteCartAdapter || localCart;
 
 const totalsOf = (c) => {
   const subtotal = c?.subtotal || 0;
+  if (c && 'total' in c) return { subtotal, shipping: c.shipping ?? null, tax: c.tax || 0, taxIncluded: !!c.taxIncluded, total: c.total };
   const shipping = c?.shipping ?? (!c?.count || subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING_COST);
   return { subtotal, shipping, total: c?.total ?? subtotal + shipping };
 };
 const shippingNote = (c) => {
-  if (!c?.count) return '';
+  if (!c?.count || 'total' in c) return '';
   const left = FREE_SHIPPING_FROM - c.subtotal;
   return left > 0 ? `Add ${money(left)} more for free shipping.` : 'Your order ships free.';
 };
+const shippingText = (t) => (t.shipping === null ? 'Calculated at checkout' : t.shipping ? money(t.shipping) : 'Free');
 const lineMeta = (i) => [i.size ? `Size ${esc(i.size)}` : '', `${i.qty} × ${money(i.price)}`].filter(Boolean).join(' · ');
 
 // ---- Header badge --------------------------------------------------------------------------------------------
@@ -216,7 +230,7 @@ async function renderCartPage(c) {
   const t = totalsOf(c);
   const line = (i) =>
     `<li class="item" data-key="${esc(i.key)}"><a href="${safeUrl(i.url)}" tabindex="-1"><img class="ofc r" src="${safeUrl(i.image)}" alt="" width="88" height="88"></a><div><a class="item__name" href="${safeUrl(i.url)}">${esc(i.name)}</a>${i.size ? `<p class="muted sm">Size ${esc(i.size)}</p>` : ''}<p class="muted sm">${money(i.price)} each</p></div><div class="fx wr cart-line__controls"><div class="qty qty--small"><button type="button" data-cart-qty="-1" aria-label="One less ${esc(i.name)}">−</button><span class="qty__value" aria-label="Quantity">${i.qty}</span><button type="button" data-cart-qty="1" aria-label="One more ${esc(i.name)}">+</button></div><button class="link-btn muted sm" type="button" data-cart-remove aria-label="Remove ${esc(i.name)}">Remove</button><p class="cart-line__total">${money(i.price * i.qty)}</p></div></li>`;
-  const totals = `<aside class="cart-totals box pad" aria-label="Order total"><h2>Order total</h2><dl class="totals"><div class="fx sb"><dt>Subtotal</dt><dd>${money(t.subtotal)}</dd></div><div class="fx sb"><dt>Shipping</dt><dd>${t.shipping ? money(t.shipping) : 'Free'}</dd></div><div class="fx sb totals__total"><dt>Total</dt><dd>${money(t.total)}</dd></div></dl><p class="cart-totals__note muted sm">${shippingNote(c)}</p><a class="btn btn--primary btn--block" href="${safeUrl(cartPage.dataset.checkoutUrl)}">Proceed to checkout</a></aside>`;
+  const totals = `<aside class="cart-totals box pad" aria-label="Order total"><h2>Order total</h2><dl class="totals"><div class="fx sb"><dt>Subtotal</dt><dd>${money(t.subtotal)}</dd></div><div class="fx sb"><dt>Shipping</dt><dd>${shippingText(t)}</dd></div>${t.tax ? `<div class="fx sb"><dt>${t.taxIncluded ? 'Including tax' : 'Tax'}</dt><dd>${money(t.tax)}</dd></div>` : ''}<div class="fx sb totals__total"><dt>Total</dt><dd>${money(t.total)}</dd></div></dl><p class="cart-totals__note muted sm">${shippingNote(c)}</p><a class="btn btn--primary btn--block" href="${safeUrl(cartPage.dataset.checkoutUrl)}">Proceed to checkout</a></aside>`;
   // The first 20 lines and the totals in one go (that is every cart in practice); the rest after a yield each.
   cartPage.innerHTML = `<div class="split cart-layout"><ul class="cart-lines box">${items.slice(0, 20).map(line).join('')}</ul>${totals}</div>`;
   const list = $('.cart-lines', cartPage);
@@ -239,12 +253,13 @@ function renderSummary(c) {
         .map(
           (i) => `<li class="item"><img class="ofc r" src="${safeUrl(i.image)}" alt="" width="56" height="56"><div>${esc(i.name)}<p class="muted sm">${lineMeta(i)}</p></div><strong>${money(i.price * i.qty)}</strong></li>`,
         )
-        .join('')}</ul><dl class="totals"><div class="fx sb"><dt>Subtotal</dt><dd>${money(t.subtotal)}</dd></div><div class="fx sb"><dt>Shipping</dt><dd>${t.shipping ? money(t.shipping) : 'Free'}</dd></div><div class="fx sb totals__total"><dt>Total</dt><dd>${money(t.total)}</dd></div></dl>`
+        .join('')}</ul><dl class="totals"><div class="fx sb"><dt>Subtotal</dt><dd>${money(t.subtotal)}</dd></div><div class="fx sb"><dt>Shipping</dt><dd>${shippingText(t)}</dd></div>${t.tax ? `<div class="fx sb"><dt>${t.taxIncluded ? 'Including tax' : 'Tax'}</dt><dd>${money(t.tax)}</dd></div>` : ''}<div class="fx sb totals__total"><dt>Total</dt><dd>${money(t.total)}</dd></div></dl>`
     : `<p>Your cart is empty. <a href="${safeUrl(box.dataset.shopUrl)}">Go to the shop</a>.</p>`;
 }
 
 // ---- One place that shows a cart everywhere --------------------------------------------------------------------
 function show(c) {
+  if (c?.currency) currency = c.currency;
   setBadge(c);
   if (drawer?.classList.contains('is-open') || drawer?.dataset.rendered) renderMini(c);
   renderCartPage(c);
@@ -520,6 +535,19 @@ document.addEventListener('submit', async (event) => {
     const current = await cart.load();
     if (!current.count) {
       message.textContent = 'Your cart is empty: add something before you place the order.';
+      return;
+    }
+    if (cart.checkout) {
+      // A real order: WooCommerce creates it, then the browser goes to the payment provider or the order received page.
+      const button = $('[type="submit"]', form);
+      button.disabled = true;
+      message.textContent = 'Placing your order…';
+      try {
+        location.href = (await cart.checkout(Object.fromEntries(new FormData(form)))).redirect;
+      } catch (error) {
+        message.textContent = error.message;
+        button.disabled = false;
+      }
       return;
     }
     const done = $('[data-checkout-done]');

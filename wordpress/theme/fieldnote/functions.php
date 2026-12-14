@@ -37,6 +37,13 @@ add_action('after_setup_theme', function () {
 	foreach ([400, 480, 640, 1280] as $w) {
 		add_image_size("fieldnote-$w", $w, 0);
 	}
+	// On another shop, whose thumbnail and medium sizes are WordPress's defaults (150 and 300), the 160 and 320 px steps
+	// the thumbnails use are added as sizes of their own. Images uploaded before the theme get them from a regenerate.
+	foreach (['thumbnail' => 160, 'medium' => 320] as $size => $w) {
+		if ((int) get_option("{$size}_size_w") !== $w) {
+			add_image_size("fieldnote-$w", $w, 0);
+		}
+	}
 });
 // WooCommerce's single and gallery sizes: the theme never prints them (its own srcset covers the gallery).
 add_action('init', function () {
@@ -154,18 +161,26 @@ add_action('wp_head', function () {
 	// Home: the hero is a <picture> (portrait crop on phones, landscape from 720 px), so two preloads, one per media query;
 	// each viewport downloads only the image it shows.
 	if (is_front_page()) {
-		$preload = '<link rel="preload" as="image" type="image/avif" media="%s" imagesrcset="%s" imagesizes="100vw" fetchpriority="high">' . "\n";
-		printf($preload, FN_HERO_MEDIA_PORTRAIT, esc_attr(fn_srcset((int) get_option('fn_hero_portrait'), FN_HERO_PORTRAIT_WIDTHS)['srcset']));
-		printf($preload, FN_HERO_MEDIA_LANDSCAPE, esc_attr(fn_srcset((int) get_option('fn_hero_image'), FN_WIDTHS)['srcset']));
+		$preload = '<link rel="preload" as="image" type="%s" media="%s" imagesrcset="%s" imagesizes="100vw" fetchpriority="high">' . "\n";
+		foreach ([[FN_HERO_MEDIA_PORTRAIT, fn_hero_portrait_id(), FN_HERO_PORTRAIT_WIDTHS], [FN_HERO_MEDIA_LANDSCAPE, (int) get_option('fn_hero_image'), FN_WIDTHS]] as [$media, $id, $widths]) {
+			$s = fn_srcset($id, $widths);
+			if ($s['srcset']) { // another shop without a hero image: no preload
+				printf($preload, esc_attr($s['type']), $media, esc_attr($s['srcset']));
+			}
+		}
 	}
 	$lcp = is_front_page() ? null : fn_lcp_image();
 	if ($lcp) {
 		[$id, $sizes] = $lcp;
-		printf(
-			'<link rel="preload" as="image" type="image/avif" imagesrcset="%s" imagesizes="%s" fetchpriority="high">' . "\n",
-			esc_attr(fn_srcset($id, FN_WIDTHS)['srcset']),
-			esc_attr($sizes)
-		);
+		$s = fn_srcset($id, FN_WIDTHS);
+		if ($s['srcset']) {
+			printf(
+				'<link rel="preload" as="image" type="%s" imagesrcset="%s" imagesizes="%s" fetchpriority="high">' . "\n",
+				esc_attr($s['type']),
+				esc_attr($s['srcset']),
+				esc_attr($sizes)
+			);
+		}
 	}
 	printf("<title>%s</title>\n", wp_get_document_title());
 	printf('<meta name="description" content="%s">' . "\n", esc_attr(fn_description()));
@@ -174,6 +189,11 @@ add_action('init', fn() => remove_action('wp_head', '_wp_render_title_tag', 1));
 // The robots meta stays (WordPress adds max-image-preview:large), printed after the title and the description.
 remove_action('wp_head', 'wp_robots', 1);
 add_action('wp_head', 'wp_robots', 11);
+
+/** The hero's phone crop: its own image on the demo, or the hero image itself when the shop set no portrait. */
+function fn_hero_portrait_id(): int {
+	return (int) get_option('fn_hero_portrait') ?: (int) get_option('fn_hero_image');
+}
 
 /** The web fonts (shared/fonts): family => [file, weight range]. Preloaded on every page. */
 const FN_FONTS = [
@@ -201,17 +221,29 @@ function fn_assets(bool $rebuild = false): array {
 	}
 	$dir = get_template_directory() . '/assets';
 	$uri = get_template_directory_uri() . '/assets'; // full URL: wp_enqueue_* prefix anything else with the site URL
-	if ($rebuild || !is_file("$dir/fieldnote.js")) {
+	if ($rebuild || (!is_file("$dir/fieldnote.js") && !is_file(wp_upload_dir()['basedir'] . '/fieldnote/fieldnote.js'))) {
 		$strip   = fn(string $js) => preg_replace('~^\s*//.*\R~m', '', $js);
 		$adapter = str_replace(
-			'__STORE_API__',
-			wp_make_link_relative(rest_url('wc/store/v1/')),
+			['__STORE_API__', '__REAL_ORDERS__'],
+			[wp_make_link_relative(rest_url('wc/store/v1/')), fn_demo() ? 'no' : 'yes'],
 			file_get_contents(get_template_directory() . '/js/store-api.js')
 		);
-		file_put_contents("$dir/fieldnote.js", $strip($adapter) . "\n" . $strip(file_get_contents("$dir/src/site.js")));
+		$js = $strip($adapter) . "\n" . $strip(file_get_contents("$dir/src/site.js"));
+		// A theme folder the web server may not write to (common on hosts): the built file goes to the uploads folder.
+		if (@file_put_contents("$dir/fieldnote.js", $js) === false) {
+			$up = wp_upload_dir();
+			wp_mkdir_p("{$up['basedir']}/fieldnote");
+			file_put_contents("{$up['basedir']}/fieldnote/fieldnote.js", $js);
+		}
 	}
 	$assets = [];
 	foreach (array_merge(glob("$dir/*.css"), ["$dir/fieldnote.js", "$dir/icons.svg"]) as $file) {
+		if (!is_file($file) && basename($file) === 'fieldnote.js') { // built into the uploads folder (above)
+			$up   = wp_upload_dir();
+			$file = "{$up['basedir']}/fieldnote/fieldnote.js";
+			$assets['fieldnote.js'] = ["{$up['baseurl']}/fieldnote/fieldnote.js", substr((string) @md5_file($file), 0, 10)];
+			continue;
+		}
 		$assets[basename($file)] = ["$uri/" . basename($file), substr(md5_file($file), 0, 10)];
 	}
 	return $assets;
@@ -258,6 +290,25 @@ add_action('template_redirect', function () {
 		status_header(404);
 	}
 }, 1);
+
+// ---- The theme on another shop -----------------------------------------------------------------------------------------
+// The hero image (and its optional phone crop) in Appearance > Customize > Home page hero; the hero's title and text are
+// the site title and tagline. On the demo shop setup.sh sets the same two options.
+add_action('customize_register', function (WP_Customize_Manager $c) {
+	$c->add_section('fn_hero', ['title' => 'Home page hero', 'description' => 'The title and text are the site title and tagline (Site Identity).']);
+	foreach (['fn_hero_image' => 'Hero image (1600 px or wider)', 'fn_hero_portrait' => 'Phone crop, 4:5 (optional)'] as $id => $label) {
+		$c->add_setting($id, ['type' => 'option', 'sanitize_callback' => 'absint']);
+		$c->add_control(new WP_Customize_Media_Control($c, $id, ['label' => $label, 'section' => 'fn_hero', 'mime_type' => 'image']));
+	}
+});
+// The search page (/search/) is a page with the slug "search" (page-search.php). The first admin page after the theme is
+// activated on a shop without one adds it; the demo shop's comes with its content.
+add_action('admin_init', function () {
+	if (!fn_demo() && current_user_can('publish_pages') && !get_option('fn_search_page_checked')) {
+		get_page_by_path('search') || wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Search', 'post_name' => 'search']);
+		update_option('fn_search_page_checked', 1);
+	}
+});
 
 // ---- Search API: /wp-json/fieldnote/v1/search?q=... -------------------------------------------------------------------
 // One database query per search, as a real shop does: no catalogue in the browser and no cached copy of the catalogue
@@ -408,10 +459,10 @@ function fn_search_post(WP_Post $p): array {
 		'title'       => $p->post_title,
 		'url'         => fn_rel(get_permalink($p)),
 		'category'    => $cat ? $cat->name : '',
-		'excerpt'     => $p->post_excerpt,
+		'excerpt'     => fn_excerpt($p),
 		'date'        => get_the_date('Y-m-d', $p),
 		'dateDisplay' => get_the_date('F j, Y', $p),
-		'readingTime' => (int) get_post_meta($p->ID, 'fn_reading_time', true),
+		'readingTime' => fn_reading_time($p),
 		'image'       => fn_image_data((int) get_post_thumbnail_id($p), [400, 640, 768]),
 	];
 }

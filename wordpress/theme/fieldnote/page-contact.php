@@ -1,5 +1,10 @@
 <?php
 // Contact: the page text, a form that validates and thanks in place (it sends nothing), and the store details.
+// On another shop (no demo store details, a form that would send nothing) a contact page is an ordinary page.
+if (!fn_demo()) {
+	require __DIR__ . '/page.php';
+	return;
+}
 get_header();
 $fn_page = get_queried_object();
 $fn_s    = fn_site('store');

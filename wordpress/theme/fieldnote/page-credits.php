@@ -1,5 +1,9 @@
 <?php
 // Photo credits: every photo on the site, grouped, with its author, source and license (content/credits.json).
+if (!fn_demo()) {
+	require __DIR__ . '/page.php';
+	return;
+}
 get_header();
 $fn_credits = (array) get_option('fn_credits', []);
 $fn_groups  = [

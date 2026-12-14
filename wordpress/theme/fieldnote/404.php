@@ -4,5 +4,5 @@ get_header();
 foreach (fn_product_categories() as $c) {
 	printf('<li><a href="%s">%s</a></li>', esc_url(fn_term_url($c)), esc_html($c->name));
 }
-?><li><a href="<?php echo esc_url(fn_journal_url()); ?>">The journal</a></li></ul></div><?php
+if (fn_has_journal()) : ?><li><a href="<?php echo esc_url(fn_journal_url()); ?>">The journal</a></li><?php endif; ?></ul></div><?php
 get_footer();

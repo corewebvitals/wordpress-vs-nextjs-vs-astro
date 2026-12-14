@@ -25,7 +25,20 @@ function fn_shop_url(int $page = 1): string {
 	return $page > 1 ? $base . "page/$page/" : $base;
 }
 
+/** The URL of a page by its slug, or null when this shop has no such page (the theme then leaves the link out). */
+function fn_page_link(string $slug): ?string {
+	return fn_demo() || get_page_by_path($slug) ? fn_page_url($slug) : null;
+}
+
+/** Whether the shop has a journal: a posts page (Settings > Reading). */
+function fn_has_journal(): bool {
+	return (bool) get_option('page_for_posts');
+}
+
 function fn_journal_url(int $page = 1): string {
+	if (!fn_has_journal()) {
+		return fn_url(); // no posts page: the links to it are left out; this only keeps a stray one harmless
+	}
 	$base = fn_rel(get_permalink((int) get_option('page_for_posts')));
 	return $page > 1 ? $base . "page/$page/" : $base;
 }
@@ -35,6 +48,17 @@ function fn_term_url(WP_Term $term): string {
 }
 
 // ---- Site data -------------------------------------------------------------------------------------------------------
+/**
+ * True on the Fieldnote demo shop, whose content and texts setup.sh imports (the fn_site option). The demo's own parts
+ * (its texts, the newsletter forms, the photo credits, the demo checkout, the shipping rule in the browser) show only
+ * there. The theme installed on another shop leaves them out, shows that shop's name, categories, prices and totals, and
+ * its checkout places a real WooCommerce order.
+ */
+function fn_demo(): bool {
+	static $demo = null;
+	return $demo ??= (bool) get_option('fn_site');
+}
+
 function fn_site(string $key) {
 	static $site = null;
 	$site ??= (array) get_option('fn_site', []);
@@ -44,7 +68,10 @@ function fn_site(string $key) {
 /** @return WP_Term[] the shop's categories, in the catalog's order */
 function fn_product_categories(): array {
 	static $terms = null;
-	return $terms ??= get_terms(['taxonomy' => 'product_cat', 'hide_empty' => false, 'orderby' => 'meta_value_num', 'meta_key' => 'order']);
+	return $terms ??= fn_demo()
+		? get_terms(['taxonomy' => 'product_cat', 'hide_empty' => false, 'orderby' => 'meta_value_num', 'meta_key' => 'order'])
+		// another shop: its top-level categories with products, in WooCommerce's own order, without "Uncategorized"
+		: get_terms(['taxonomy' => 'product_cat', 'hide_empty' => true, 'parent' => 0, 'exclude' => [(int) get_option('default_product_cat')]]);
 }
 
 /** @return WP_Term[] the journal's categories */
@@ -100,9 +127,11 @@ function fn_description(): string {
 	$paged = max(1, (int) get_query_var('paged'));
 	if (is_shop()) {
 		global $wp_query;
-		return $paged > 1
-			? "Page $paged of {$wp_query->max_num_pages} of the Fieldnote shop."
-			: 'Every product in the Fieldnote shop: footwear, backpacks, jackets, camping, navigation and accessories.';
+		if (fn_demo()) {
+			return $paged > 1
+				? "Page $paged of {$wp_query->max_num_pages} of the Fieldnote shop."
+				: 'Every product in the Fieldnote shop: footwear, backpacks, jackets, camping, navigation and accessories.';
+		}
 	}
 	if (is_home()) {
 		global $wp_query;
@@ -129,7 +158,7 @@ function fn_description(): string {
 			return $d;
 		}
 	}
-	return (string) fn_site('intro');
+	return (string) (fn_demo() ? fn_site('intro') : get_bloginfo('description'));
 }
 
 // ---- Images ----------------------------------------------------------------------------------------------------------
@@ -146,19 +175,31 @@ function fn_srcset(int $id, array $widths): array {
 	}
 	$meta = wp_get_attachment_metadata($id);
 	if (!$meta) {
-		return $cache[$key] = ['src' => '', 'srcset' => '', 'width' => 0, 'height' => 0];
+		return $cache[$key] = ['src' => '', 'srcset' => '', 'width' => 0, 'height' => 0, 'type' => 'image/avif'];
 	}
 	$base   = fn_rel(trailingslashit(dirname(wp_get_attachment_url($id))));
 	$full_w = (int) $meta['width'];
-	$found  = [];
-	foreach ($meta['sizes'] ?? [] as $size) {
-		$ratio_ok = abs($size['width'] / max(1, $size['height']) - $full_w / max(1, $meta['height'])) < 0.02;
-		if ($ratio_ok && ($size['mime-type'] ?? '') === 'image/avif' && in_array((int) $size['width'], $widths, true) && $size['width'] < $full_w) {
-			$found[(int) $size['width']] = $base . $size['file'];
+	// AVIF; on a server that can't make AVIF, the sub-sizes are in the original's format, and those are used instead.
+	$type = 'image/avif';
+	foreach ([true, false] as $avif) {
+		$found = [];
+		foreach ($meta['sizes'] ?? [] as $size) {
+			$ratio_ok = abs($size['width'] / max(1, $size['height']) - $full_w / max(1, $meta['height'])) < 0.02;
+			$mime     = $size['mime-type'] ?? '';
+			if ($ratio_ok && ($avif ? $mime === 'image/avif' : $mime !== 'image/avif') && in_array((int) $size['width'], $widths, true) && $size['width'] < $full_w) {
+				$found[(int) $size['width']] = $base . $size['file'];
+				$type = $mime;
+			}
 		}
-	}
-	if (str_ends_with($meta['file'], '.avif') && $full_w <= max($widths)) {
-		$found[$full_w] = $base . basename($meta['file']);
+		if ($avif ? str_ends_with($meta['file'], '.avif') : !$found || !str_ends_with($meta['file'], '.avif')) {
+			if ($full_w <= max($widths) || !$found) { // the image's own width as the last step; alone when it has no sub-sizes yet
+				$found[$full_w] = $base . basename($meta['file']);
+				$type = $avif ? $type : (wp_check_filetype($meta['file'])['type'] ?: $type);
+			}
+		}
+		if ($found) {
+			break;
+		}
 	}
 	ksort($found);
 	$srcset = implode(', ', array_map(fn($w, $url) => "$url {$w}w", array_keys($found), $found));
@@ -169,7 +210,7 @@ function fn_srcset(int $id, array $widths): array {
 			$src = $url;
 		}
 	}
-	return $cache[$key] = ['src' => $src, 'srcset' => $srcset, 'width' => $full_w, 'height' => (int) $meta['height']];
+	return $cache[$key] = ['src' => $src, 'srcset' => $srcset, 'width' => $full_w, 'height' => (int) $meta['height'], 'type' => $type];
 }
 
 /** The image data the search page needs (Store API extension and REST field). */
@@ -213,7 +254,12 @@ function fn_cart_image(WC_Product $product): string {
 function fn_money(int $cents): string {
 	$symbol = html_entity_decode(get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8');
 	$amount = number_format($cents / 100, wc_get_price_decimals(), wc_get_price_decimal_separator(), wc_get_price_thousand_separator());
-	return in_array(get_option('woocommerce_currency_pos'), ['right', 'right_space'], true) ? $amount . $symbol : $symbol . $amount;
+	return match (get_option('woocommerce_currency_pos')) {
+		'right'       => $amount . $symbol,
+		'right_space' => "$amount $symbol",
+		'left_space'  => "$symbol $amount",
+		default       => $symbol . $amount,
+	};
 }
 
 /** @return array{price: int, regular: int|null} in cents; regular only when the product is on sale */
@@ -301,8 +347,9 @@ function fn_field(array $f): void {
 		echo "<textarea class=\"textarea\"$common></textarea>";
 	} elseif ($f['as'] === 'select') {
 		echo "<select class=\"select\"$common>";
-		foreach ($f['options'] as $o) {
-			printf('<option value="%s"%s>%s</option>', esc_attr($o), $o === $f['value'] ? ' selected' : '', esc_html($o));
+		foreach ($f['options'] as $k => $o) { // a list, or value => label (country codes)
+			$v = is_string($k) ? $k : $o;
+			printf('<option value="%s"%s>%s</option>', esc_attr($v), $v === $f['value'] ? ' selected' : '', esc_html($o));
 		}
 		echo '</select>';
 	} else {
@@ -346,7 +393,17 @@ function fn_post_card(WP_Post $post, bool $priority = false): void {
 	$cat = fn_post_category($post);
 	?><li class="post-card"><a class="box" href="<?php echo esc_url(fn_rel(get_permalink($post))); ?>"><?php
 		echo fn_img((int) get_post_thumbnail_id($post), FN_POST_CARD_SIZES, ['priority' => $priority, 'class' => 'ofc ar32']);
-	?><div class="g post-card__body"><p class="up accent"><?php echo esc_html($cat?->name ?? ''); ?></p><h3><?php echo esc_html($post->post_title); ?></h3><p class="muted"><?php echo esc_html($post->post_excerpt); ?></p><p class="muted sm"><?php echo fn_post_date($post); ?> · <?php echo (int) get_post_meta($post->ID, 'fn_reading_time', true); ?> min read</p></div></a></li><?php
+	?><div class="g post-card__body"><p class="up accent"><?php echo esc_html($cat?->name ?? ''); ?></p><h3><?php echo esc_html($post->post_title); ?></h3><p class="muted"><?php echo esc_html(fn_excerpt($post)); ?></p><p class="muted sm"><?php echo fn_post_date($post); ?> · <?php echo fn_reading_time($post); ?> min read</p></div></a></li><?php
+}
+
+/** The demo's reading time, or one counted at 200 words a minute. */
+function fn_reading_time(WP_Post $post): int {
+	return (int) get_post_meta($post->ID, 'fn_reading_time', true) ?: max(1, (int) round(str_word_count(wp_strip_all_tags($post->post_content)) / 200));
+}
+
+/** The post's excerpt, or its first 25 words. */
+function fn_excerpt(WP_Post $post): string {
+	return $post->post_excerpt ?: wp_trim_words(wp_strip_all_tags(strip_shortcodes($post->post_content)), 25);
 }
 
 function fn_post_date(WP_Post $post): string {
@@ -380,7 +437,7 @@ function fn_shop_sidebar(?string $current): void {
 /** @param string[]|null $slugs the post's products ("From the shop"); without: the first three featured products */
 function fn_journal_sidebar(?string $current, ?array $slugs = null): void {
 	$shop = $slugs ? array_filter(array_map('fn_product_by_slug', $slugs)) : fn_featured(3);
-	?><aside class="g sidebar" aria-label="Journal"><section class="widget box pad"><h2>Topics</h2><ul class="widget__list"><li><a href="<?php echo esc_url(fn_journal_url()); ?>"<?php echo fn_current_attr($current === null); ?>>All posts <span class="muted sm"><?php echo (int) wp_count_posts('post')->publish; ?></span></a></li><?php
+	?><aside class="g sidebar" aria-label="Journal"><section class="widget box pad"><h2>Topics</h2><ul class="widget__list"><?php if (fn_has_journal()) : ?><li><a href="<?php echo esc_url(fn_journal_url()); ?>"<?php echo fn_current_attr($current === null); ?>>All posts <span class="muted sm"><?php echo (int) wp_count_posts('post')->publish; ?></span></a></li><?php endif;
 	foreach (fn_journal_categories() as $c) {
 		printf('<li><a href="%s"%s>%s <span class="muted sm">%d</span></a></li>', esc_url(fn_term_url($c)), fn_current_attr($current === $c->slug), esc_html($c->name), $c->count);
 	}
@@ -423,7 +480,7 @@ function fn_shop_listing(string $title, string $intro, ?WP_Term $category): void
 function fn_journal_listing(string $title, string $intro, ?WP_Term $category): void {
 	global $wp_query;
 	$page   = max(1, (int) get_query_var('paged'));
-	$crumbs = $category ? [['Home', fn_url()], ['Journal', fn_journal_url()], [$title]] : [['Home', fn_url()], ['Journal']];
+	$crumbs = $category ? [['Home', fn_url()], ...(fn_has_journal() ? [['Journal', fn_journal_url()]] : []), [$title]] : [['Home', fn_url()], ['Journal']];
 	?><div class="wrap"><?php fn_breadcrumbs($crumbs); ?><div class="layout layout--right"><div class="layout__main"><header class="page-head g gs"><h1><?php echo esc_html($title); ?></h1><p><?php echo esc_html($intro); ?></p></header><ul class="post-grid"><?php
 		foreach ($wp_query->posts as $i => $post) {
 			fn_post_card($post, $i === 0);

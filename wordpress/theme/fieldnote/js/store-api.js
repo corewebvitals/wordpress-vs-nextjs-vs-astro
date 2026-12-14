@@ -6,12 +6,14 @@
 // that token no nonce is needed. Requests go without cookies (credentials: 'omit'), so WooCommerce never sets its cart
 // cookies, which would make the page cache step aside. The last cart is kept in localStorage too: peek() reads it for
 // the header badge without a request; the Store API is called on add, on opening the drawer, and on cart and checkout.
-// Shipping and the total are left out: site.js computes them (free from €75, otherwise €4.95), WooCommerce's shipping
-// calculation is off.
+// On the demo shop shipping and the total are left out: site.js computes them (free from €75, otherwise €4.95),
+// WooCommerce's shipping calculation is off. On another shop (the theme downloaded, REAL_ORDERS) the cart carries
+// WooCommerce's own shipping, tax, total and money format, and checkout() places the order through the Store API.
 //
 // Search has no adapter: site.js asks the theme's search route (/wp-json/fieldnote/v1/search, see functions.php).
 (() => {
   const STORE = '__STORE_API__';
+  const REAL_ORDERS = '__REAL_ORDERS__' === 'yes'; // set by fn_assets(): no on the demo shop
   const TOKEN_KEY = 'fieldnote-cart-token';
   const CART_KEY = 'fieldnote-cart'; // the key site.js listens to across tabs
   const storage = {
@@ -36,8 +38,30 @@
       price: cents(i.prices?.price, i.prices?.currency_minor_unit ?? minor),
       qty: Number(i.quantity) || 0,
     }));
-    return { items, count: Number(data.items_count) || 0, subtotal: cents(data.totals?.total_items, minor) };
+    const cart = { items, count: Number(data.items_count) || 0, subtotal: cents(data.totals?.total_items, minor) };
+    if (!REAL_ORDERS) return cart;
+    const t = data.totals || {};
+    const n = (k) => cents(t[k], minor);
+    // Prices shown with tax (the shop's setting, seen in the line prices): subtotal and shipping with tax, and the tax
+    // as the part of the total that is tax.
+    const lines = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+    const incl = Math.abs(lines - n('total_items') - n('total_items_tax')) < Math.abs(lines - n('total_items'));
+    const plain = (s) => String(s ?? '').replace(/[<>&"']/g, ''); // the shop's own symbols, never markup
+    return {
+      ...cart,
+      subtotal: n('total_items') + (incl ? n('total_items_tax') : 0),
+      // null: not known until the address is (WooCommerce's "hide shipping costs until an address is entered")
+      shipping: data.needs_shipping && !data.has_calculated_shipping ? null : n('total_shipping') + (incl ? n('total_shipping_tax') : 0),
+      tax: n('total_tax'),
+      taxIncluded: incl,
+      total: n('total_price'),
+      currency: {
+        prefix: plain(t.currency_prefix), suffix: plain(t.currency_suffix), decimals: Number(t.currency_minor_unit ?? 2),
+        decimal: t.currency_decimal_separator || '.', thousand: t.currency_thousand_separator ?? ',',
+      },
+    };
   };
+  const EXTRA = ['shipping', 'tax', 'taxIncluded', 'total', 'currency']; // the REAL_ORDERS fields, kept with the last cart
   const save = (cart) => {
     storage.set(CART_KEY, JSON.stringify({ v: 'store-api', ...cart }));
     return cart;
@@ -45,7 +69,10 @@
   const peek = () => {
     try {
       const c = JSON.parse(storage.get(CART_KEY));
-      return Array.isArray(c?.items) ? { items: c.items, count: Number(c.count) || 0, subtotal: Number(c.subtotal) || 0 } : empty;
+      if (!Array.isArray(c?.items)) return empty;
+      const cart = { items: c.items, count: Number(c.count) || 0, subtotal: Number(c.subtotal) || 0 };
+      for (const k of EXTRA) if (REAL_ORDERS && k in c) cart[k] = c[k];
+      return cart;
     } catch {
       return empty;
     }
@@ -77,8 +104,10 @@
     const data = await res.json().catch(() => null);
     if (!res.ok) {
       // e.g. out of stock: keep showing the cart as it is
-      if (data?.data?.cart) return save(toCart(data.data.cart));
-      throw new Error(data?.message || `Store API ${res.status}`);
+      if (data?.data?.cart && route !== 'checkout') return save(toCart(data.data.cart));
+      // "Invalid parameter(s): billing_address" says which part, data.params says what is wrong with it
+      const why = [...new Set(Object.values(data?.data?.params || {}).map(String))];
+      throw new Error(why.length ? why.join(' ') : data?.message || `Store API ${res.status}`);
     }
     return data;
   }
@@ -110,7 +139,29 @@
   // The attribute a sized product varies by, from its buy form (WooCommerce matches the variation by it).
   const attributeOf = (id) => document.querySelector(`form[data-buy-form][data-id="${Number(id)}"]`)?.dataset.attribute || 'Size';
 
+  // The order (REAL_ORDERS only), from the checkout form's fields. Resolves to { redirect }: the payment provider's page
+  // or the order received page; rejects with WooCommerce's message (a missing field, no shipping to that country).
+  async function checkout(f) {
+    const address = {
+      first_name: f['first-name'], last_name: f['last-name'], address_1: f.street, city: f.city, state: f.state || '',
+      postcode: f.postcode, country: f.country, phone: f.phone || '',
+    };
+    const data = await request('POST', 'checkout', {
+      billing_address: { ...address, email: f.email },
+      shipping_address: address,
+      payment_method: f.payment || '',
+    });
+    const result = data?.payment_result;
+    if (!result || !['success', 'pending'].includes(result.payment_status) || !result.redirect_url) {
+      const detail = (result?.payment_details || []).find((d) => d.key === 'message')?.value;
+      throw new Error(detail || data?.message || 'The order could not be placed. Please try again.');
+    }
+    save(empty); // WooCommerce emptied the cart with the order
+    return { redirect: result.redirect_url };
+  }
+
   globalThis.fieldnoteCartAdapter = {
+    ...(REAL_ORDERS ? { checkout } : {}),
     peek,
     load,
     add: (product, qty, size) =>
