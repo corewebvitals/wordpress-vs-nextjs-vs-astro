@@ -4,13 +4,12 @@ This is the theme behind [How I Created the Fastest WordPress Theme in the World
 a WooCommerce shop that scores 100 in PageSpeed Insights on mobile and is as fast as the same shop in Next.js and
 Astro. The article explains every decision in it, step by step.
 
-It is a proof of concept, about 98% done. Download it, read it, follow the reasoning in the article and make your
-own theme from it, with your own checkout, cookie consent and analytics. It is not meant to be installed and left
-as it is.
+It is a proof of concept, 98% done, to take apart. Read the code next to the article's twelve steps and build your
+own theme on it, with the cookie consent and analytics your shop needs: none of the three builds has either.
 
 ## Installing it
 
-1. Upload `fieldnote.zip` in Appearance > Themes > Add New > Upload Theme, and activate it. WooCommerce must be
+1. Upload `fieldnote.zip` in Appearance > Themes > Add New Theme > Upload Theme, and activate it. WooCommerce must be
    active. The theme adds a Search page the first time you open the admin.
 2. Hero image: Appearance > Customize > Home page hero. The hero's title and text are the site title and tagline.
 3. Journal: pick a posts page in Settings > Reading. Without one, the journal links stay hidden.
@@ -34,8 +33,8 @@ as it is.
 - **Your payment provider.** The checkout places a real WooCommerce order through the Store API and then sends the
   buyer where WooCommerce says: the provider's payment page or the order received page. Payments that redirect work
   as they are, and so do bank transfer and cash on delivery. A provider that puts its own fields on the checkout
-  page (card fields) needs its script and data added to `checkout()` in `js/store-api.js`.
-- **Products with more than one option** (size and colour together): the product page offers the first one only.
+  page (card fields) needs its script added to `checkout()` in `js/store-api.js`.
+- **Products with two options at once** (size and colour): the product page offers only the first.
 
 On the Fieldnote demo shop (built by `wordpress/setup.sh`) the theme shows the demo's own texts and a demo checkout
 that charges nothing.
