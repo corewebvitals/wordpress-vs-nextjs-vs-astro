@@ -1,3 +1,4 @@
+import { A } from '@/components/A';
 import { Icon } from '@/components/Icon';
 import { Img } from '@/components/Img';
 import { Newsletter } from '@/components/Newsletter';
@@ -35,8 +36,8 @@ export default function Home() {
           <h1>{site.hero.title}</h1>
           <p>{site.hero.text}</p>
           <div className="fx wr">
-            <a className="btn btn--primary" href={url.shop()}>Shop all gear</a>
-            <a className="btn" href={url.journal()}>Read the journal</a>
+            <A className="btn btn--primary" href={url.shop()}>Shop all gear</A>
+            <A className="btn" href={url.journal()}>Read the journal</A>
           </div>
         </div>
       </section>
@@ -45,15 +46,15 @@ export default function Home() {
         <section className="section">
           <div className="fx sb section-head">
             <h2>Shop by category</h2>
-            <a href={url.shop()}>All products</a>
+            <A href={url.shop()}>All products</A>
           </div>
           <ul className="category-grid">
             {categories.map((c) => (
               <li key={c.slug}>
-                <a href={url.category(c.slug)}>
+                <A href={url.category(c.slug)}>
                   <Img className="ofc ar32" file={c.image.file} alt="" sizes={CATEGORY_SIZES} />
                   <span>{c.name}</span>
-                </a>
+                </A>
               </li>
             ))}
           </ul>
@@ -62,7 +63,7 @@ export default function Home() {
         <section className="section">
           <div className="fx sb section-head">
             <h2>Featured gear</h2>
-            <a href={url.shop()}>Shop all</a>
+            <A href={url.shop()}>Shop all</A>
           </div>
           <ul className="product-grid product-grid--4">
             {featured.map((p) => (
@@ -88,7 +89,7 @@ export default function Home() {
         <section className="section">
           <div className="fx sb section-head">
             <h2>From the journal</h2>
-            <a href={url.journal()}>All posts</a>
+            <A href={url.journal()}>All posts</A>
           </div>
           <ul className="post-grid post-grid--3">
             {articles.slice(0, 3).map((a) => (

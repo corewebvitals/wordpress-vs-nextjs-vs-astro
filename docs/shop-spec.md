@@ -138,8 +138,10 @@ same CSS, same images, same behaviour. Differences only where the framework itse
      external `<link rel="stylesheet">`, never inlined, never merged;
   3. the LCP image preload (hero, product main image, post image, first product row where it is the LCP) with
      `fetchpriority="high"`; everything below the fold `loading="lazy"`;
-  4. title, description, speculation rules; the script is external and deferred (end of `<body>` or `defer`).
-  Next.js: its CSS as external files too, fonts with `next/font/local` (`preload: true`) using the values below.
+  4. title, description, speculation rules (not in Next.js, see below); the script is external and deferred (end of
+  `<body>` or `defer`).
+  Next.js: its CSS as external files too; the fonts as its own files with its own `@font-face` and a preload each,
+  as in WordPress, not through `next/font` (Arjen, 2026-12-20).
 - Every image has width/height (or aspect-ratio) so nothing shifts; product cards fixed aspect ratio.
 - JavaScript: WordPress and Astro one external vanilla script (`shared/site.js`), loaded deferred (`defer`, or
   `type="module"`, which is deferred by nature), never inlined; break long work into tasks with `scheduler.yield`
@@ -148,7 +150,9 @@ same CSS, same images, same behaviour. Differences only where the framework itse
 - WordPress: the Core Web Vitals plugin does the page cache and the speculation rules only. The cache must not
   store cart/checkout responses that contain personal data; with the AJAX cart the HTML is the same for everyone,
   so cart and checkout pages can be cached too. Store API responses are never cached.
-- Speculation rules as before (prerender, eager) but excluding `/cart/`, `/checkout/`, `/search/` and any URL with `?`.
+- Speculation rules as before (prerender, eager) but excluding `/cart/`, `/checkout/`, `/search/` and any URL with `?`,
+  in WordPress and Astro. Next.js uses `next/link` for every link inside the shop instead: client-side navigation,
+  measured as a soft navigation (Arjen, 2026-12-20).
 
 ## CSS and fonts (Arjen, 2026-12-06)
 

@@ -1,4 +1,5 @@
 'use client';
+import { A } from './A';
 import { useRef, useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { Field, clearWhenValid } from './Field';
@@ -66,7 +67,7 @@ export function CheckoutForm({ shopUrl }: { shopUrl: string }) {
       <div className="note" data-checkout-done="" tabIndex={-1} hidden={!done} ref={thanks}>
         <h2>Thank you, your order is placed</h2>
         <p>
-          This was a demo, so nothing was charged or sent, and your cart is empty again. <a href={shopUrl}>Back to the shop</a>.
+          This was a demo, so nothing was charged or sent, and your cart is empty again. <A href={shopUrl}>Back to the shop</A>.
         </p>
       </div>
     </div>
@@ -99,7 +100,7 @@ export function CheckoutSummary({ shopUrl }: { shopUrl: string }) {
           </>
         ) : (
           <p>
-            Your cart is empty. <a href={safeUrl(shopUrl)}>Go to the shop</a>.
+            Your cart is empty. <A href={safeUrl(shopUrl)}>Go to the shop</A>.
           </p>
         ))}
     </div>

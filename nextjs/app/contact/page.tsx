@@ -1,3 +1,4 @@
+import { A } from '@/components/A';
 import type { Metadata } from 'next';
 import { Fragment } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -43,9 +44,9 @@ export default function Contact() {
               ))}
             </dl>
             <p>
-              Phone <a href={`tel:${s.phoneHref}`}>{s.phone}</a>
+              Phone <A href={`tel:${s.phoneHref}`}>{s.phone}</A>
               <br />
-              Email <a href={`mailto:${s.email}`}>{s.email}</a>
+              Email <A href={`mailto:${s.email}`}>{s.email}</A>
             </p>
           </aside>
         </div>

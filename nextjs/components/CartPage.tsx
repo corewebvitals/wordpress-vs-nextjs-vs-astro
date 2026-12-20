@@ -1,4 +1,5 @@
 'use client';
+import { A } from './A';
 import { startTransition, useEffect, useState } from 'react';
 import { Totals } from './Checkout';
 import { cartActions, money, safeUrl, shippingNote, totalsOf, useCart, yieldToMain, type CartItem } from '@/lib/store';
@@ -25,18 +26,18 @@ export function CartPage({ shopUrl, checkoutUrl }: { shopUrl: string; checkoutUr
     content = (
       <div className="cart-empty box">
         <p>Your cart is empty.</p>
-        <a className="btn btn--primary" href={safeUrl(shopUrl)}>Go to the shop</a>
+        <A className="btn btn--primary" href={safeUrl(shopUrl)}>Go to the shop</A>
       </div>
     );
   } else if (cart) {
     const t = totalsOf(cart);
     const line = (i: CartItem) => (
       <li className="item" data-key={i.key} key={i.key} style={removing === i.key ? { opacity: 0.4 } : undefined}>
-        <a href={safeUrl(i.url)} tabIndex={-1}>
+        <A href={safeUrl(i.url)} tabIndex={-1}>
           <img className="ofc r" src={safeUrl(i.image)} alt="" width="88" height="88" />
-        </a>
+        </A>
         <div>
-          <a className="item__name" href={safeUrl(i.url)}>{i.name}</a>
+          <A className="item__name" href={safeUrl(i.url)}>{i.name}</A>
           {i.size && <p className="muted sm">Size {i.size}</p>}
           <p className="muted sm">{money(i.price)} each</p>
         </div>
@@ -69,7 +70,7 @@ export function CartPage({ shopUrl, checkoutUrl }: { shopUrl: string; checkoutUr
           <h2>Order total</h2>
           <Totals t={t} />
           <p className="cart-totals__note muted sm">{shippingNote(cart)}</p>
-          <a className="btn btn--primary btn--block" href={safeUrl(checkoutUrl)}>Proceed to checkout</a>
+          <A className="btn btn--primary btn--block" href={safeUrl(checkoutUrl)}>Proceed to checkout</A>
         </aside>
       </div>
     );

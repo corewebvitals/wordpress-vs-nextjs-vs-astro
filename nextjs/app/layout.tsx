@@ -1,66 +1,36 @@
+import { A } from '@/components/A';
 import type { Metadata } from 'next';
-import localFont from 'next/font/local';
+import { preload } from 'react-dom';
 import { version } from 'next/package.json';
 import { CartButton, HeaderSearch, HeaderShell, MenuButton, SearchToggle } from '@/components/Header';
 import { Icon, Logo, PaymentIcons } from '@/components/Icon';
 import { MiniCart } from '@/components/MiniCart';
 import { Newsletter } from '@/components/Newsletter';
 import { Overlay } from '@/components/Overlay';
-import { Stylesheets } from '@/components/Stylesheets';
+import { Stylesheets, fontHref } from '@/components/Stylesheets';
 import { LAYOUT_CSS } from '@/lib/css-map';
-import { base, categories, site, url } from '@/lib/content';
-import './next.css';
+import { categories, site, url } from '@/lib/content';
 
-// The font pair, self-hosted through next/font and preloaded (Arjen, 2026-12-06: "preload fonts before css to avoid
-// FOUT"): React prints font preloads first in <head>, and proxy.ts names them first in the Link header too.
-// The fallbacks are the shared CSS's "Inter Fallback" and "Fraunces Fallback" faces (local Arial / Times New Roman,
-// per weight, scaled to the real fonts' metrics), the same in all three builds: the swap moves nothing.
-const inter = localFont({
-  src: './fonts/inter-latin-400-700.woff2',
-  weight: '400 700',
-  display: 'swap',
-  variable: '--font-inter',
-  fallback: ['Inter Fallback', 'system-ui', 'sans-serif'],
-  adjustFontFallback: false,
-  preload: true,
-});
-// Headings: Fraunces 600
-const fraunces = localFont({
-  src: './fonts/fraunces-latin-600.woff2',
-  weight: '600',
-  display: 'swap',
-  variable: '--font-fraunces',
-  fallback: ['Fraunces Fallback', 'Georgia', 'serif'],
-  adjustFontFallback: false,
-  preload: true,
-});
+// The font pair, as in the WordPress build (Arjen, 2026-12-20: we load the fonts ourselves, not through next/font):
+// our own files from public/fonts/ (?v= content hash, cached for a year), our own @font-face rules with
+// font-display: swap, and a preload per file, which React prints first in <head> (Arjen, 2026-12-06: "preload fonts
+// before css to avoid FOUT"); proxy.ts names them first in the Link header too. The fallbacks are the shared CSS's
+// "Inter Fallback" and "Fraunces Fallback" faces (local Arial / Times New Roman, per weight, scaled to the real fonts'
+// metrics), the same in all three builds: the swap moves nothing. site.css already names Inter and Fraunces.
+const FONTS = [
+  ['Inter', 'inter-latin-400-700.woff2', '400 700'],
+  ['Fraunces', 'fraunces-latin-600.woff2', '600'], // headings
+];
+const fontFaces = FONTS.map(
+  ([family, file, weight]) =>
+    `@font-face{font-family:${family};src:url(${fontHref(file)}) format("woff2");font-weight:${weight};font-style:normal;font-display:swap}`,
+).join('');
 
 export const metadata: Metadata = {
   title: { default: `${site.name} – ${site.tagline}`, template: `%s – ${site.name}` },
   description: site.intro,
 };
 
-// The same rules the WordPress and Astro builds print (prerender, eager): every internal link is prerendered as early
-// as Chrome allows, except the cart, the checkout, search and any URL with a query string (those show the visitor's
-// own cart or results and must be fresh). Internal links are plain <a> (no next/link), so a tap activates the
-// prerendered page, as in the other two builds.
-const rules = {
-  prerender: [
-    {
-      source: 'document',
-      where: {
-        and: [
-          { href_matches: `${base}*` },
-          { not: { href_matches: `${base}cart/*` } },
-          { not: { href_matches: `${base}checkout/*` } },
-          { not: { href_matches: `${base}search/*` } },
-          { not: { href_matches: '/*\\?(.+)' } },
-        ],
-      },
-      eagerness: 'eager',
-    },
-  ],
-};
 const help = [
   ['Shipping & returns', url.page('shipping-returns')],
   ['Contact', url.page('contact')],
@@ -75,57 +45,58 @@ const about = [
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  for (const [, file] of FONTS) preload(fontHref(file), { as: 'font', type: 'font/woff2', crossOrigin: '' });
   return (
-    <html lang="en-US" className={`${inter.variable} ${fraunces.variable}`}>
+    <html lang="en-US">
       <head>
+        <style dangerouslySetInnerHTML={{ __html: fontFaces }} />
         <Stylesheets files={LAYOUT_CSS} />
-        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify(rules) }} />
       </head>
       <body>
-        <a className="skip" href="#main">Skip to content</a>
+        <A className="skip" href="#main">Skip to content</A>
         <div className="topbar">
           <p className="wrap">{site.topbar}</p>
         </div>
         <HeaderShell>
           <div className="wrap fx site-header__inner">
             <MenuButton />
-            <a className="logo fx" href={url.home}>
+            <A className="logo fx" href={url.home}>
               <Logo />
               Fieldnote
-            </a>
+            </A>
             <nav className="main-nav" aria-label="Main">
               <ul className="main-nav__list">
                 <li className="main-nav__item main-nav__item--mega">
-                  <a className="main-nav__link fx" href={url.shop()}>
+                  <A className="main-nav__link fx" href={url.shop()}>
                     Shop <Icon name="chevron" />
-                  </a>
+                  </A>
                   <div className="mega">
                     <div className="wrap g mega__inner">
                       <ul className="mega__list">
                         {categories.map((c) => (
                           <li key={c.slug}>
-                            <a className="mega__link" href={url.category(c.slug)}>
+                            <A className="mega__link" href={url.category(c.slug)}>
                               <strong>{c.name}</strong>
                               <span className="muted sm">{c.description}</span>
-                            </a>
+                            </A>
                           </li>
                         ))}
                       </ul>
                       <div className="mega__aside">
                         <p>Free shipping over €75 and 30 days to change your mind.</p>
-                        <a href={url.shop()}>All products</a>
+                        <A href={url.shop()}>All products</A>
                       </div>
                     </div>
                   </div>
                 </li>
                 <li className="main-nav__item">
-                  <a className="main-nav__link fx" href={url.journal()}>Journal</a>
+                  <A className="main-nav__link fx" href={url.journal()}>Journal</A>
                 </li>
                 <li className="main-nav__item">
-                  <a className="main-nav__link fx" href={url.page('about')}>About</a>
+                  <A className="main-nav__link fx" href={url.page('about')}>About</A>
                 </li>
                 <li className="main-nav__item">
-                  <a className="main-nav__link fx" href={url.page('contact')}>Contact</a>
+                  <A className="main-nav__link fx" href={url.page('contact')}>Contact</A>
                 </li>
               </ul>
             </nav>
@@ -141,10 +112,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </HeaderSearch>
             <div className="fx header-actions">
               <SearchToggle />
-              <a className="icon-btn" href={url.page('contact')}>
+              <A className="icon-btn" href={url.page('contact')}>
                 <Icon name="user" />
                 <span className="sr">Account and contact</span>
-              </a>
+              </A>
               <CartButton href={url.cart} />
             </div>
           </div>
@@ -154,30 +125,30 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <nav className="overlay__body" aria-label="Mobile">
             <ul className="mobile-nav">
               <li>
-                <a href={url.shop()}>Shop all products</a>
+                <A href={url.shop()}>Shop all products</A>
                 <ul className="mobile-nav__sub">
                   {categories.map((c) => (
                     <li key={c.slug}>
-                      <a href={url.category(c.slug)}>{c.name}</a>
+                      <A href={url.category(c.slug)}>{c.name}</A>
                     </li>
                   ))}
                 </ul>
               </li>
               <li>
-                <a href={url.journal()}>Journal</a>
+                <A href={url.journal()}>Journal</A>
               </li>
               <li>
-                <a href={url.page('about')}>About</a>
+                <A href={url.page('about')}>About</A>
               </li>
               <li>
-                <a href={url.page('contact')}>Contact</a>
+                <A href={url.page('contact')}>Contact</A>
               </li>
               <li className="mobile-nav__sep" role="presentation"></li>
               <li>
-                <a href={url.page('shipping-returns')}>Shipping &amp; returns</a>
+                <A href={url.page('shipping-returns')}>Shipping &amp; returns</A>
               </li>
               <li>
-                <a href={url.cart}>Your cart</a>
+                <A href={url.cart}>Your cart</A>
               </li>
             </ul>
           </nav>
@@ -194,11 +165,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <ul className="g gs">
                 {categories.map((c) => (
                   <li key={c.slug}>
-                    <a href={url.category(c.slug)}>{c.name}</a>
+                    <A href={url.category(c.slug)}>{c.name}</A>
                   </li>
                 ))}
                 <li>
-                  <a href={url.shop()}>All products</a>
+                  <A href={url.shop()}>All products</A>
                 </li>
               </ul>
             </section>
@@ -207,7 +178,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <ul className="g gs">
                 {help.map(([name, href]) => (
                   <li key={href}>
-                    <a href={href}>{name}</a>
+                    <A href={href}>{name}</A>
                   </li>
                 ))}
               </ul>
@@ -217,7 +188,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <ul className="g gs">
                 {about.map(([name, href]) => (
                   <li key={href}>
-                    <a href={href}>{name}</a>
+                    <A href={href}>{name}</A>
                   </li>
                 ))}
               </ul>
@@ -235,8 +206,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <p>© 2026 {site.store.name}. {site.about}</p>
             <p className="built">This copy: Next.js {version.split('.').slice(0, 2).join('.')} (App Router, server components, prerendered + ISR)</p>
             <p>
-              The same shop in <a href="/wordpress/">WordPress</a> and <a href="/astro/">Astro</a>. Photos: Unsplash (via Picsum) and Openverse, see the{' '}
-              <a href={url.credits}>photo credits</a>.
+              The same shop in <A href="/wordpress/">WordPress</A> and <A href="/astro/">Astro</A>. Photos: Unsplash (via Picsum) and Openverse, see the{' '}
+              <A href={url.credits}>photo credits</A>.
             </p>
           </div>
         </footer>

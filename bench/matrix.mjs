@@ -8,7 +8,7 @@
 //   Arrivals   uncached     a fresh Chrome (empty cache), the URL typed in
 //              cached       the same Chrome, a new tab, the same URL again (HTTP cache warm)
 //              navigation   the same Chrome, a new tab on another page of the site, wait 3 s (the speculation rules
-//                           may prerender), then tap the link a visitor would tap to get here (search: open the
+//                           may prerender; in Next.js next/link prefetches), then tap the link a visitor would tap to get here (search: open the
 //                           header search, type the query, Enter)
 //   Pages      home, shop, product, journal, post, search
 //
@@ -44,12 +44,25 @@ const PROFILES = {
 
 // Final values only, as a RUM tool reports them; safe to run twice in one document (a prerendered page gets it after
 // activation: Puppeteer's new-document scripts don't reach prerenders; LCP, FCP and CLS are buffered entries).
+// reportSoftNavs (Arjen, 2026-12-20: Next.js's client-side navigation is measured as what it is, a soft navigation):
+// a next/link navigation reports as a page view of its own (Chrome's soft navigations, on by default since Chrome
+// 159), in __soft, in order; the document's own page view stays in __cwv. finish() picks the right one.
 const COLLECT = `
   (() => {
-    if (window.__cwv) return; window.__cwv = {};
-    const keep = (m) => { window.__cwv[m.name] = m.value; window.__cwv.navType = m.navigationType; };
-    webVitals.onLCP(keep); webVitals.onCLS(keep); webVitals.onFCP(keep); webVitals.onTTFB(keep);
-    webVitals.onINP(keep, { durationThreshold: 0 });
+    if (window.__cwv) return; window.__cwv = {}; window.__soft = [];
+    const keep = (m) => {
+      if (m.navigationType === 'soft-navigation') {
+        const u = new URL(m.navigationURL);
+        let s = window.__soft.find((x) => x.id === m.navigationId);
+        if (!s) { s = { id: m.navigationId, url: u.pathname + u.search }; window.__soft.push(s); }
+        s[m.name] = m.value;
+        return;
+      }
+      window.__cwv[m.name] = m.value; window.__cwv.navType = m.navigationType;
+    };
+    const o = { reportSoftNavs: true };
+    webVitals.onLCP(keep, o); webVitals.onCLS(keep, o); webVitals.onFCP(keep, o); webVitals.onTTFB(keep, o);
+    webVitals.onINP(keep, { ...o, durationThreshold: 0 });
   })();
 `;
 
@@ -92,13 +105,26 @@ async function settle(page) {
   await wait(700);
 }
 
-async function finish(page) {
+// The page view of the page that was measured: the soft navigation to `target` when there was one (a next/link
+// navigation), else the document's own. A soft navigation that follows on the same page (the search page rewriting
+// its ?q= as the visitor types) still belongs to this page view: its INP and CLS count here, as before.
+async function finish(page, target) {
   await page.evaluate(() => {
     Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
     document.dispatchEvent(new Event('visibilitychange'));
   });
   await wait(200);
-  return page.evaluate(() => ({ ...window.__cwv, activationStart: Math.round(performance.getEntriesByType('navigation')[0]?.activationStart || 0), path: location.pathname }));
+  return page.evaluate((target) => {
+    const soft = window.__soft || [];
+    const at = target ? soft.findIndex((s) => s.url === target) : -1;
+    const view = at >= 0 ? { ...soft[at], navType: 'soft-navigation' } : { ...window.__cwv };
+    for (const s of soft.slice(at + 1)) {
+      if (s.INP !== undefined) view.INP = Math.max(view.INP ?? 0, s.INP);
+      if (s.CLS !== undefined) view.CLS = (view.CLS ?? 0) + s.CLS;
+    }
+    delete view.id; delete view.url;
+    return { ...view, softNavs: soft.length, activationStart: Math.round(performance.getEntriesByType('navigation')[0]?.activationStart || 0), path: location.pathname };
+  }, target || null);
 }
 
 async function newTab(browser, profile) {
@@ -109,11 +135,11 @@ async function newTab(browser, profile) {
   return page;
 }
 
-async function measure(page, name, mobile) {
+async function measure(page, name, mobile, target) {
   await settle(page);
   await page.evaluate(webVitals + COLLECT); // no-op unless the page was prerendered
   await interact(page, name, mobile);
-  return finish(page);
+  return finish(page, target);
 }
 
 async function bundle(profileName, build, name) {
@@ -161,7 +187,7 @@ async function bundle(profileName, build, name) {
       if (state === `${target}|complete`) break;
       if (Date.now() - t > 60000) throw new Error(`navigation to ${target} not complete: ${state}`);
     }
-    out.push({ arrival: 'navigation', ...(await measure(page, name, mobile)) });
+    out.push({ arrival: 'navigation', ...(await measure(page, name, mobile, new URL(url(P.path)).pathname + new URL(url(P.path)).search)) });
   } catch (e) {
     out.push({ arrival: 'error', error: e.message.slice(0, 200) });
   } finally {

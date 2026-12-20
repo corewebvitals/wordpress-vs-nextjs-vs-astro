@@ -1,4 +1,5 @@
 'use client';
+import { A } from './A';
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
 import { safeUrl } from '@/lib/store';
 import { AddToCart } from './AddToCart';
@@ -32,14 +33,14 @@ const prerendering = () => (document as Document & { prerendering?: boolean }).p
 function ProductResult({ p, first }: { p: SearchProduct; first: boolean }) {
   return (
     <li className="product-card">
-      <a href={safeUrl(p.url)}>
+      <A href={safeUrl(p.url)}>
         <div className="product-card__media box ar1">
           <img className="ofc" src={safeUrl(p.image.src)} srcSet={p.image.srcset} sizes={CARD_SIZES} alt={p.image.alt} width={p.image.width} height={p.image.height} fetchPriority={first ? 'high' : undefined} decoding="async" />
           {!p.inStock ? <span className="badge">Out of stock</span> : p.regularPrice ? <span className="badge badge--sale">Sale</span> : null}
         </div>
         <p className="product-card__cat up muted">{p.category}</p>
         <h3>{p.name}</h3>
-      </a>
+      </A>
       <p className="price">
         {p.regularPrice ? (
           <>
@@ -50,9 +51,9 @@ function ProductResult({ p, first }: { p: SearchProduct; first: boolean }) {
         )}
       </p>
       {!p.inStock ? (
-          <a className="btn btn--secondary btn--small" href={safeUrl(p.url)}>View product</a>
+          <A className="btn btn--secondary btn--small" href={safeUrl(p.url)}>View product</A>
         ) : p.hasSizes ? (
-          <a className="btn btn--secondary btn--small" href={safeUrl(p.url)}>Choose size</a>
+          <A className="btn btn--secondary btn--small" href={safeUrl(p.url)}>Choose size</A>
         ) : (
           <AddToCart product={{ id: p.id, sku: p.sku, name: p.name, price: p.price, url: p.url, image: p.cartImage }} />
       )}
@@ -63,7 +64,7 @@ function ProductResult({ p, first }: { p: SearchProduct; first: boolean }) {
 function PostResult({ a }: { a: SearchPost }) {
   return (
     <li className="post-card">
-      <a className="box" href={safeUrl(a.url)}>
+      <A className="box" href={safeUrl(a.url)}>
         <img className="ofc ar32" src={safeUrl(a.image.src)} srcSet={a.image.srcset} sizes={POST_CARD_SIZES} alt={a.image.alt} width={a.image.width} height={a.image.height} loading="lazy" decoding="async" />
         <div className="g post-card__body">
           <p className="up accent">{a.category}</p>
@@ -73,7 +74,7 @@ function PostResult({ a }: { a: SearchPost }) {
             <time dateTime={a.date}>{a.dateDisplay}</time> · {a.readingTime} min read
           </p>
         </div>
-      </a>
+      </A>
     </li>
   );
 }

@@ -1,3 +1,4 @@
+import { A } from '@/components/A';
 import type { Metadata } from 'next';
 import { categories, url } from '@/lib/content';
 
@@ -17,15 +18,15 @@ export default function NotFound() {
       </form>
       <ul className="widget__list">
         <li>
-          <a href={url.shop()}>All products</a>
+          <A href={url.shop()}>All products</A>
         </li>
         {categories.map((c) => (
           <li key={c.slug}>
-            <a href={url.category(c.slug)}>{c.name}</a>
+            <A href={url.category(c.slug)}>{c.name}</A>
           </li>
         ))}
         <li>
-          <a href={url.journal()}>The journal</a>
+          <A href={url.journal()}>The journal</A>
         </li>
       </ul>
     </div>

@@ -1,3 +1,4 @@
+import { A } from '@/components/A';
 import type { Metadata } from 'next';
 import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
@@ -53,8 +54,8 @@ export default async function ProductPage({ params }: Props) {
               {credits.map((c, i) => (
                 <Fragment key={i}>
                   {i > 0 && '; '}
-                  <a href={c.url} rel="nofollow">{c.author}</a>,{' '}
-                  {c.licenseUrl ? <a href={c.licenseUrl} rel="license nofollow">{c.license}</a> : c.license}
+                  <A href={c.url} rel="nofollow">{c.author}</A>,{' '}
+                  {c.licenseUrl ? <A href={c.licenseUrl} rel="license nofollow">{c.license}</A> : c.license}
                 </Fragment>
               ))}
               . A demo photo, not this exact product.
@@ -62,7 +63,7 @@ export default async function ProductPage({ params }: Props) {
           </Gallery>
           <div className="product__summary g">
             <p className="up accent">
-              <a href={url.category(p.category)}>{p.categoryName}</a>
+              <A href={url.category(p.category)}>{p.categoryName}</A>
             </p>
             <h1>{p.name}</h1>
             <Price product={p} />
@@ -105,7 +106,7 @@ export default async function ProductPage({ params }: Props) {
         <section className="section">
           <div className="fx sb section-head">
             <h2>More {p.categoryName.toLowerCase()}</h2>
-            <a href={url.category(p.category)}>All {p.categoryName.toLowerCase()}</a>
+            <A href={url.category(p.category)}>All {p.categoryName.toLowerCase()}</A>
           </div>
           <ul className="product-grid product-grid--4">
             {relatedProducts(p).map((r) => (

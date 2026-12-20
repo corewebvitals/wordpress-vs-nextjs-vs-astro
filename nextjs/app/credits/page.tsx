@@ -1,3 +1,4 @@
+import { A } from '@/components/A';
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { credits, url } from '@/lib/content';
@@ -32,9 +33,9 @@ export default function Credits() {
           <ul className="credits g gs sm">
             {(credits as Credit[]).filter(test).map((c) => (
               <li className="box" key={c.file}>
-                <strong>{c.usedFor}</strong>: photo by {c.authorUrl ? <a href={c.authorUrl} rel="nofollow">{c.author}</a> : c.author},{' '}
-                <a href={c.url} rel="nofollow">{sourceName(c)}</a>,{' '}
-                {c.licenseUrl ? <a href={c.licenseUrl} rel="license nofollow">{c.license}</a> : c.license}.
+                <strong>{c.usedFor}</strong>: photo by {c.authorUrl ? <A href={c.authorUrl} rel="nofollow">{c.author}</A> : c.author},{' '}
+                <A href={c.url} rel="nofollow">{sourceName(c)}</A>,{' '}
+                {c.licenseUrl ? <A href={c.licenseUrl} rel="license nofollow">{c.license}</A> : c.license}.
               </li>
             ))}
           </ul>

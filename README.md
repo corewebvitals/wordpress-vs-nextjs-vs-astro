@@ -7,13 +7,14 @@ framework itself does it differently.
 | Build | How it is built |
 |---|---|
 | **WordPress 7.1** with WooCommerce | A lean classic theme ([wordpress/theme/fieldnote](wordpress/theme/fieldnote)) that prints its own `<head>`, AVIF image sizes, the cart over WooCommerce's Store API. The [Core Web Vitals plugin](https://www.corewebvitals.io/wp-core-web-vitals) only for its page cache (advanced-cache dropin) and the speculation rules; its front-end optimisations are off. WordPress cron runs from `bin/serve.sh` (`DISABLE_WP_CRON`), not on a visitor's request. SQLite, php-fpm with OPcache. |
-| **Next.js 16.5** | App Router, server components, pages prerendered with ISR (`revalidate = 3600`), client components only for what you click (cart, gallery, buy form, header, newsletter). Plain `<a>` links (no `next/link`) with the same speculation rules as the other two. `experimental.inlineCss` for the little CSS Next.js bundles itself ([nextjs/next.config.ts](nextjs/next.config.ts)). |
+| **Next.js 16.5** | App Router, server components, pages prerendered with ISR (`revalidate = 3600`), client components only for what you click (cart, gallery, buy form, header, newsletter). Every link inside the shop is a `next/link` ([nextjs/components/A.tsx](nextjs/components/A.tsx)): after the first page, a click is a client-side navigation (a soft navigation in Chrome), with the RSC data of the next page prefetched from the edge cache. No speculation rules. The fonts are its own files with their own `@font-face` and a preload each, as in WordPress (no `next/font`). |
 | **Astro 7.4** | A static build served as files. The Node adapter renders only `/astro/search/` and `/astro/api/search/` on demand ([astro/astro.config.mjs](astro/astro.config.mjs)). No framework code in the browser. |
 
 In all three: the LCP image preloaded and requested with high priority, responsive AVIF with width and height, the
 stylesheets as external files of at most 15 kB each, deferred JavaScript (one script, [shared/site.js](shared/site.js),
 in WordPress and Astro; the same behaviour in React client components in Next.js), fallback fonts sized to Inter and
-Fraunces so the font swap moves nothing, and speculation rules (prerender, eager) for the next page.
+Fraunces so the font swap moves nothing, and a fast next page: speculation rules (prerender, eager) in WordPress and
+Astro, `next/link` with prefetching in Next.js.
 
 **Search** renders the page's own query on the server in all three: a PHP template in WordPress (the page cache
 skips `?q=`), a server component in Next.js, an on-demand route in Astro. A query typed on the page goes to each
@@ -69,7 +70,8 @@ screenshots of the three home pages are in the same folder.
   itself off after 3 hours.
 - **Arrivals.** Per page type (home, shop, product, journal, post, search) three ways: a first visit with an empty
   cache, a repeat visit of the same URL in a new tab, and a click from another page of the site after 3 s (the
-  speculation rules prerender the target; for search: type in the header search, press Enter).
+  speculation rules prerender the target in WordPress and Astro; in Next.js `next/link` has prefetched it, and the
+  click counts as a soft navigation, a page view of its own; for search: type in the header search, press Enter).
 - **Metrics.** LCP, INP and CLS from Google's [web-vitals](https://github.com/GoogleChrome/web-vitals) library,
   after a set of interactions on every page (menu or header search, add to cart, size and buy on the product page,
   typing on the search page). [bench/matrix-summary.mjs](bench/matrix-summary.mjs) makes the median (and p75) tables.

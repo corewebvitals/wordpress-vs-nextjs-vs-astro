@@ -1,3 +1,4 @@
+import { A } from './A';
 import { MiniProduct } from './MiniProduct';
 import { categories, featured, products, url } from '@/lib/content';
 
@@ -8,15 +9,15 @@ export function ShopSidebar({ current }: { current?: string }) {
         <h2>Categories</h2>
         <ul className="widget__list">
           <li>
-            <a href={url.shop()} aria-current={current === undefined ? 'page' : undefined}>
+            <A href={url.shop()} aria-current={current === undefined ? 'page' : undefined}>
               All products <span className="muted sm">{products.length}</span>
-            </a>
+            </A>
           </li>
           {categories.map((c) => (
             <li key={c.slug}>
-              <a href={url.category(c.slug)} aria-current={current === c.slug ? 'page' : undefined}>
+              <A href={url.category(c.slug)} aria-current={current === c.slug ? 'page' : undefined}>
                 {c.name} <span className="muted sm">{c.count}</span>
-              </a>
+              </A>
             </li>
           ))}
         </ul>

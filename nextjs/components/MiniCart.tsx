@@ -1,4 +1,5 @@
 'use client';
+import { A } from './A';
 import { Overlay } from './Overlay';
 import { cartActions, lineMeta, money, safeUrl, shippingNote, useCart, useUi } from '@/lib/store';
 
@@ -16,11 +17,11 @@ export function MiniCart({ cartUrl, checkoutUrl }: { cartUrl: string; checkoutUr
             <ul className="mini-cart__list">
               {items.map((i) => (
                 <li className="item" data-key={i.key} key={i.key}>
-                  <a href={safeUrl(i.url)} tabIndex={-1}>
+                  <A href={safeUrl(i.url)} tabIndex={-1}>
                     <img className="ofc r" src={safeUrl(i.image)} alt="" width="64" height="64" />
-                  </a>
+                  </A>
                   <div>
-                    <a className="item__name" href={safeUrl(i.url)}>{i.name}</a>
+                    <A className="item__name" href={safeUrl(i.url)}>{i.name}</A>
                     <p className="muted sm">{lineMeta(i)}</p>
                   </div>
                   <button className="link-btn muted sm" type="button" data-cart-remove="" aria-label={`Remove ${i.name}`} onClick={() => cartActions.remove(i.key)}>
@@ -38,8 +39,8 @@ export function MiniCart({ cartUrl, checkoutUrl }: { cartUrl: string; checkoutUr
           <span>Subtotal</span> <span data-cart-subtotal="">{money(c?.subtotal || 0)}</span>
         </p>
         <p className="muted sm" data-shipping-note="">{shippingNote(c)}</p>
-        <a className="btn btn--primary btn--block" href={checkoutUrl}>Checkout</a>
-        <a className="btn btn--secondary btn--block" href={cartUrl}>View cart</a>
+        <A className="btn btn--primary btn--block" href={checkoutUrl}>Checkout</A>
+        <A className="btn btn--secondary btn--block" href={cartUrl}>View cart</A>
       </div>
     </Overlay>
   );

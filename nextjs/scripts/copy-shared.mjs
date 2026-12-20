@@ -4,7 +4,6 @@ import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 
-mkdirSync('app/fonts', { recursive: true });
 // The shared stylesheets are served as they are, as static files (public/css/), and linked from the layout and the
 // routes: imported through the bundler, Next would merge and re-split them. ?v= is the content hash (cache busting).
 rmSync('public/css', { recursive: true, force: true });
@@ -16,9 +15,16 @@ for (const f of readdirSync('public/css')) css[f] = createHash('sha256').update(
 // The icon map (one SVG sprite, <use href="…#name">), served the same way: public/icons.svg?v=<content hash>
 cpSync('../shared/icons.svg', 'public/icons.svg');
 css['icons.svg'] = createHash('sha256').update(readFileSync('public/icons.svg')).digest('hex').slice(0, 10);
+// The two font files, served the same way: public/fonts/<file>?v=<content hash> (the layout prints their @font-face
+// rules and preloads; next/font is not used)
+rmSync('public/fonts', { recursive: true, force: true });
+mkdirSync('public/fonts', { recursive: true });
+for (const f of readdirSync('../shared/fonts').filter((f) => f.endsWith('.woff2'))) {
+  cpSync(`../shared/fonts/${f}`, `public/fonts/${f}`);
+  css[f] = createHash('sha256').update(readFileSync(`public/fonts/${f}`)).digest('hex').slice(0, 10);
+}
 writeFileSync('lib/css.json', JSON.stringify(css));
 rmSync('app/site.css', { force: true });
-for (const f of readdirSync('../shared/fonts').filter((f) => f.endsWith('.woff2'))) cpSync(`../shared/fonts/${f}`, `app/fonts/${f}`);
 for (const f of ['articles', 'site', 'catalog', 'pages', 'credits']) cpSync(`../content/${f}.json`, `lib/${f}.json`);
 rmSync('public/images', { recursive: true, force: true });
 cpSync('../content/images', 'public/images', { recursive: true });
